@@ -1357,10 +1357,10 @@
     .rack-tiles {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px 5px;
-      max-height: 184px;
+      gap: 6px 4px;
       overflow-y: auto;
-      padding: 10px 6px 8px;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px 6px 9px;
       justify-content: flex-start;
       background: var(--rack-groove);
       border-radius: 14px;
@@ -1493,18 +1493,28 @@
 
     .menu-divider { height: 1px; background: var(--border); margin: 2px 0; }
     @media (max-width: 430px) {
-      .hud { padding: calc(5px + var(--safe-top)) 9px 6px; }
-      .table-area { padding: 11px 9px 18px; gap: 8px; }
-      .tile { width: 34px; height: 46px; border-radius: 7px; }
-      .tile .t-num { font-size: 19px; }
-      .tile.in-rack { width: 40px; height: 54px; }
-      .tile.in-rack .t-num { font-size: 22px; }
-      .rack-dock { padding: 6px 9px calc(8px + var(--safe-bottom)); max-height: 35dvh; }
-      .rack-tiles.density-med .tile.in-rack { width: 35px; height: 48px; }
-      .rack-tiles.density-med .tile.in-rack .t-num { font-size: 19px; }
-      .rack-tiles.density-high .tile.in-rack { width: 31px; height: 43px; }
-      .rack-tiles.density-high .tile.in-rack .t-num { font-size: 17px; }
-      .btn { height: 42px; font-size: 13px; }
+      .hud { padding: calc(4px + var(--safe-top)) 8px 5px; }
+      .turn-pill { padding: 4px 10px; font-size: 12px; }
+      .score-pill-btn { padding: 4px 8px; font-size: 11px; }
+      .hud-icon-btn { width: 28px; height: 28px; font-size: 13px; }
+      .hud-sub { margin-top: 4px; font-size: 10.5px; }
+      .table-area { padding: 10px 8px 16px; gap: 7px; }
+      .tile { width: 33px; height: 45px; border-radius: 7px; }
+      .tile .t-num { font-size: 18.5px; }
+      .opening-bar { padding: 5px 9px; gap: 5px; }
+      .opening-status { font-size: 11px; }
+      .action-bar { padding: 5px 9px; gap: 6px; }
+      .rack-dock { padding: 5px 8px calc(7px + var(--safe-bottom)); max-height: 44dvh; }
+      .rack-header { margin-bottom: 4px; }
+      .rack-title { font-size: 12px; }
+      .rack-tiles { gap: 5px 4px; padding: 7px 5px 8px; }
+      .tile.in-rack { width: 37px; height: 50px; border-radius: 8px; }
+      .tile.in-rack .t-num { font-size: 20px; }
+      .rack-tiles.density-med .tile.in-rack { width: 34px; height: 46px; }
+      .rack-tiles.density-med .tile.in-rack .t-num { font-size: 18px; }
+      .rack-tiles.density-high .tile.in-rack { width: 31px; height: 42px; }
+      .rack-tiles.density-high .tile.in-rack .t-num { font-size: 16.5px; }
+      .btn { height: 38px; font-size: 12.5px; }
     }
   </style>
 </head>
