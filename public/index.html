@@ -29,7 +29,6 @@
       --c-amber: #D97706;
       --c-black: #182026;
       --emerald: #10B981;
-      --emerald-dark: #059669;
       --gold: #F59E0B;
       --danger: #EF4444;
       --text: #F8F5EE;
@@ -83,16 +82,18 @@
     }
 
     .deco-tile {
-      width: 34px;
-      height: 44px;
+      width: 36px;
+      height: 46px;
       border-radius: 7px;
       background: var(--tile-bg);
       box-shadow: 0 3px 0 var(--tile-lip), 0 6px 14px rgba(0,0,0,0.3);
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 18px;
+      font-size: 19px;
+      padding: 3px;
     }
+    .deco-tile .joker-svg { width: 28px; height: 32px; }
 
     .lobby-header h1 {
       margin: 0;
@@ -292,6 +293,19 @@
       color: var(--text);
       white-space: nowrap;
     }
+    .hud-chip.timer-chip {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6EE7B7;
+      font-variant-numeric: tabular-nums;
+      display: none;
+    }
+    .hud-chip.timer-chip.show { display: inline-block; }
+    .hud-chip.timer-chip.low {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #FCA5A5;
+    }
 
     .hud-icon-btn {
       width: 31px;
@@ -357,7 +371,7 @@
       text-align: center;
       padding: 24px 18px;
       color: var(--text-muted);
-      max-width: 310px;
+      max-width: 320px;
     }
     .table-empty strong {
       display: block;
@@ -388,30 +402,23 @@
       align-items: center;
       gap: 3px;
       position: relative;
-      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+      transition: border-color 0.15s ease, background 0.15s ease;
       cursor: pointer;
       max-width: 100%;
       flex-wrap: wrap;
     }
 
-    .meld-tray.valid {
-      border-color: rgba(16, 185, 129, 0.45);
-    }
-
+    .meld-tray.valid { border-color: rgba(16, 185, 129, 0.45); }
     .meld-tray.invalid {
       border-color: rgba(239, 68, 68, 0.85);
       border-style: dashed;
       background: rgba(239, 68, 68, 0.12);
     }
-
     .meld-tray.drop-ready {
       border-color: var(--emerald);
       background: rgba(16, 185, 129, 0.14);
     }
-
-    .meld-tray.locked-old {
-      opacity: 0.88;
-    }
+    .meld-tray.locked-old { opacity: 0.88; }
 
     .meld-badge {
       position: absolute;
@@ -477,9 +484,7 @@
       letter-spacing: -0.03em;
     }
 
-    .tile.in-rack .t-num {
-      font-size: 21px;
-    }
+    .tile.in-rack .t-num { font-size: 21px; }
 
     .tile .t-dot {
       width: 5px;
@@ -489,17 +494,28 @@
       opacity: 0.75;
     }
 
-    .tile.c-red .t-num { color: var(--c-red); }
+    .tile.c-red { color: var(--c-red); }
     .tile.c-red .t-dot { background: var(--c-red); }
-    .tile.c-blue .t-num { color: var(--c-blue); }
+    .tile.c-blue { color: var(--c-blue); }
     .tile.c-blue .t-dot { background: var(--c-blue); }
-    .tile.c-amber .t-num { color: var(--c-amber); }
+    .tile.c-amber { color: var(--c-amber); }
     .tile.c-amber .t-dot { background: var(--c-amber); }
-    .tile.c-black .t-num { color: var(--c-black); }
+    .tile.c-black { color: var(--c-black); }
     .tile.c-black .t-dot { background: var(--c-black); }
 
-    .tile.is-joker .t-num {
-      font-size: 20px;
+    /* SMILING JOKER FACE */
+    .tile.is-joker {
+      padding: 3px 2px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF4E6 100%);
+    }
+    .tile.is-joker .joker-svg {
+      width: 30px;
+      height: 35px;
+      display: block;
+    }
+    .tile.in-rack.is-joker .joker-svg {
+      width: 33px;
+      height: 38px;
     }
 
     .tile.selected {
@@ -603,9 +619,9 @@
       padding: 6px 4px;
     }
 
-    /* PRIVATE RACK (BOTTOM WOODEN / PETROL TRAY) */
+    /* PRIVATE SPIELBÄNKCHEN (BOTTOM WOODEN TRAY) */
     .rack-dock {
-      background: linear-gradient(180deg, var(--rack-rim) 0%, var(--rack-bg) 28%);
+      background: linear-gradient(180deg, var(--rack-rim) 0%, var(--rack-bg) 24%);
       border-top: 2px solid #523F2E;
       padding: 8px 10px calc(10px + var(--safe-bottom));
       flex-shrink: 0;
@@ -617,7 +633,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .rack-title {
@@ -642,10 +658,7 @@
       color: #6EE7B7;
     }
 
-    .rack-tools {
-      display: flex;
-      gap: 5px;
-    }
+    .rack-tools { display: flex; gap: 5px; }
 
     .sort-btn {
       border: 1px solid rgba(255,255,255,0.16);
@@ -668,9 +681,9 @@
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
-      max-height: 126px;
+      max-height: 174px;
       overflow-y: auto;
-      padding: 8px 2px 4px;
+      padding: 8px 2px 6px;
       justify-content: flex-start;
     }
 
@@ -744,8 +757,8 @@
   <!-- SHARE / LINKS MODAL -->
   <div class="modal-backdrop" id="shareModal">
     <div class="modal-box">
-      <h3>🔗 Mitspieler-Link teilen</h3>
-      <p>Schicke diesen privaten Link an deine Mitspielerin — jedes Gerät sieht nur sein eigenes Regal.</p>
+      <h3 id="shareModalTitle">🔗 Mitspieler-Link teilen</h3>
+      <p id="shareModalDesc">Schicke diesen privaten Link an deine Mitspielerin — jedes Gerät sieht nur sein eigenes Spielbänkchen.</p>
       <div class="link-box" id="shareLinkPreview"></div>
       <a class="btn btn-whatsapp" id="shareWhatsappBtn" target="_blank" rel="noopener">💬 Per WhatsApp senden</a>
       <button class="btn btn-secondary" id="shareCopyBtn" type="button">📋 Link kopieren</button>
@@ -781,10 +794,10 @@
           <div class="deco-tile" style="color:#D62828">7</div>
           <div class="deco-tile" style="color:#1D4ED8">7</div>
           <div class="deco-tile" style="color:#D97706">7</div>
-          <div class="deco-tile" style="color:#182026">★</div>
+          <div class="deco-tile" style="color:#D62828" id="lobbyJokerDeco"></div>
         </div>
         <h1>Rummikub Duo</h1>
-        <p>2 Geräte · Verdeckte Regale · Live oder zeitversetzt</p>
+        <p>2 Geräte · Verdeckte Spielbänkchen · Live oder zeitversetzt</p>
       </div>
 
       <div class="setup-alert" id="redisAlert">
@@ -813,10 +826,10 @@
 
         <div class="toggle-row">
           <div class="toggle-info">
-            <strong>30-Punkte-Erstauslage</strong>
-            <span>Offizielle Regel: Erste Auslage ≥ 30 Pkt. vom eigenen Regal</span>
+            <strong>40-Punkte-Erstauslage</strong>
+            <span>Erste Auslage mindestens 40 Punkte vom eigenen Spielbänkchen</span>
           </div>
-          <button class="switch on" id="opt30Switch" type="button" aria-label="30-Punkte-Regel"></button>
+          <button class="switch on" id="opt40Switch" type="button" aria-label="40-Punkte-Regel"></button>
         </div>
 
         <div class="toggle-row">
@@ -833,12 +846,12 @@
       <div class="card" id="createdLinksCard" style="display:none">
         <h2>✅ Spiel ist bereit!</h2>
         <p style="margin:0; font-size:13px; color:var(--text-muted); line-height:1.45; font-weight:600;">
-          Schicke deiner Mitspielerin ihren privaten Link. Danach startest du direkt auf deinem Gerät.
+          Schicke deiner Mitspielerin ihren privaten Link. Danach öffnest du direkt dein eigenes Spielbänkchen.
         </p>
         <div class="link-box" id="createdOppLink"></div>
         <a class="btn btn-whatsapp" id="createdWaBtn" target="_blank" rel="noopener">💬 Link per WhatsApp teilen</a>
         <button class="btn btn-secondary" id="createdCopyBtn" type="button">📋 Link kopieren</button>
-        <a class="btn btn-primary" id="createdStartBtn" href="#">▶ Jetzt mein Regal öffnen</a>
+        <a class="btn btn-primary" id="createdStartBtn" href="#">▶ Jetzt mein Bänkchen öffnen</a>
       </div>
     </div>
   </section>
@@ -849,9 +862,10 @@
       <div class="hud-top">
         <div class="turn-pill wait" id="turnPill">⏳ Lädt...</div>
         <div class="hud-chips">
+          <span class="hud-chip timer-chip" id="timerChip">⏱ 60s</span>
           <span class="hud-chip" id="oppChip">Gegner: 14</span>
-          <span class="hud-chip" id="poolChip">Beutel: 78</span>
-          <button class="hud-icon-btn" id="openShareBtn" type="button" title="Mitspieler-Link teilen">🔗</button>
+          <span class="hud-chip" id="poolChip">Vorrat: 78</span>
+          <button class="hud-icon-btn" id="openShareBtn" type="button" title="Link teilen">🔗</button>
           <button class="hud-icon-btn" id="soundToggleBtn" type="button" title="Ton an/aus">🔊</button>
         </div>
       </div>
@@ -867,7 +881,7 @@
     <main class="table-area" id="tableArea">
       <div class="table-empty" id="tableEmpty">
         <strong>Der Tisch ist noch leer</strong>
-        <p>Tippe unten im Regal auf Steine und dann auf <b>„+ Neue Reihe“</b>, um auszulegen.</p>
+        <p>Tippe unten auf deinem Bänkchen auf Spielsteine und dann auf <b>„+ Neue Reihe“</b>, um auszulegen.</p>
       </div>
       <div class="melds-wrap" id="meldsWrap"></div>
       <div class="new-meld-dropzone" id="newMeldDropzone">+ Neue Reihe mit Auswahl starten</div>
@@ -879,7 +893,7 @@
       <div class="sel-actions">
         <button class="mini-btn accent" id="selNewMeldBtn" type="button">+ Neue Reihe</button>
         <button class="mini-btn warn" id="selSplitBtn" type="button" style="display:none">✂️ Trennen</button>
-        <button class="mini-btn" id="selToRackBtn" type="button" style="display:none">↩ Regal</button>
+        <button class="mini-btn" id="selToRackBtn" type="button" style="display:none">↩ Bänkchen</button>
         <button class="mini-btn" id="selClearBtn" type="button">✕</button>
       </div>
     </div>
@@ -893,12 +907,12 @@
       <button class="btn btn-primary" id="commitBtn" type="button" style="display:none; flex:1.6">✅ Zug beenden</button>
     </div>
 
-    <!-- PRIVATE RACK -->
+    <!-- PRIVATE SPIELBÄNKCHEN -->
     <section class="rack-dock">
       <div class="rack-header">
         <div class="rack-title">
-          <span id="rackTitle">Dein Regal (14)</span>
-          <span class="open-pill" id="openPill">🔒 30+ offen</span>
+          <span id="rackTitle">Dein Bänkchen (14)</span>
+          <span class="open-pill" id="openPill">🔒 40+ nötig</span>
         </div>
         <div class="rack-tools">
           <button class="sort-btn active" id="sortNumBtn" type="button">123</button>
@@ -911,7 +925,9 @@
 
   <script>
     const COLOR_ORDER = { red: 0, blue: 1, amber: 2, black: 3 };
+    const COLOR_NAMES = { red: 'Rot', blue: 'Blau', amber: 'Gelb', black: 'Schwarz' };
     const LOCAL_LINKS_KEY = 'rummikub_duo_links_v1';
+    const JOKER_SVG = `<svg class="joker-svg" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 17 C6 9, 12 4, 15 11 C17 5, 23 5, 25 11 C28 4, 34 9, 31 17 Z" fill="currentColor"/><circle cx="8" cy="11" r="2.2" fill="currentColor"/><circle cx="20" cy="4.2" r="2.3" fill="currentColor"/><circle cx="32" cy="11" r="2.2" fill="currentColor"/><path d="M9.5 17 Q20 14.5 30.5 17" stroke="#FFFDF7" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="27.5" r="11" stroke="currentColor" stroke-width="2.4" fill="#FFFDF7"/><path d="M14.2 25.5 Q16 22.8 17.8 25.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"/><path d="M22.2 25.5 Q24 22.8 25.8 25.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"/><circle cx="13.5" cy="28.6" r="1.5" fill="currentColor" opacity="0.28"/><circle cx="26.5" cy="28.6" r="1.5" fill="currentColor" opacity="0.28"/><path d="M13.8 29.8 Q20 36.2 26.2 29.8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M15.4 31.2 Q20 34.4 24.6 31.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.45" fill="none"/></svg>`;
 
     let gameId = null;
     let token = null;
@@ -933,9 +949,10 @@
     let timerHandle = null;
     let submitting = false;
     let lastAlertedVersion = -1;
+    let timerExpiredAlertedForVersion = -1;
 
     // Lobby options
-    let opt30 = true;
+    let opt40 = true;
     let optTimer = false;
 
     function showToast(msg) {
@@ -943,7 +960,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window._toastT);
-      window._toastT = setTimeout(() => el.classList.remove('show'), 2300);
+      window._toastT = setTimeout(() => el.classList.remove('show'), 2400);
     }
 
     function vibrate(p) {
@@ -965,12 +982,14 @@
           g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
           osc.connect(g); g.connect(ctx.destination);
           osc.start(); osc.stop(ctx.currentTime + 0.05);
-        } else if (kind === 'turn') {
-          [0, 0.14].forEach((offset, i) => {
+        } else if (kind === 'turn' || kind === 'timeout') {
+          const freqs = kind === 'turn' ? [660, 880] : [440, 330];
+          freqs.forEach((f, i) => {
+            const offset = i * 0.14;
             const osc = ctx.createOscillator();
             const g = ctx.createGain();
             osc.type = 'sine';
-            osc.frequency.value = i === 0 ? 660 : 880;
+            osc.frequency.value = f;
             g.gain.setValueAtTime(0.001, ctx.currentTime + offset);
             g.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + offset + 0.02);
             g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.16);
@@ -982,7 +1001,13 @@
       } catch {}
     }
 
-    /* ================= CLIENT-SIDE MIRROR OF RULE ENGINE ================= */
+    function describeTile(tile) {
+      if (!tile) return '1 Spielstein';
+      if (tile.joker) return tile.color === 'red' ? 'Roter Joker' : 'Schwarzer Joker';
+      return `${COLOR_NAMES[tile.color] || tile.color} ${tile.number}`;
+    }
+
+    /* ================= IDENTICAL RULE ENGINE MIRROR ================= */
     function validateMeld(tiles) {
       if (!Array.isArray(tiles) || tiles.length < 3 || tiles.length > 13) {
         return { valid: false, reason: tiles && tiles.length < 3 ? 'min. 3' : 'ungültig', points: 0, type: null, ordered: tiles || [] };
@@ -1044,6 +1069,10 @@
       return meld.map(t => t.id).sort().join(',');
     }
 
+    function getRequiredInitial() {
+      return Number(serverState?.options?.initialPoints) || 0;
+    }
+
     function sortRackArray(arr) {
       return [...arr].sort((a, b) => {
         if (a.joker !== b.joker) return a.joker ? 1 : -1;
@@ -1070,22 +1099,23 @@
         return { canCommit: false, label: `Reihe ${badIdx + 1} ungültig` };
       }
 
-      if (serverState.options.requireInitial30 && !serverState.me.opened) {
+      const reqInit = getRequiredInitial();
+      if (reqInit > 0 && !serverState.me.opened) {
         const remaining = checks.map(c => ({ sig: meldSig(c.ordered), points: c.points, tiles: c.ordered, matched: false }));
         for (const oldSig of turnStartTableSigs) {
           const hit = remaining.find(r => !r.matched && r.sig === oldSig);
-          if (!hit) return { canCommit: false, label: 'Tisch erst ab 30 Pkt. umbauen' };
+          if (!hit) return { canCommit: false, label: `Tisch erst ab ${reqInit} Pkt. umbauen` };
           hit.matched = true;
         }
         let pts = 0;
         for (const r of remaining.filter(x => !x.matched)) {
           if (r.tiles.some(t => !turnStartRackIds.has(t.id))) {
-            return { canCommit: false, label: 'Erstauslage nur vom Regal' };
+            return { canCommit: false, label: 'Erstauslage nur vom Bänkchen' };
           }
           pts += r.points;
         }
-        if (pts < 30) {
-          return { canCommit: false, label: `Noch ${30 - pts} Pkt. bis 30 (${pts}/30)` };
+        if (pts < reqInit) {
+          return { canCommit: false, label: `Noch ${reqInit - pts} Pkt. bis ${reqInit} (${pts}/${reqInit})` };
         }
         return { canCommit: true, label: `✅ Auslegen (${pts} Pkt.)` };
       }
@@ -1117,7 +1147,7 @@
     }
 
     function buildWhatsappUrl(oppName, link) {
-      const text = `Hey ${oppName}! Lust auf eine Runde Rummikub? Hier ist dein privater Link (nur du siehst dein Regal): ${link}`;
+      const text = `Hey ${oppName}! Lust auf eine Runde Rummikub? Hier ist dein privater Link (nur du siehst dein Spielbänkchen): ${link}`;
       return `https://wa.me/?text=${encodeURIComponent(text)}`;
     }
 
@@ -1127,7 +1157,6 @@
       const becameMyTurn = (!serverState || !serverState.isMyTurn) && newState.isMyTurn;
       serverState = newState;
 
-      // Save own link locally for resume
       saveLocalGameInfo({
         gameId: newState.gameId,
         myUrl: buildUrl(newState.gameId, token),
@@ -1152,6 +1181,14 @@
       }
 
       renderGame();
+
+      // Scroll newly drawn tile into view on the Spielbänkchen
+      if (newlyDrawnId) {
+        requestAnimationFrame(() => {
+          const el = document.querySelector('.tile.newly-drawn');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
     }
 
     async function fetchState(silent = true) {
@@ -1163,7 +1200,6 @@
           if (!silent) showToast(data.error || 'Fehler beim Laden');
           return;
         }
-        // Only overwrite draft if server version actually advanced (e.g. opponent finished turn or rematch)
         if (!serverState || data.version !== serverState.version) {
           syncFromServer(data, { forceResetDraft: true });
         }
@@ -1191,17 +1227,31 @@
     function updateTimerBar() {
       const wrap = document.getElementById('timerBarWrap');
       const fill = document.getElementById('timerBarFill');
+      const chip = document.getElementById('timerChip');
       if (!serverState || !serverState.options.timerSeconds || serverState.status !== 'playing') {
         wrap.classList.remove('show');
+        chip.classList.remove('show');
         return;
       }
       wrap.classList.add('show');
+      chip.classList.add('show');
       const totalMs = serverState.options.timerSeconds * 1000;
       const elapsed = Date.now() - (serverState.turnStartedAt || Date.now());
       const rem = Math.max(0, totalMs - elapsed);
+      const sec = Math.ceil(rem / 1000);
       const pct = Math.max(0, Math.min(100, (rem / totalMs) * 100));
       fill.style.width = `${pct}%`;
-      fill.classList.toggle('low', rem < 12000);
+      const isLow = rem < 12000;
+      fill.classList.toggle('low', isLow);
+      chip.classList.toggle('low', isLow);
+      chip.textContent = sec > 0 ? `⏱ ${sec}s` : '⏱ 0s!';
+
+      if (sec === 0 && serverState.isMyTurn && timerExpiredAlertedForVersion !== serverState.version) {
+        timerExpiredAlertedForVersion = serverState.version;
+        playSound('timeout');
+        vibrate([120, 60, 120]);
+        showToast('⏱ Zugzeit abgelaufen!');
+      }
     }
 
     /* ================= SELECTION & MOVE HELPERS ================= */
@@ -1211,7 +1261,7 @@
 
     function toggleSelectRackTile(tileId) {
       if (!serverState || !serverState.isMyTurn) {
-        showToast(`Gerade ist ${serverState?.opponent?.name || 'der Gegner'} dran`);
+        showToast(`Gerade ist ${serverState?.opponent?.name || 'dein Gegenüber'} dran`);
         return;
       }
       const idx = selected.findIndex(s => s.tileId === tileId);
@@ -1225,17 +1275,16 @@
     function toggleSelectTableTile(meldIdx, tileId) {
       if (!serverState || !serverState.isMyTurn) return;
 
-      // If tiles are already selected from rack or from ANOTHER meld, tapping this meld drops them here.
-      // If tapping another tile in the SAME meld we're already picking from, add it to multi-selection!
       const pickingFromSameMeld = selected.length > 0 && selected.every(s => s.source === 'table' && s.meldIdx === meldIdx);
       if (selected.length > 0 && !isSelected(tileId) && !pickingFromSameMeld) {
         dropSelectionIntoMeld(meldIdx);
         return;
       }
 
+      const reqInit = getRequiredInitial();
       const cameFromMyRackThisTurn = turnStartRackIds.has(tileId);
-      if (!cameFromMyRackThisTurn && serverState.options.requireInitial30 && !serverState.me.opened) {
-        showToast('Erst 30 Punkte vom eigenen Regal auslegen!');
+      if (!cameFromMyRackThisTurn && reqInit > 0 && !serverState.me.opened) {
+        showToast(`Erst ${reqInit} Punkte vom eigenen Bänkchen auslegen!`);
         return;
       }
 
@@ -1251,7 +1300,6 @@
       const picked = [];
       const pickedIds = new Set(selected.map(s => s.tileId));
 
-      // Pull from rack
       const remainingRack = [];
       for (const t of draftRack) {
         if (pickedIds.has(t.id)) picked.push(t);
@@ -1259,7 +1307,6 @@
       }
       draftRack = remainingRack;
 
-      // Pull from table
       draftTable = draftTable.map(meld => {
         const keep = [];
         for (const t of meld) {
@@ -1293,10 +1340,10 @@
       const targetRef = draftTable[targetMeldIdx];
       if (!targetRef) return;
 
-      // Prevent touching old melds before 30-pt opening
+      const reqInit = getRequiredInitial();
       const isOldMeld = targetRef.some(t => !turnStartRackIds.has(t.id));
-      if (isOldMeld && serverState.options.requireInitial30 && !serverState.me.opened) {
-        showToast('Erst 30 Punkte als neue Reihe(n) auslegen!');
+      if (isOldMeld && reqInit > 0 && !serverState.me.opened) {
+        showToast(`Erst ${reqInit} Punkte als neue Reihe(n) auslegen!`);
         return;
       }
 
@@ -1316,12 +1363,11 @@
       if (selected.length === 0) return;
       const tableOnlyBlocked = selected.some(s => !turnStartRackIds.has(s.tileId));
       if (tableOnlyBlocked) {
-        showToast('Tisch-Steine dürfen nicht ins eigene Regal zurück!');
+        showToast('Tisch-Steine dürfen nicht aufs eigene Bänkchen zurück!');
         return;
       }
       const picked = extractSelectedTiles();
       draftRack = sortRackArray([...draftRack, ...picked]);
-      // Check if we're back to clean start state
       if (draftRack.length === turnStartRackIds.size && draftTable.length === turnStartTableSigs.length) {
         const curSigs = draftTable.map(m => meldSig(m)).sort().join('|');
         const oldSigs = [...turnStartTableSigs].sort().join('|');
@@ -1337,10 +1383,7 @@
       const meld = draftTable[meldIdx];
       if (!meld || meld.length < 2) return;
       const pos = meld.findIndex(t => t.id === tileId);
-      if (pos <= 0) {
-        showToast('Wähle einen Stein in der Mitte zum Trennen');
-        return;
-      }
+      if (pos <= 0) return;
       const left = meld.slice(0, pos);
       const right = meld.slice(pos);
       draftTable.splice(meldIdx, 1, left, right);
@@ -1421,11 +1464,11 @@
           showToast(data.error || 'Fehler beim Ziehen');
           if (data.state) syncFromServer(data.state, { forceResetDraft: true });
         } else {
-          newlyDrawnId = data.drawnTileId || null;
+          newlyDrawnId = data.drawnTile ? data.drawnTile.id : null;
           playSound('click');
           vibrate(20);
           syncFromServer(data, { forceResetDraft: true });
-          showToast(newlyDrawnId ? '1 Stein gezogen' : 'Gepasst (Beutel leer)');
+          showToast(data.drawnTile ? `Gezogen: ${describeTile(data.drawnTile)}` : 'Gepasst (Vorrat leer)');
         }
       } catch {
         showToast('Netzwerkfehler');
@@ -1474,7 +1517,7 @@
         (selectedClass ? ` ${selectedClass}` : '') +
         (inRack && newlyDrawnId === tile.id ? ' newly-drawn' : '');
       el.innerHTML = tile.joker
-        ? `<span class="t-num">★</span><span class="t-dot"></span>`
+        ? JOKER_SVG
         : `<span class="t-num">${tile.number}</span><span class="t-dot"></span>`;
       if (showRackPip) {
         const pip = document.createElement('span');
@@ -1486,6 +1529,7 @@
 
     function renderGame() {
       if (!serverState) return;
+      const reqInit = getRequiredInitial();
 
       // HUD
       const turnPill = document.getElementById('turnPill');
@@ -1501,7 +1545,7 @@
       }
 
       document.getElementById('oppChip').textContent = `${serverState.opponent.name}: ${serverState.opponent.rackCount}`;
-      document.getElementById('poolChip').textContent = `Beutel: ${serverState.poolCount}`;
+      document.getElementById('poolChip').textContent = `Vorrat: ${serverState.poolCount}`;
       document.getElementById('lastActionText').textContent = serverState.lastAction || '';
       document.getElementById('roundLabel').textContent = `Runde ${serverState.round || 1}`;
       updateTimerBar();
@@ -1523,7 +1567,7 @@
       draftTable.forEach((meld, mIdx) => {
         const check = validateMeld(meld);
         const tray = document.createElement('div');
-        const isOldLocked = !serverState.me.opened && serverState.options.requireInitial30 && meld.some(t => !turnStartRackIds.has(t.id));
+        const isOldLocked = !serverState.me.opened && reqInit > 0 && meld.some(t => !turnStartRackIds.has(t.id));
         tray.className = 'meld-tray' +
           (check.valid ? ' valid' : ' invalid') +
           (hasSel && !isOldLocked ? ' drop-ready' : '') +
@@ -1534,7 +1578,7 @@
           b.className = 'meld-badge err';
           b.textContent = check.reason;
           tray.appendChild(b);
-        } else if (!serverState.me.opened && serverState.options.requireInitial30 && meld.every(t => turnStartRackIds.has(t.id))) {
+        } else if (!serverState.me.opened && reqInit > 0 && meld.every(t => turnStartRackIds.has(t.id))) {
           const b = document.createElement('span');
           b.className = 'meld-badge pts';
           b.textContent = `${check.points} Pkt.`;
@@ -1567,7 +1611,14 @@
       selBar.classList.toggle('show', hasSel);
       if (hasSel) {
         document.getElementById('selLabel').textContent = `${selected.length} gewählt`;
-        const canSplit = selected.length === 1 && selected[0].source === 'table' && (draftTable[selected[0].meldIdx]?.length || 0) >= 2;
+        let canSplit = false;
+        if (selected.length === 1 && selected[0].source === 'table') {
+          const m = draftTable[selected[0].meldIdx];
+          if (m && m.length >= 2) {
+            const pos = m.findIndex(t => t.id === selected[0].tileId);
+            canSplit = pos > 0;
+          }
+        }
         const canReturnRack = selected.some(s => s.source === 'table') && selected.every(s => turnStartRackIds.has(s.tileId));
         document.getElementById('selSplitBtn').style.display = canSplit ? 'inline-block' : 'none';
         document.getElementById('selToRackBtn').style.display = canReturnRack ? 'inline-block' : 'none';
@@ -1606,7 +1657,7 @@
           commitBtn.style.display = 'none';
           drawBtn.style.display = 'flex';
           drawBtn.disabled = submitting;
-          drawBtn.textContent = serverState.poolCount > 0 ? '🎴 Stein ziehen' : '⏭ Passen (Beutel leer)';
+          drawBtn.textContent = serverState.poolCount > 0 ? '🎴 Stein ziehen' : '⏭ Passen (Vorrat leer)';
         } else {
           drawBtn.style.display = 'none';
           resetTurnBtn.style.display = 'flex';
@@ -1618,15 +1669,15 @@
         }
       }
 
-      // Private Rack
-      document.getElementById('rackTitle').textContent = `${serverState.me.name} (${draftRack.length})`;
+      // Private Spielbänkchen
+      document.getElementById('rackTitle').textContent = `${serverState.me.name} · Bänkchen (${draftRack.length})`;
       const openPill = document.getElementById('openPill');
-      if (!serverState.options.requireInitial30) {
+      if (reqInit === 0) {
         openPill.style.display = 'none';
       } else {
         openPill.style.display = 'inline-block';
         openPill.className = 'open-pill' + (serverState.me.opened ? ' opened' : '');
-        openPill.textContent = serverState.me.opened ? '✓ 30+ offen' : '🔒 30+ nötig';
+        openPill.textContent = serverState.me.opened ? `✓ ${reqInit}+ offen` : `🔒 ${reqInit}+ nötig`;
       }
 
       document.getElementById('sortNumBtn').classList.toggle('active', sortMode === 'number');
@@ -1665,6 +1716,7 @@
     function initLobby() {
       document.getElementById('screen-lobby').classList.add('active');
       document.getElementById('screen-game').classList.remove('active');
+      document.getElementById('lobbyJokerDeco').innerHTML = JOKER_SVG;
 
       const last = getLocalGameInfo();
       if (last && last.myUrl) {
@@ -1673,9 +1725,9 @@
         document.getElementById('resumeBtn').href = last.myUrl;
       }
 
-      document.getElementById('opt30Switch').addEventListener('click', (e) => {
-        opt30 = !opt30;
-        e.currentTarget.classList.toggle('on', opt30);
+      document.getElementById('opt40Switch').addEventListener('click', (e) => {
+        opt40 = !opt40;
+        e.currentTarget.classList.toggle('on', opt40);
       });
       document.getElementById('optTimerSwitch').addEventListener('click', (e) => {
         optTimer = !optTimer;
@@ -1695,7 +1747,7 @@
             body: JSON.stringify({
               player0Name: document.getElementById('p0Name').value,
               player1Name: document.getElementById('p1Name').value,
-              requireInitial30: opt30,
+              initialPoints: opt40 ? 40 : 0,
               timerSeconds: optTimer ? 60 : 0
             })
           });
@@ -1781,19 +1833,31 @@
         showToast(soundEnabled ? 'Ton AN' : 'Ton AUS');
       });
 
-      // Share modal
+      // Share modal: Player 1 shares opponent link; Player 2 can copy own link for bookmarking/another device
       document.getElementById('openShareBtn').addEventListener('click', () => {
         const local = getLocalGameInfo(gameId);
+        const waBtn = document.getElementById('shareWhatsappBtn');
+        const copyBtn = document.getElementById('shareCopyBtn');
         if (local && local.oppUrl) {
+          document.getElementById('shareModalTitle').textContent = '🔗 Mitspieler-Link teilen';
+          document.getElementById('shareModalDesc').textContent = 'Schicke diesen privaten Link an deine Mitspielerin — jedes Gerät sieht nur sein eigenes Spielbänkchen.';
           document.getElementById('shareLinkPreview').textContent = local.oppUrl;
-          document.getElementById('shareWhatsappBtn').href = buildWhatsappUrl(serverState?.opponent?.name || 'Mitspieler/in', local.oppUrl);
-          document.getElementById('shareCopyBtn').onclick = async () => {
+          waBtn.style.display = 'flex';
+          waBtn.href = buildWhatsappUrl(serverState?.opponent?.name || 'Mitspieler/in', local.oppUrl);
+          copyBtn.onclick = async () => {
             try { await navigator.clipboard.writeText(local.oppUrl); showToast('Link kopiert 📋'); } catch {}
           };
-          document.getElementById('shareModal').classList.add('open');
         } else {
-          showToast('Nur der Spiel-Ersteller hat den zweiten Link gespeichert');
+          const ownUrl = buildUrl(gameId, token);
+          document.getElementById('shareModalTitle').textContent = '🔗 Dein persönlicher Spiel-Link';
+          document.getElementById('shareModalDesc').textContent = 'Speichere diesen Link als Lesezeichen oder öffne ihn auf deinem anderen Gerät, um dein Spielbänkchen weiterzuspielen.';
+          document.getElementById('shareLinkPreview').textContent = ownUrl;
+          waBtn.style.display = 'none';
+          copyBtn.onclick = async () => {
+            try { await navigator.clipboard.writeText(ownUrl); showToast('Eigener Link kopiert 📋'); } catch {}
+          };
         }
+        document.getElementById('shareModal').classList.add('open');
       });
       document.getElementById('shareCloseBtn').addEventListener('click', () => {
         document.getElementById('shareModal').classList.remove('open');

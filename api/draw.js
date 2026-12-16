@@ -35,7 +35,7 @@ export default async function handler(req, res) {
         status: 200,
         body: {
           ...sanitizeForPlayer(applied.game, idx),
-          drawnTileId: applied.drawnTile ? applied.drawnTile.id : null
+          drawnTile: applied.drawnTile || null
         }
       };
     });
