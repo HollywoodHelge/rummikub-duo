@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="midnight">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0F2B27" />
+  <meta name="theme-color" content="#151026" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Rummikub" />
@@ -15,25 +15,139 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --felt-bg: #0F2B27;
-      --felt-light: #163C36;
-      --felt-border: rgba(255, 255, 255, 0.12);
-      --rack-bg: #1F1812;
-      --rack-rim: #3A2C20;
-      --tile-bg: #FFFDF7;
-      --tile-lip: #D9D0BE;
-      --tile-border: #EAE2D1;
-      --c-red: #D62828;
-      --c-blue: #1D4ED8;
+    /* ============================================================
+       THEMES — ZERO CLASSIC GREEN!
+       1. midnight (Default): Nacht-Samt & Kupfer (Plum/Indigo + Sunset Coral + Gold)
+       2. terracotta: Terrakotta & Sand (Warm Limestone + Burnt Clay + Espresso)
+       3. ocean: Ozean-Schiefer (Deep Atlantic Navy + Coral Flame + Amber)
+       ============================================================ */
+    :root,
+    [data-theme="midnight"] {
+      --bg-base: #151026;
+      --bg-surface: #20183A;
+      --bg-surface-2: #2A2049;
+      --hud-bg: rgba(19, 14, 35, 0.92);
+      --dock-bg: #18122C;
+      --border: rgba(244, 232, 255, 0.13);
+      --border-strong: rgba(244, 232, 255, 0.24);
+      --text: #FAF6FF;
+      --text-muted: #B6A8CF;
+      --accent: #FF6B4A;
+      --accent-2: #FF8A65;
+      --accent-ink: #1C0A05;
+      --accent-soft: rgba(255, 107, 74, 0.18);
+      --gold: #F5B942;
+      --gold-ink: #241602;
+      --gold-soft: rgba(245, 185, 66, 0.16);
+      --sky: #56CCF2;
+      --sky-soft: rgba(86, 204, 242, 0.16);
+      --danger: #F43F5E;
+      --danger-soft: rgba(244, 63, 94, 0.2);
+
+      /* Layered Atmospheric Tabletop Background (Art-Deco Geometric Lattice + Lounge Spotlight) */
+      --table-bg:
+        radial-gradient(circle at 50% 24%, rgba(255, 122, 89, 0.14) 0%, rgba(124, 58, 237, 0.08) 38%, transparent 72%),
+        radial-gradient(circle at 85% 88%, rgba(245, 185, 66, 0.09) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23E9D8FD' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M32 0L64 32L32 64L0 32Z'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='64' cy='0' r='4'/%3E%3Ccircle cx='0' cy='64' r='4'/%3E%3Ccircle cx='64' cy='64' r='4'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(170deg, #1E1638 0%, #151026 52%, #1D122D 100%);
+
+      /* Spielbänkchen (Plum-Walnut & Brushed Copper Rail) */
+      --rack-top-rail: #D08159;
+      --rack-bg-grad: linear-gradient(180deg, #322142 0%, #1E142B 45%, #160F21 100%);
+      --rack-groove: rgba(0, 0, 0, 0.34);
+      --rack-label: #EADBF7;
+
+      /* Meld trays on table */
+      --tray-bg: rgba(14, 10, 28, 0.44);
+      --tray-valid-border: rgba(245, 185, 66, 0.38);
+
+      /* Porcelain Rummikub Tiles */
+      --tile-bg: linear-gradient(180deg, #FFFDF9 0%, #F7F1E5 100%);
+      --tile-dimple: radial-gradient(circle at 50% 46%, rgba(210, 192, 165, 0.22) 0%, transparent 62%);
+      --tile-lip: #CFC2AE;
+      --tile-border: #EBE1D1;
+      --c-red: #DC2626;
+      --c-blue: #2563EB;
       --c-amber: #D97706;
-      --c-black: #182026;
-      --emerald: #10B981;
-      --gold: #F59E0B;
-      --danger: #EF4444;
-      --text: #F8F5EE;
-      --text-muted: #A7C2BC;
+      --c-black: #18181B;
+
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="terracotta"] {
+      --bg-base: #EFE5D8;
+      --bg-surface: #FFF9F2;
+      --bg-surface-2: #F4E9DC;
+      --hud-bg: rgba(45, 30, 26, 0.94);
+      --dock-bg: #35231E;
+      --border: rgba(74, 46, 36, 0.16);
+      --border-strong: rgba(74, 46, 36, 0.28);
+      --text: #2C1D18;
+      --text-muted: #765B50;
+      --accent: #C9512C;
+      --accent-2: #DF6B44;
+      --accent-ink: #FFFDFB;
+      --accent-soft: rgba(201, 81, 44, 0.14);
+      --gold: #D98A1A;
+      --gold-ink: #FFFFFF;
+      --gold-soft: rgba(217, 138, 26, 0.16);
+      --sky: #0284C7;
+      --sky-soft: rgba(2, 132, 199, 0.14);
+      --danger: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.14);
+
+      /* Warm Limestone & Terracotta Tile Motif */
+      --table-bg:
+        radial-gradient(circle at 50% 18%, rgba(255, 250, 240, 0.72) 0%, transparent 65%),
+        radial-gradient(circle at 80% 90%, rgba(201, 81, 44, 0.12) 0%, transparent 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%239C5238' stroke-opacity='0.085' stroke-width='1.1'%3E%3Cpath d='M0 28Q14 14 28 28T56 28'/%3E%3Cpath d='M28 0Q42 14 28 28T28 56'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(170deg, #F4EBE0 0%, #E7D6C3 100%);
+
+      --rack-top-rail: #D2835B;
+      --rack-bg-grad: linear-gradient(180deg, #4B3228 0%, #33201A 55%, #261713 100%);
+      --rack-groove: rgba(0, 0, 0, 0.28);
+      --rack-label: #F6E4D4;
+
+      --tray-bg: rgba(66, 40, 31, 0.12);
+      --tray-valid-border: rgba(201, 81, 44, 0.4);
+    }
+
+    [data-theme="ocean"] {
+      --bg-base: #0B1426;
+      --bg-surface: #13203B;
+      --bg-surface-2: #1B2C4F;
+      --hud-bg: rgba(10, 19, 36, 0.93);
+      --dock-bg: #0F1A30;
+      --border: rgba(196, 222, 255, 0.13);
+      --border-strong: rgba(196, 222, 255, 0.25);
+      --text: #F2F7FF;
+      --text-muted: #93ADC9;
+      --accent: #FF6E54;
+      --accent-2: #FF8C73;
+      --accent-ink: #1D0905;
+      --accent-soft: rgba(255, 110, 84, 0.18);
+      --gold: #FBBF24;
+      --gold-ink: #241602;
+      --gold-soft: rgba(251, 191, 36, 0.16);
+      --sky: #38BDF8;
+      --sky-soft: rgba(56, 189, 248, 0.16);
+      --danger: #FB7185;
+      --danger-soft: rgba(251, 113, 133, 0.2);
+
+      /* Deep Atlantic Topographic Wave Background */
+      --table-bg:
+        radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 60%),
+        radial-gradient(circle at 20% 85%, rgba(255, 110, 84, 0.08) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='48' viewBox='0 0 80 48'%3E%3Cpath d='M0 24 Q20 8 40 24 T80 24 M0 48 Q20 32 40 48 T80 48 M0 0 Q20 -16 40 0 T80 0' fill='none' stroke='%237DD3FC' stroke-opacity='0.065' stroke-width='1.1'/%3E%3C/svg%3E"),
+        linear-gradient(175deg, #132340 0%, #0B1426 60%, #0D192E 100%);
+
+      --rack-top-rail: #5B82B0;
+      --rack-bg-grad: linear-gradient(180deg, #1D2D4D 0%, #121D34 52%, #0C1426 100%);
+      --rack-groove: rgba(0, 0, 0, 0.36);
+      --rack-label: #DCEAFF;
+
+      --tray-bg: rgba(8, 16, 32, 0.48);
+      --tray-valid-border: rgba(56, 189, 248, 0.4);
     }
 
     * {
@@ -47,7 +161,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--felt-bg);
+      background: var(--bg-base);
       color: var(--text);
       font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       min-height: 100dvh;
@@ -60,11 +174,16 @@
     .screen.active { display: flex; flex-direction: column; }
 
     /* ================= LOBBY SCREEN ================= */
+    #screen-lobby {
+      background: var(--table-bg);
+      background-attachment: fixed;
+    }
+
     .lobby-wrap {
       max-width: 460px;
       width: 100%;
       margin: 0 auto;
-      padding: 20px 14px 40px;
+      padding: 20px 14px 44px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -77,69 +196,96 @@
 
     .lobby-tiles-deco {
       display: inline-flex;
-      gap: 6px;
-      margin-bottom: 8px;
+      gap: 7px;
+      margin-bottom: 10px;
     }
 
     .deco-tile {
-      width: 34px;
-      height: 44px;
-      border-radius: 7px;
+      width: 36px;
+      height: 48px;
+      border-radius: 8px;
       background: var(--tile-bg);
-      box-shadow: 0 3px 0 var(--tile-lip), 0 6px 14px rgba(0,0,0,0.3);
+      box-shadow: 0 3.5px 0 var(--tile-lip), 0 8px 18px rgba(0,0,0,0.28);
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 18px;
+      font-size: 19px;
       padding: 3px;
+      border: 1px solid var(--tile-border);
     }
-    .deco-tile .joker-svg { width: 26px; height: 30px; }
+    .deco-tile:nth-child(1) { transform: rotate(-4deg); }
+    .deco-tile:nth-child(2) { transform: translateY(-3px) rotate(-1deg); }
+    .deco-tile:nth-child(3) { transform: translateY(-2px) rotate(2deg); }
+    .deco-tile:nth-child(4) { transform: rotate(5deg); }
+    .deco-tile .joker-svg { width: 27px; height: 31px; }
 
     .lobby-header h1 {
       margin: 0;
-      font-size: 25px;
+      font-size: 27px;
       font-weight: 900;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
     }
 
     .lobby-header p {
       margin: 3px 0 0;
       font-size: 13px;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 700;
+    }
+
+    /* THEME SWATCH BAR */
+    .theme-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .theme-pill {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 8px 6px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .theme-pill .sw {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.55);
+      flex-shrink: 0;
+    }
+    .theme-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.16);
     }
 
     .card {
-      background: var(--felt-light);
-      border: 1px solid var(--felt-border);
-      border-radius: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 13px;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.22);
     }
 
-    .card h2 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-    }
+    .card h2 { margin: 0; font-size: 15.5px; font-weight: 900; }
 
-    .name-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
+    .name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
     .field-group label {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -148,31 +294,26 @@
 
     .text-input, .num-input, .select-input {
       width: 100%;
-      height: 42px;
-      border-radius: 11px;
-      border: 1.5px solid rgba(255,255,255,0.16);
-      background: rgba(0,0,0,0.24);
-      color: #FFFFFF;
+      height: 43px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text);
       font-family: inherit;
       font-size: 14px;
       font-weight: 800;
       padding: 0 12px;
       outline: none;
     }
-    .text-input:focus, .num-input:focus, .select-input:focus { border-color: var(--emerald); }
-    .select-input option { background: #163C36; color: #FFFFFF; }
+    .text-input:focus, .num-input:focus, .select-input:focus { border-color: var(--accent); }
+    .select-input option { background: var(--bg-surface); color: var(--text); }
 
     /* VARIANT PRESET GRID */
-    .variant-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-    }
-
+    .variant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .variant-card {
-      background: rgba(0, 0, 0, 0.22);
-      border: 1.5px solid rgba(255, 255, 255, 0.12);
-      border-radius: 13px;
+      background: var(--bg-surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
       padding: 9px 10px;
       text-align: left;
       color: var(--text);
@@ -187,25 +328,19 @@
     .variant-card strong { font-size: 12.5px; font-weight: 900; display: flex; align-items: center; gap: 5px; }
     .variant-card span { font-size: 10.5px; color: var(--text-muted); font-weight: 600; line-height: 1.25; }
     .variant-card.active {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: var(--emerald);
-      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
     }
-    .variant-card.active strong { color: #6EE7B7; }
+    .variant-card.active strong { color: var(--accent); }
 
-    /* SEGMENTED CONTROLS & TARGET SCORE */
-    .seg-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
+    .seg-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .seg-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
-
     .seg-btn {
-      height: 36px;
+      height: 37px;
       border-radius: 10px;
-      border: 1.5px solid rgba(255,255,255,0.14);
-      background: rgba(0,0,0,0.22);
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface-2);
       color: var(--text-muted);
       font-family: inherit;
       font-size: 11.5px;
@@ -215,51 +350,37 @@
       transition: all 0.12s ease;
     }
     .seg-btn.active {
-      background: var(--emerald);
-      border-color: var(--emerald);
-      color: #052218;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
     }
 
-    .target-custom-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 2px;
-    }
-    .target-custom-row span {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .target-custom-row .num-input {
-      height: 36px;
-      width: 100px;
-      text-align: center;
-      font-size: 14px;
-    }
+    .target-custom-row { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+    .target-custom-row span { font-size: 11.5px; color: var(--text-muted); font-weight: 700; white-space: nowrap; }
+    .target-custom-row .num-input { height: 37px; width: 96px; text-align: center; font-size: 14px; }
 
     .scoring-hint {
       font-size: 11px;
       color: var(--text-muted);
-      line-height: 1.35;
+      line-height: 1.4;
       font-weight: 600;
-      background: rgba(0, 0, 0, 0.18);
-      border-radius: 9px;
-      padding: 7px 10px;
+      background: var(--bg-surface-2);
+      border-radius: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
     }
+    .scoring-hint strong { color: var(--text); }
 
-    /* ADVANCED DETAILS ACCORDION */
     details.adv-box {
-      background: rgba(0, 0, 0, 0.2);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 13px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 10px 12px;
     }
     details.adv-box summary {
       font-size: 12px;
       font-weight: 800;
-      color: #A7F3D0;
+      color: var(--accent);
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -270,21 +391,14 @@
     .adv-grid {
       margin-top: 11px;
       padding-top: 10px;
-      border-top: 1px solid rgba(255,255,255,0.1);
+      border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 9px;
     }
     .adv-full { grid-column: 1 / -1; }
 
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 2px 0;
-    }
-
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 0; }
     .toggle-info strong { display: block; font-size: 13px; font-weight: 800; }
     .toggle-info span { font-size: 11px; color: var(--text-muted); font-weight: 600; line-height: 1.3; display: block; }
 
@@ -292,7 +406,7 @@
       width: 46px;
       height: 26px;
       border-radius: 99px;
-      background: rgba(255,255,255,0.18);
+      background: var(--border-strong);
       border: none;
       position: relative;
       cursor: pointer;
@@ -309,52 +423,90 @@
       border-radius: 50%;
       background: #FFFFFF;
       transition: transform 0.18s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.22);
     }
-    .switch.on { background: var(--emerald); }
+    .switch.on { background: var(--accent); }
     .switch.on::after { transform: translateX(20px); }
 
     .btn {
       height: 46px;
-      border-radius: 13px;
+      border-radius: 14px;
       border: none;
       font-family: inherit;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       padding: 0 14px;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease;
       text-decoration: none;
     }
-    .btn:active:not(:disabled) { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.45; cursor: default; }
+    .btn:active:not(:disabled) { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.42; cursor: default; }
 
-    .btn-primary { background: var(--emerald); color: #062118; }
-    .btn-gold { background: var(--gold); color: #261602; }
-    .btn-whatsapp { background: #25D366; color: #062112; }
-    .btn-secondary { background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.15); }
-    .btn-warn { background: rgba(245, 158, 11, 0.2); color: #FDE68A; border: 1px solid rgba(245, 158, 11, 0.45); }
-    .btn-danger { background: rgba(239, 68, 68, 0.22); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
-    .btn.armed { background: var(--danger) !important; color: #FFFFFF !important; border-color: var(--danger) !important; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--accent-ink);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #F5B942 0%, #F59E0B 100%);
+      color: #241602;
+      box-shadow: 0 6px 16px rgba(245, 185, 66, 0.28);
+    }
+    .btn-whatsapp { background: #25D366; color: #052010; }
+    .btn-secondary {
+      background: var(--bg-surface-2);
+      color: var(--text);
+      border: 1.5px solid var(--border-strong);
+    }
+    .btn-warn {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1.5px solid rgba(245, 185, 66, 0.4);
+    }
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1.5px solid rgba(244, 63, 94, 0.35);
+    }
+    .btn.armed {
+      background: var(--danger) !important;
+      color: #FFFFFF !important;
+      border-color: var(--danger) !important;
+    }
+
+    /* Dark-dock button overrides so buttons inside dark HUD/Dock always stay crisp in Terracotta light theme */
+    .dark-surface { color: #FAF6FF; }
+    .dark-surface .btn-secondary {
+      background: rgba(255, 255, 255, 0.11);
+      color: #FAF6FF;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .dark-surface .btn-danger {
+      background: rgba(244, 63, 94, 0.2);
+      color: #FDA4AF;
+      border-color: rgba(244, 63, 94, 0.38);
+    }
 
     .setup-alert {
-      background: rgba(245, 158, 11, 0.16);
-      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
       border-radius: 14px;
       padding: 13px;
       font-size: 12.5px;
       line-height: 1.45;
-      color: #FDE68A;
+      color: var(--text);
       display: none;
     }
     .setup-alert.show { display: block; }
-    .setup-alert strong { color: #FFFFFF; }
 
     .link-box {
-      background: rgba(0,0,0,0.25);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 11.5px;
@@ -362,7 +514,6 @@
       word-break: break-all;
       font-family: monospace;
     }
-
     .resume-actions { display: flex; gap: 8px; }
 
     /* ================= GAME SCREEN ================= */
@@ -372,76 +523,117 @@
       margin: 0 auto;
       height: 100dvh;
       overflow: hidden;
+      position: relative;
+      box-shadow: 0 0 60px rgba(0,0,0,0.45);
     }
 
-    /* TOP HUD */
+    /* AIRY TOP GLASS HUD */
     .hud {
-      background: rgba(9, 28, 25, 0.96);
-      border-bottom: 1px solid var(--felt-border);
-      padding: 8px 10px;
+      background: var(--hud-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 11px 7px;
       flex-shrink: 0;
       z-index: 20;
+      color: #FAF6FF;
     }
 
     .hud-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 7px;
     }
 
     .turn-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
+      gap: 7px;
+      padding: 6px 12px;
       border-radius: 99px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 900;
       white-space: nowrap;
+      transition: all 0.2s ease;
     }
-    .turn-pill.mine { background: var(--emerald); color: #052218; }
-    .turn-pill.wait { background: rgba(255,255,255,0.12); color: #E2EFEA; }
-    .turn-pill.done { background: var(--gold); color: #261602; }
+    .turn-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .turn-pill.mine {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--accent-ink);
+      box-shadow: 0 0 18px rgba(255, 107, 74, 0.35);
+    }
+    .turn-pill.mine .turn-dot {
+      animation: livePulse 1.5s infinite;
+    }
+    .turn-pill.wait {
+      background: rgba(255,255,255,0.11);
+      color: #EAE4F5;
+    }
+    .turn-pill.done {
+      background: var(--gold);
+      color: #241602;
+    }
 
-    .hud-chips { display: flex; align-items: center; gap: 5px; }
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
 
-    .hud-chip {
-      background: rgba(255,255,255,0.09);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 10px;
-      padding: 5px 7px;
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--text);
+    .hud-right { display: flex; align-items: center; gap: 6px; }
+
+    .score-pill-btn {
+      background: rgba(245, 185, 66, 0.16);
+      border: 1px solid rgba(245, 185, 66, 0.4);
+      color: #FDE68A;
+      border-radius: 99px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
       white-space: nowrap;
     }
-    .hud-chip.timer-chip {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(16, 185, 129, 0.35);
-      color: #6EE7B7;
+    .score-pill-btn:active { transform: scale(0.95); }
+
+    .timer-chip {
+      background: rgba(86, 204, 242, 0.16);
+      border: 1px solid rgba(86, 204, 242, 0.4);
+      color: #BAE6FD;
+      border-radius: 99px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 900;
       font-variant-numeric: tabular-nums;
       display: none;
     }
-    .hud-chip.timer-chip.show { display: inline-block; }
-    .hud-chip.timer-chip.low {
-      background: rgba(239, 68, 68, 0.25);
-      border-color: rgba(239, 68, 68, 0.55);
-      color: #FCA5A5;
+    .timer-chip.show { display: inline-block; }
+    .timer-chip.low {
+      background: rgba(244, 63, 94, 0.28);
+      border-color: rgba(244, 63, 94, 0.65);
+      color: #FECDD3;
     }
 
     .hud-icon-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(255,255,255,0.08);
+      width: 33px;
+      height: 33px;
+      border-radius: 11px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.09);
       color: #FFFFFF;
-      font-size: 14px;
+      font-size: 15px;
       cursor: pointer;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
+    .hud-icon-btn:active { transform: scale(0.92); }
 
     .hud-sub {
       display: flex;
@@ -450,31 +642,24 @@
       gap: 8px;
       margin-top: 6px;
       font-size: 11px;
-      color: var(--text-muted);
+      color: rgba(240, 232, 255, 0.72);
       font-weight: 700;
     }
-
+    .hud-meta-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .hud-meta-pills b { color: #FFFFFF; }
     .last-action-text {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
       flex: 1;
+      text-align: right;
     }
-
-    .score-pill-btn {
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.38);
-      color: #FDE68A;
-      border-radius: 99px;
-      padding: 2px 8px;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .score-pill-btn:active { transform: scale(0.95); }
 
     .timer-bar-wrap {
       margin-top: 6px;
@@ -487,110 +672,186 @@
     .timer-bar-wrap.show { display: block; }
     .timer-bar-fill {
       height: 100%;
-      background: var(--emerald);
+      background: linear-gradient(90deg, var(--accent), var(--gold));
       width: 100%;
-      transition: width 0.4s linear, background 0.3s ease;
+      transition: width 0.4s linear;
     }
     .timer-bar-fill.low { background: var(--danger); }
 
-    /* TABLE AREA */
+    /* ATMOSPHERIC TABLETOP AREA */
     .table-area {
       flex: 1;
       overflow-y: auto;
-      padding: 12px 10px 18px;
-      background: radial-gradient(circle at 50% 20%, #19453E 0%, #0F2B27 80%);
+      padding: 14px 11px 44px;
+      background: var(--table-bg);
       display: flex;
       flex-direction: column;
       gap: 10px;
+      position: relative;
     }
 
     .table-empty {
       margin: auto;
       text-align: center;
-      padding: 24px 18px;
+      padding: 22px 18px;
       color: var(--text-muted);
       max-width: 320px;
+      background: rgba(0, 0, 0, 0.14);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(6px);
     }
-    .table-empty strong { display: block; font-size: 15px; color: var(--text); margin-bottom: 6px; }
-    .table-empty p { margin: 0; font-size: 12.5px; line-height: 1.45; font-weight: 600; }
+    [data-theme="terracotta"] .table-empty {
+      background: rgba(255, 250, 244, 0.72);
+    }
+    .table-empty strong { display: block; font-size: 15px; color: var(--text); margin-bottom: 6px; font-weight: 900; }
+    .table-empty p { margin: 0; font-size: 12.5px; line-height: 1.45; font-weight: 700; }
 
     .melds-wrap {
       display: flex;
       flex-wrap: wrap;
       align-content: flex-start;
-      gap: 9px;
+      gap: 10px 8px;
     }
 
     .meld-tray {
-      background: rgba(0, 0, 0, 0.24);
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
-      border-radius: 13px;
-      padding: 5px 6px 8px;
+      background: var(--tray-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 6px 7px 9px;
       display: inline-flex;
       align-items: center;
       gap: 3px;
       position: relative;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.18s ease, transform 0.14s ease;
       cursor: pointer;
       max-width: 100%;
       flex-wrap: wrap;
+      backdrop-filter: blur(4px);
     }
-    .meld-tray.valid { border-color: rgba(16, 185, 129, 0.45); }
-    .meld-tray.invalid { border-color: rgba(239, 68, 68, 0.85); border-style: dashed; background: rgba(239, 68, 68, 0.12); }
-    .meld-tray.drop-ready { border-color: var(--emerald); background: rgba(16, 185, 129, 0.14); }
-    .meld-tray.locked-old { opacity: 0.88; }
+    .meld-tray.valid { border-color: var(--tray-valid-border); }
+    .meld-tray.invalid {
+      border-color: var(--danger);
+      border-style: dashed;
+      background: var(--danger-soft);
+    }
+    .meld-tray.drop-ready {
+      border-color: var(--border-strong);
+    }
+    /* SMART FIT GLOW: glows warm gold when selected tile(s) validly fit into this meld! */
+    .meld-tray.smart-fit {
+      border-color: var(--gold) !important;
+      background: rgba(245, 185, 66, 0.18) !important;
+      box-shadow: 0 0 0 2px rgba(245, 185, 66, 0.32), 0 8px 20px rgba(245, 185, 66, 0.2);
+      transform: translateY(-2px);
+    }
+    .meld-tray.locked-old { opacity: 0.85; }
 
     .meld-badge {
       position: absolute;
-      top: -8px;
-      right: 6px;
+      top: -9px;
+      right: 7px;
       font-size: 9px;
       font-weight: 900;
-      padding: 1px 6px;
+      padding: 1.5px 7px;
       border-radius: 99px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.22);
     }
     .meld-badge.err { background: var(--danger); color: #FFFFFF; }
-    .meld-badge.pts { background: var(--emerald); color: #042117; }
+    .meld-badge.pts { background: var(--gold); color: #241602; }
+    .meld-badge.fit { background: var(--gold); color: #241602; animation: fitPop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
 
-    .new-meld-dropzone {
-      border: 2px dashed rgba(255, 255, 255, 0.26);
-      border-radius: 13px;
+    @keyframes fitPop {
+      0% { transform: scale(0.7); }
+      100% { transform: scale(1); }
+    }
+
+    .tap-table-hint {
+      margin-top: 6px;
+      border: 2px dashed var(--accent);
+      border-radius: 14px;
       padding: 11px 14px;
-      color: var(--text-muted);
+      color: var(--text);
       font-size: 12.5px;
       font-weight: 800;
       text-align: center;
       cursor: pointer;
-      background: rgba(255, 255, 255, 0.04);
-      transition: all 0.15s ease;
+      background: var(--accent-soft);
       display: none;
     }
-    .new-meld-dropzone.show { display: block; }
-    .new-meld-dropzone.highlight { border-color: var(--emerald); color: #A7F3D0; background: rgba(16, 185, 129, 0.15); }
+    .tap-table-hint.show { display: block; }
 
-    /* TACTILE RUMMIKUB TILE */
+    /* FLOATING TABLE COMPACT ZOOM BUTTON */
+    .zoom-fab {
+      position: sticky;
+      bottom: 8px;
+      align-self: flex-end;
+      margin-top: auto;
+      background: var(--hud-bg);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #FAF6FF;
+      border-radius: 99px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+      display: none;
+      z-index: 10;
+    }
+    .zoom-fab.show { display: inline-flex; align-items: center; gap: 4px; }
+
+    /* COMPACT TABLE MODE (for crowded late-game boards) */
+    .table-area.compact-mode .melds-wrap { gap: 6px; }
+    .table-area.compact-mode .meld-tray { padding: 4px 5px 6px; border-radius: 10px; gap: 2px; }
+    .table-area.compact-mode .tile:not(.in-rack) { width: 30px; height: 42px; border-radius: 6px; }
+    .table-area.compact-mode .tile:not(.in-rack) .t-num { font-size: 16px; }
+    .table-area.compact-mode .tile:not(.in-rack) .t-dot { width: 4px; height: 4px; margin-top: 2px; }
+    .table-area.compact-mode .tile:not(.in-rack).is-joker .joker-svg { width: 24px; height: 28px; }
+
+    /* TACTILE PRESS-MOLDED CERAMIC RUMMIKUB TILES */
     .tile {
-      width: 36px;
-      height: 50px;
-      border-radius: 7px;
-      background: var(--tile-bg);
+      width: 37px;
+      height: 51px;
+      border-radius: 8px;
+      background: var(--tile-dimple), var(--tile-bg);
       border: 1px solid var(--tile-border);
-      box-shadow: 0 3px 0 var(--tile-lip), 0 4px 8px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 3.5px 0 var(--tile-lip), 0 5px 10px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255,255,255,0.9);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       position: relative;
       cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, outline 0.12s ease;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, outline 0.12s ease;
       flex-shrink: 0;
     }
-    .tile.in-rack { width: 40px; height: 54px; }
-    .tile .t-num { font-size: 19px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
-    .tile.in-rack .t-num { font-size: 21px; }
-    .tile .t-dot { width: 5px; height: 5px; border-radius: 50%; margin-top: 3px; opacity: 0.75; }
+
+    /* Adaptive rack tile sizes for maximum mobile thumb comfort */
+    .tile.in-rack { width: 44px; height: 60px; border-radius: 9px; }
+    .rack-tiles.density-med .tile.in-rack { width: 40px; height: 55px; }
+    .rack-tiles.density-high .tile.in-rack { width: 36px; height: 50px; border-radius: 7px; }
+
+    .tile .t-num {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    .tile.in-rack .t-num { font-size: 23px; }
+    .rack-tiles.density-med .tile.in-rack .t-num { font-size: 21px; }
+    .rack-tiles.density-high .tile.in-rack .t-num { font-size: 19px; }
+
+    .tile .t-dot {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      margin-top: 3px;
+      opacity: 0.78;
+    }
 
     .tile.c-red { color: var(--c-red); }
     .tile.c-red .t-dot { background: var(--c-red); }
@@ -601,60 +862,74 @@
     .tile.c-black { color: var(--c-black); }
     .tile.c-black .t-dot { background: var(--c-black); }
 
-    .tile.is-joker { padding: 3px 2px; background: linear-gradient(180deg, #FFFFFF 0%, #FAF4E6 100%); }
+    .tile.is-joker {
+      padding: 3px 2px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FDF2DA 100%);
+      border-color: #E8C987;
+    }
     .tile.is-joker .joker-svg { width: 30px; height: 35px; display: block; }
-    .tile.in-rack.is-joker .joker-svg { width: 33px; height: 38px; }
+    .tile.in-rack.is-joker .joker-svg { width: 35px; height: 41px; }
+    .rack-tiles.density-med .tile.in-rack.is-joker .joker-svg { width: 32px; height: 37px; }
+    .rack-tiles.density-high .tile.in-rack.is-joker .joker-svg { width: 29px; height: 34px; }
 
     .tile.selected {
-      transform: translateY(-7px);
-      outline: 2.5px solid var(--emerald);
-      box-shadow: 0 5px 0 var(--tile-lip), 0 10px 18px rgba(16, 185, 129, 0.45);
-      z-index: 5;
+      transform: translateY(-9px) scale(1.05);
+      outline: 2.5px solid var(--accent);
+      box-shadow: 0 5px 0 var(--tile-lip), 0 12px 22px rgba(255, 107, 74, 0.48);
+      z-index: 6;
     }
     .tile.selected-table {
-      transform: translateY(-5px);
+      transform: translateY(-6px) scale(1.04);
       outline: 2.5px solid var(--gold);
-      box-shadow: 0 5px 0 var(--tile-lip), 0 8px 16px rgba(245, 158, 11, 0.45);
-      z-index: 5;
+      box-shadow: 0 5px 0 var(--tile-lip), 0 10px 18px rgba(245, 185, 66, 0.5);
+      z-index: 6;
     }
-    .tile.newly-drawn { outline: 2.5px solid var(--gold); animation: pulseGold 1.4s ease 2; }
-    .tile.hint-highlight { box-shadow: 0 3px 0 var(--tile-lip), 0 0 0 2px var(--gold); }
+    .tile.newly-drawn {
+      outline: 2.5px solid var(--gold);
+      animation: pulseGold 1.4s ease 2;
+    }
+    .tile.hint-highlight {
+      box-shadow: 0 3.5px 0 var(--tile-lip), 0 0 0 2.5px var(--gold);
+    }
 
     @keyframes pulseGold {
-      0%, 100% { box-shadow: 0 3px 0 var(--tile-lip), 0 0 0 0 rgba(245, 158, 11, 0.7); }
-      50% { box-shadow: 0 3px 0 var(--tile-lip), 0 0 0 8px rgba(245, 158, 11, 0); }
+      0%, 100% { box-shadow: 0 3.5px 0 var(--tile-lip), 0 0 0 0 rgba(245, 185, 66, 0.75); }
+      50% { box-shadow: 0 3.5px 0 var(--tile-lip), 0 0 0 9px rgba(245, 185, 66, 0); }
     }
 
     .tile .from-rack-pip {
       position: absolute;
       top: 3px;
       right: 3px;
-      width: 6px;
-      height: 6px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 50%;
-      background: var(--emerald);
+      background: var(--accent);
+      box-shadow: 0 0 0 1.5px #FFFDF9;
     }
 
-    /* OPENING HINT BAR */
+    /* OPENING HINT BAR (compact & collapsible) */
     .opening-bar {
-      background: rgba(11, 34, 30, 0.96);
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 7px 10px;
+      background: var(--dock-bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 7px 11px;
       display: none;
       flex-direction: column;
       gap: 7px;
       flex-shrink: 0;
+      color: #FAF6FF;
     }
     .opening-bar.show { display: flex; }
     .opening-bar.ready {
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.2) 0%, rgba(11, 34, 30, 0.96) 100%);
-      border-top-color: rgba(16, 185, 129, 0.48);
+      background: linear-gradient(90deg, rgba(245, 185, 66, 0.22) 0%, var(--dock-bg) 100%);
+      border-top-color: rgba(245, 185, 66, 0.55);
     }
     .opening-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .opening-status { font-size: 12px; font-weight: 800; color: #FDE68A; line-height: 1.3; }
-    .opening-bar.ready .opening-status { color: #6EE7B7; }
+    .opening-status { font-size: 12px; font-weight: 800; color: rgba(250, 246, 255, 0.85); line-height: 1.3; }
+    .opening-bar.ready .opening-status { color: #FDE68A; }
+
     .opening-toggle-btn {
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.1);
       color: #FFFFFF;
       border-radius: 9px;
@@ -667,24 +942,24 @@
       flex-shrink: 0;
     }
     .opening-bar.ready .opening-toggle-btn {
-      background: rgba(16, 185, 129, 0.25);
-      border-color: rgba(16, 185, 129, 0.55);
-      color: #A7F3D0;
+      background: rgba(245, 185, 66, 0.26);
+      border-color: rgba(245, 185, 66, 0.65);
+      color: #FEF3C7;
     }
     .opening-drawer {
       display: none;
       flex-wrap: wrap;
       gap: 6px;
-      padding-top: 4px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      padding-top: 5px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
     }
     .opening-drawer.open { display: flex; }
     .hint-meld-chip {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 10px;
       padding: 4px 7px;
       cursor: pointer;
@@ -697,7 +972,7 @@
       height: 22px;
       padding: 0 3px;
       border-radius: 4px;
-      background: var(--tile-bg);
+      background: #FFFDF8;
       font-size: 12px;
       font-weight: 900;
       line-height: 1;
@@ -707,83 +982,108 @@
     .hm-tile.c-amber { color: var(--c-amber); }
     .hm-tile.c-black { color: var(--c-black); }
     .hm-tile .joker-svg { width: 15px; height: 17px; display: block; }
-    .hm-pts { font-size: 10.5px; font-weight: 800; color: #A7C2BC; margin-left: 2px; }
+    .hm-pts { font-size: 10.5px; font-weight: 800; color: #FDE68A; margin-left: 2px; }
 
-    /* CONTEXT SELECTION BAR */
-    .sel-bar {
-      background: #102420;
-      border-top: 1px solid rgba(255,255,255,0.12);
-      padding: 6px 10px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .sel-bar.show { display: flex; }
-    .sel-label { font-size: 11.5px; font-weight: 800; color: #A7F3D0; white-space: nowrap; }
-    .sel-actions { display: flex; gap: 5px; flex-wrap: nowrap; }
-    .mini-btn {
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.1);
-      color: #FFFFFF;
-      border-radius: 9px;
-      padding: 6px 9px;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .mini-btn.accent { background: var(--emerald); border-color: var(--emerald); color: #052218; }
-    .mini-btn.warn { background: rgba(245, 158, 11, 0.22); border-color: rgba(245, 158, 11, 0.5); color: #FDE68A; }
-
-    /* TURN ACTION BAR */
-    .action-bar {
-      background: #0B1F1C;
+    /* UNIFIED SMART THUMB ACTION DOCK (single clean row!) */
+    .action-dock {
+      background: var(--dock-bg);
       border-top: 1px solid rgba(255,255,255,0.1);
       padding: 8px 10px;
       display: flex;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
       flex-shrink: 0;
     }
-    .action-bar .btn { height: 44px; border-radius: 12px; font-size: 13.5px; }
-    .wait-banner { flex: 1; text-align: center; font-size: 12.5px; font-weight: 800; color: var(--text-muted); padding: 6px 4px; }
-
-    /* PRIVATE SPIELBÄNKCHEN */
-    .rack-dock {
-      background: linear-gradient(180deg, var(--rack-rim) 0%, var(--rack-bg) 24%);
-      border-top: 2px solid #523F2E;
-      padding: 8px 10px calc(10px + var(--safe-bottom));
-      flex-shrink: 0;
-      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+    .action-dock .btn {
+      height: 46px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      padding: 0 12px;
     }
-    .rack-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-    .rack-title { font-size: 11.5px; font-weight: 800; color: #E7D7C1; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .open-pill { font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 99px; background: rgba(245, 158, 11, 0.2); color: #FCD34D; }
-    .open-pill.opened { background: rgba(16, 185, 129, 0.22); color: #6EE7B7; }
+    .action-dock .btn-icon-sq {
+      width: 46px;
+      padding: 0;
+      flex-shrink: 0;
+      font-size: 17px;
+    }
+    .wait-banner {
+      flex: 1;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: rgba(240, 232, 255, 0.72);
+      padding: 6px 4px;
+    }
+
+    /* PRIVATE SPIELBÄNKCHEN WITH REAL 3D SHELF GROOVE FEEL */
+    .rack-dock {
+      background: var(--rack-bg-grad);
+      border-top: 2.5px solid var(--rack-top-rail);
+      padding: 8px 10px calc(11px + var(--safe-bottom));
+      flex-shrink: 0;
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .rack-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .rack-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--rack-label);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .open-pill {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(245, 185, 66, 0.2);
+      color: #FDE68A;
+    }
+    .open-pill.opened {
+      background: rgba(86, 204, 242, 0.2);
+      color: #BAE6FD;
+    }
+
     .rack-tools { display: flex; gap: 5px; }
     .sort-btn {
-      border: 1px solid rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.18);
       background: rgba(255,255,255,0.09);
-      color: #F5EBE0;
-      border-radius: 8px;
-      padding: 4px 9px;
+      color: #F5EEFF;
+      border-radius: 9px;
+      padding: 4px 10px;
       font-family: inherit;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
     }
-    .sort-btn.active { background: var(--emerald); border-color: var(--emerald); color: #052218; }
+    .sort-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
     .rack-tiles {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      max-height: 174px;
+      gap: 7px 5px;
+      max-height: 184px;
       overflow-y: auto;
-      padding: 8px 2px 6px;
+      padding: 10px 6px 8px;
       justify-content: flex-start;
+      background: var(--rack-groove);
+      border-radius: 14px;
+      box-shadow: inset 0 3px 8px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.08);
     }
 
     /* TOAST & MODALS */
@@ -792,16 +1092,16 @@
       top: 14px;
       left: 50%;
       transform: translateX(-50%) translateY(-80px);
-      background: #081C18;
-      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: var(--hud-bg);
+      border: 1.5px solid var(--accent);
       color: #FFFFFF;
-      padding: 9px 16px;
+      padding: 9px 17px;
       border-radius: 99px;
       font-size: 12.5px;
       font-weight: 800;
       z-index: 100;
-      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
-      transition: transform 0.22s ease;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
       max-width: 92vw;
       text-align: center;
     }
@@ -810,19 +1110,19 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.74);
+      background: rgba(8, 6, 18, 0.74);
       display: none;
       place-items: center;
       padding: 16px;
       z-index: 90;
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(6px);
     }
     .modal-backdrop.open { display: grid; }
 
     .modal-box {
-      background: var(--felt-light);
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 22px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 24px;
       padding: 18px;
       max-width: 380px;
       width: 100%;
@@ -831,7 +1131,7 @@
       display: flex;
       flex-direction: column;
       gap: 11px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.5);
     }
 
     .modal-box h3 { margin: 0; font-size: 18.5px; font-weight: 900; text-align: center; }
@@ -839,8 +1139,9 @@
 
     .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .score-card {
-      background: rgba(0,0,0,0.22);
-      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 10px 8px;
       text-align: center;
     }
@@ -851,51 +1152,50 @@
       margin-top: 6px;
       height: 5px;
       border-radius: 99px;
-      background: rgba(255,255,255,0.12);
+      background: var(--border);
       overflow: hidden;
     }
     .progress-mini-fill {
       height: 100%;
-      background: var(--emerald);
+      background: linear-gradient(90deg, var(--accent), var(--gold));
       border-radius: 99px;
       transition: width 0.25s ease;
     }
     .progress-mini-fill.danger { background: var(--danger); }
 
     .series-banner {
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 185, 66, 0.42);
+      border-radius: 13px;
       padding: 9px 12px;
       text-align: center;
       font-size: 12.5px;
       font-weight: 800;
-      color: #FDE68A;
+      color: var(--text);
     }
     .series-banner.match-win {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.32), rgba(16, 185, 129, 0.22));
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.3), rgba(255, 107, 74, 0.22));
       border-color: var(--gold);
-      color: #FFFFFF;
       font-size: 14px;
     }
 
     .rules-summary {
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 11px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 9px 11px;
       font-size: 11.5px;
       color: var(--text-muted);
       line-height: 1.45;
       font-weight: 700;
     }
-    .rules-summary strong { color: #FFFFFF; }
+    .rules-summary strong { color: var(--text); }
 
     .history-list { max-height: 190px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
     .history-row {
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
       padding: 8px 10px;
       display: flex;
       align-items: center;
@@ -903,14 +1203,14 @@
       gap: 8px;
       font-size: 12px;
     }
-    .history-row .h-left strong { display: block; font-size: 12.5px; color: #FFFFFF; }
+    .history-row .h-left strong { display: block; font-size: 12.5px; color: var(--text); }
     .history-row .h-left span { font-size: 10.5px; color: var(--text-muted); font-weight: 600; }
     .history-row .h-pts { font-weight: 900; font-size: 13px; white-space: nowrap; }
-    .history-row .h-pts.pos { color: #6EE7B7; }
-    .history-row .h-pts.neg { color: #FCA5A5; }
+    .history-row .h-pts.pos { color: var(--gold); }
+    .history-row .h-pts.neg { color: var(--danger); }
     .history-row .h-pts.draw { color: var(--text-muted); }
 
-    .menu-divider { height: 1px; background: rgba(255, 255, 255, 0.12); margin: 2px 0; }
+    .menu-divider { height: 1px; background: var(--border); margin: 2px 0; }
   </style>
 </head>
 <body>
@@ -968,7 +1268,7 @@
           <div class="progress-mini" id="sbOppBarWrap" style="display:none"><div class="progress-mini-fill" id="sbOppBar"></div></div>
         </div>
       </div>
-      <p id="sbMatchWinsInfo" style="display:none; font-size:12px; color:#FDE68A; font-weight:800;"></p>
+      <p id="sbMatchWinsInfo" style="display:none; font-size:12px; color:var(--gold); font-weight:800;"></p>
       <div class="history-list" id="sbHistoryList"></div>
       <button class="btn btn-primary" id="scoreCloseBtn" type="button">Schließen</button>
     </div>
@@ -979,6 +1279,16 @@
     <div class="modal-box">
       <h3>⚙️ Spiel-Menü</h3>
       <div class="rules-summary" id="menuRulesSummary"></div>
+
+      <div class="field-group">
+        <label>Farbwelt &amp; Hintergrund</label>
+        <div class="theme-bar" id="menuThemeBar">
+          <button class="theme-pill active" data-theme-pick="midnight" type="button"><span class="sw" style="background:linear-gradient(135deg,#251946,#FF6B4A)"></span>Samt</button>
+          <button class="theme-pill" data-theme-pick="terracotta" type="button"><span class="sw" style="background:linear-gradient(135deg,#EFE5D8,#C9512C)"></span>Sand</button>
+          <button class="theme-pill" data-theme-pick="ocean" type="button"><span class="sw" style="background:linear-gradient(135deg,#0E1B33,#38BDF8)"></span>Ozean</button>
+        </div>
+      </div>
+
       <div class="toggle-row">
         <div class="toggle-info">
           <strong>Spiel-Töne</strong>
@@ -986,8 +1296,10 @@
         </div>
         <button class="switch on" id="menuSoundSwitch" type="button" aria-label="Ton an/aus"></button>
       </div>
+
       <button class="btn btn-secondary" id="menuScoreBtn" type="button">🏆 Spielstand &amp; letzte Runden</button>
       <button class="btn btn-secondary" id="menuShareBtn" type="button">🔗 Spiel-Link teilen / kopieren</button>
+      <button class="btn btn-secondary" id="menuLobbyBtn" type="button">🏠 Zum Hauptmenü (Spiel bleibt gespeichert)</button>
       <div class="menu-divider"></div>
       <button class="btn btn-warn" id="menuRestartBtn" type="button">🔄 Laufende Runde neu starten</button>
       <button class="btn btn-warn" id="menuResetScoreBtn" type="button">🧹 Spielstand auf 0 setzen</button>
@@ -1010,13 +1322,18 @@
     <div class="lobby-wrap">
       <div class="lobby-header">
         <div class="lobby-tiles-deco">
-          <div class="deco-tile" style="color:#D62828">7</div>
-          <div class="deco-tile" style="color:#1D4ED8">7</div>
+          <div class="deco-tile" style="color:#DC2626">7</div>
+          <div class="deco-tile" style="color:#2563EB">7</div>
           <div class="deco-tile" style="color:#D97706">7</div>
-          <div class="deco-tile" style="color:#D62828" id="lobbyJokerDeco"></div>
+          <div class="deco-tile" style="color:#DC2626" id="lobbyJokerDeco"></div>
         </div>
         <h1>Rummikub Duo</h1>
-        <p>2 Geräte · Verdeckte Spielbänkchen · Alle Varianten</p>
+      </div>
+
+      <div class="theme-bar" id="lobbyThemeBar">
+        <button class="theme-pill active" data-theme-pick="midnight" type="button"><span class="sw" style="background:linear-gradient(135deg,#251946,#FF6B4A)"></span>Nacht-Samt</button>
+        <button class="theme-pill" data-theme-pick="terracotta" type="button"><span class="sw" style="background:linear-gradient(135deg,#EFE5D8,#C9512C)"></span>Terrakotta</button>
+        <button class="theme-pill" data-theme-pick="ocean" type="button"><span class="sw" style="background:linear-gradient(135deg,#0E1B33,#38BDF8)"></span>Ozean</button>
       </div>
 
       <div class="setup-alert" id="redisAlert">
@@ -1047,7 +1364,6 @@
           </div>
         </div>
 
-        <!-- 1. VARIANT PRESETS -->
         <div class="field-group">
           <label>1 · Spielvariante wählen</label>
           <div class="variant-grid" id="variantGrid">
@@ -1074,7 +1390,6 @@
           </div>
         </div>
 
-        <!-- 2. TARGET SCORE (501 / CUSTOM / ENDLESS) -->
         <div class="field-group">
           <label>2 · Zielpunktzahl (Match-Limit)</label>
           <div class="seg-row cols-4" id="targetPresets">
@@ -1089,7 +1404,6 @@
           </div>
         </div>
 
-        <!-- 3. SCORING MODE -->
         <div class="field-group">
           <label>3 · Punktewertung</label>
           <div class="seg-row" id="scoringModeRow">
@@ -1097,12 +1411,9 @@
             <button class="seg-btn" data-scoring="plus_minus" type="button">+/− Offiziell</button>
             <button class="seg-btn" data-scoring="penalty_limit" type="button">Straf-Limit</button>
           </div>
-          <div class="scoring-hint" id="scoringHint">
-            <strong>Nur Pluspunkte (ideal für 501):</strong> Sieger kassiert Reststeine des Gegners als +, Verlierer bleibt bei 0. Wer zuerst 501 erreicht, gewinnt!
-          </div>
+          <div class="scoring-hint" id="scoringHint"></div>
         </div>
 
-        <!-- 4. BONUS RULE -->
         <div class="toggle-row">
           <div class="toggle-info">
             <strong>⚡ Bonus: „Auf einen Schlag“ (×2)</strong>
@@ -1111,7 +1422,6 @@
           <button class="switch" id="optDoubleSwitch" type="button" aria-label="Auf einen Schlag Bonus"></button>
         </div>
 
-        <!-- 5. ALL INDIVIDUAL RULE OVERRIDES -->
         <details class="adv-box">
           <summary>
             <span>🎛️ Alle Einzelregeln frei anpassen</span>
@@ -1127,7 +1437,7 @@
               <input class="num-input" id="advStartTiles" type="number" min="7" max="20" value="14" />
             </div>
             <div class="field-group">
-              <label for="advTimerSec">Zugtimer (Sek., 0=Aus)</label>
+              <label for="advTimerSec">Zugtimer (Sek.)</label>
               <select class="select-input" id="advTimerSec">
                 <option value="0">Aus (entspannt)</option>
                 <option value="60">60 Sekunden</option>
@@ -1194,18 +1504,20 @@
   <section class="screen" id="screen-game">
     <header class="hud">
       <div class="hud-top">
-        <div class="turn-pill wait" id="turnPill">⏳ Lädt...</div>
-        <div class="hud-chips">
-          <span class="hud-chip timer-chip" id="timerChip">⏱ 60s</span>
-          <span class="hud-chip" id="oppChip">Gegner: 14</span>
-          <span class="hud-chip" id="poolChip">Vorrat: 78</span>
-          <button class="hud-icon-btn" id="openShareBtn" type="button" title="Link teilen">🔗</button>
-          <button class="hud-icon-btn" id="openMenuBtn" type="button" title="Spiel-Menü &amp; Reset">⚙️</button>
+        <div class="turn-pill wait" id="turnPill"><span class="turn-dot"></span><span id="turnPillText">Lädt...</span></div>
+        <div class="hud-right">
+          <span class="timer-chip" id="timerChip">⏱ 60s</span>
+          <button class="score-pill-btn" id="scorePillBtn" type="button" title="Gesamtspielstand">🏆 0:0 · R1</button>
+          <button class="hud-icon-btn" id="openMenuBtn" type="button" title="Spiel-Menü &amp; Design">⚙️</button>
         </div>
       </div>
       <div class="hud-sub">
-        <span class="last-action-text" id="lastActionText">Spielstand wird geladen...</span>
-        <button class="score-pill-btn" id="scorePillBtn" type="button" title="Gesamtspielstand anzeigen">🏆 0/501 · R1</button>
+        <div class="hud-meta-pills">
+          <span id="oppChip">Gegner: <b>14</b></span>
+          <span>·</span>
+          <span id="poolChip">Vorrat: <b>78</b></span>
+        </div>
+        <span class="last-action-text" id="lastActionText">Lade Spielstand...</span>
       </div>
       <div class="timer-bar-wrap" id="timerBarWrap">
         <div class="timer-bar-fill" id="timerBarFill"></div>
@@ -1218,7 +1530,8 @@
         <p id="tableEmptyDesc">Spielstand wird geladen...</p>
       </div>
       <div class="melds-wrap" id="meldsWrap"></div>
-      <div class="new-meld-dropzone" id="newMeldDropzone">+ Neue Reihe mit Auswahl starten</div>
+      <div class="tap-table-hint" id="tapTableHint">+ Hier tippen für neue Reihe</div>
+      <button class="zoom-fab" id="zoomFab" type="button">🔍 Kompakt</button>
     </main>
 
     <!-- OPENING HINT BAR -->
@@ -1230,24 +1543,23 @@
       <div class="opening-drawer" id="openingDrawer"></div>
     </div>
 
-    <!-- SELECTION CONTEXT BAR -->
-    <div class="sel-bar" id="selBar">
-      <span class="sel-label" id="selLabel">1 Stein gewählt</span>
-      <div class="sel-actions">
-        <button class="mini-btn accent" id="selNewMeldBtn" type="button">+ Neue Reihe</button>
-        <button class="mini-btn warn" id="selSplitBtn" type="button" style="display:none">✂️ Trennen</button>
-        <button class="mini-btn" id="selToRackBtn" type="button" style="display:none">↩ Bänkchen</button>
-        <button class="mini-btn" id="selClearBtn" type="button">✕</button>
-      </div>
-    </div>
-
-    <!-- TURN ACTION BAR -->
-    <div class="action-bar" id="actionBar">
+    <!-- UNIFIED SMART THUMB ACTION DOCK -->
+    <div class="action-dock dark-surface" id="actionDock">
+      <!-- Waiting state -->
       <div class="wait-banner" id="waitBanner" style="display:none">⏳ Warte auf den Zug...</div>
-      <button class="btn btn-secondary" id="refreshBtn" type="button" style="display:none; width:46px; padding:0">🔄</button>
-      <button class="btn btn-danger" id="resetTurnBtn" type="button" style="display:none; flex:0.8">↺ Reset</button>
+      <button class="btn btn-secondary btn-icon-sq" id="refreshBtn" type="button" style="display:none" title="Aktualisieren">🔄</button>
+
+      <!-- Selection state (thumb-friendly!) -->
+      <button class="btn btn-primary" id="selNewMeldBtn" type="button" style="display:none; flex:1.5">+ Neue Reihe</button>
+      <button class="btn btn-warn" id="selSplitBtn" type="button" style="display:none; flex:0.9">✂️ Trennen</button>
+      <button class="btn btn-secondary" id="selToRackBtn" type="button" style="display:none; flex:1">↩ Bänkchen</button>
+      <button class="btn btn-secondary btn-icon-sq" id="selClearBtn" type="button" style="display:none" title="Auswahl aufheben">✕</button>
+
+      <!-- Clean turn / Commit state -->
+      <button class="btn btn-danger btn-icon-sq" id="resetTurnBtn" type="button" style="display:none" title="Ganzen Zug zurücksetzen">↺</button>
+      <button class="btn btn-secondary btn-icon-sq" id="undoStepBtn" type="button" style="display:none" title="Letzten Schritt rückgängig">↩</button>
       <button class="btn btn-secondary" id="drawBtn" type="button" style="display:none; flex:1">🎴 Stein ziehen</button>
-      <button class="btn btn-primary" id="commitBtn" type="button" style="display:none; flex:1.6">✅ Zug beenden</button>
+      <button class="btn btn-primary" id="commitBtn" type="button" style="display:none; flex:1.8">✅ Zug beenden</button>
     </div>
 
     <!-- PRIVATE SPIELBÄNKCHEN -->
@@ -1270,7 +1582,14 @@
     const COLOR_ORDER = { red: 0, blue: 1, amber: 2, black: 3 };
     const COLOR_NAMES = { red: 'Rot', blue: 'Blau', amber: 'Gelb', black: 'Schwarz' };
     const LOCAL_LINKS_KEY = 'rummikub_duo_links_v1';
+    const THEME_STORAGE_KEY = 'rummikub_duo_theme_v7';
     const JOKER_SVG = `<svg class="joker-svg" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 17 C6 9, 12 4, 15 11 C17 5, 23 5, 25 11 C28 4, 34 9, 31 17 Z" fill="currentColor"/><circle cx="8" cy="11" r="2.2" fill="currentColor"/><circle cx="20" cy="4.2" r="2.3" fill="currentColor"/><circle cx="32" cy="11" r="2.2" fill="currentColor"/><path d="M9.5 17 Q20 14.5 30.5 17" stroke="#FFFDF7" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="27.5" r="11" stroke="currentColor" stroke-width="2.4" fill="#FFFDF7"/><path d="M14.2 25.5 Q16 22.8 17.8 25.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"/><path d="M22.2 25.5 Q24 22.8 25.8 25.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"/><circle cx="13.5" cy="28.6" r="1.5" fill="currentColor" opacity="0.28"/><circle cx="26.5" cy="28.6" r="1.5" fill="currentColor" opacity="0.28"/><path d="M13.8 29.8 Q20 36.2 26.2 29.8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M15.4 31.2 Q20 34.4 24.6 31.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.45" fill="none"/></svg>`;
+
+    const THEME_META_COLORS = {
+      midnight: '#151026',
+      terracotta: '#2D1E1A',
+      ocean: '#0B1426'
+    };
 
     const CLIENT_PRESETS = {
       classic:    { label: 'Klassik',     startTiles: 14, initialPoints: 30, wrapAround: false, jokerPenalty: 30, jokerPlayFixedPoints: 0,  unopenedPenalty: 0,   timerSeconds: 0,  timeoutPenaltyTiles: 1 },
@@ -1292,6 +1611,7 @@
 
     let draftTable = [];
     let draftRack = [];
+    let draftHistory = []; // Step-by-step Undo stack during current turn!
     let turnStartRackIds = new Set();
     let turnStartTableSigs = [];
     let draftDirty = false;
@@ -1299,6 +1619,7 @@
     let selected = [];
     let sortMode = 'number';
     let soundEnabled = true;
+    let compactTableMode = false;
     let newlyDrawnId = null;
     let pollHandle = null;
     let timerHandle = null;
@@ -1309,7 +1630,6 @@
     let cachedOpeningKey = '';
     let cachedOpeningResult = { points: 0, melds: [] };
 
-    // Lobby config state
     const lobbyCfg = {
       variant: 'classic',
       targetScore: 501,
@@ -1324,6 +1644,32 @@
       timerSeconds: 0,
       timeoutPenaltyTiles: 1
     };
+
+    /* ================= THEME MANAGEMENT ================= */
+    function applyTheme(themeId, persist = true) {
+      const valid = THEME_META_COLORS[themeId] ? themeId : 'midnight';
+      document.documentElement.setAttribute('data-theme', valid);
+      document.getElementById('metaThemeColor').setAttribute('content', THEME_META_COLORS[valid]);
+      document.querySelectorAll('[data-theme-pick]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.themePick === valid);
+      });
+      if (persist) {
+        try { localStorage.setItem(THEME_STORAGE_KEY, valid); } catch {}
+      }
+    }
+
+    function initTheme() {
+      let saved = 'midnight';
+      try { saved = localStorage.getItem(THEME_STORAGE_KEY) || 'midnight'; } catch {}
+      applyTheme(saved, false);
+      document.querySelectorAll('[data-theme-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.dataset.themePick, true);
+          playSound('click');
+          vibrate(10);
+        });
+      });
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1343,15 +1689,15 @@
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
         const ctx = new Ctx();
-        if (kind === 'click') {
+        if (kind === 'click' || kind === 'snap') {
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
           osc.type = 'triangle';
-          osc.frequency.value = 520;
+          osc.frequency.value = kind === 'snap' ? 640 : 490;
           g.gain.setValueAtTime(0.08, ctx.currentTime);
-          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
           osc.connect(g); g.connect(ctx.destination);
-          osc.start(); osc.stop(ctx.currentTime + 0.05);
+          osc.start(); osc.stop(ctx.currentTime + 0.055);
         } else if (kind === 'turn' || kind === 'timeout') {
           const freqs = kind === 'turn' ? [660, 880] : [440, 330];
           freqs.forEach((f, i) => {
@@ -1377,13 +1723,8 @@
       return `${COLOR_NAMES[tile.color] || tile.color} ${tile.number}`;
     }
 
-    function getOpts() {
-      return serverState?.options || lobbyCfg;
-    }
-
-    function getRequiredInitial() {
-      return Number(serverState?.options?.initialPoints) || 0;
-    }
+    function getOpts() { return serverState?.options || lobbyCfg; }
+    function getRequiredInitial() { return Number(serverState?.options?.initialPoints) || 0; }
 
     function buildRulesSummaryText(opts) {
       const parts = [];
@@ -1478,9 +1819,7 @@
       return { valid: false, reason: 'ungültig', points: 0, type: null, ordered: tiles };
     }
 
-    function meldSig(meld) {
-      return meld.map(t => t.id).sort().join(',');
-    }
+    function meldSig(meld) { return meld.map(t => t.id).sort().join(','); }
 
     function sortRackArray(arr) {
       return [...arr].sort((a, b) => {
@@ -1492,6 +1831,61 @@
         if (a.number !== b.number) return a.number - b.number;
         return COLOR_ORDER[a.color] - COLOR_ORDER[b.color];
       });
+    }
+
+    function checkIfDraftIsClean() {
+      if (draftRack.length !== turnStartRackIds.size || draftTable.length !== turnStartTableSigs.length) {
+        return false;
+      }
+      const curSigs = draftTable.map(m => meldSig(m)).sort().join('|');
+      const oldSigs = [...turnStartTableSigs].sort().join('|');
+      return curSigs === oldSigs;
+    }
+
+    function pushUndoSnapshot() {
+      draftHistory.push({
+        table: draftTable.map(m => [...m]),
+        rack: [...draftRack]
+      });
+      if (draftHistory.length > 40) draftHistory.shift();
+    }
+
+    function undoLastStep() {
+      if (draftHistory.length === 0) return;
+      const prev = draftHistory.pop();
+      draftTable = prev.table;
+      draftRack = prev.rack;
+      selected = [];
+      draftDirty = !checkIfDraftIsClean();
+      playSound('click');
+      vibrate(12);
+      renderGame();
+    }
+
+    function getSelectedTileObjects() {
+      const selIds = new Set(selected.map(s => s.tileId));
+      const objs = [];
+      for (const t of draftRack) if (selIds.has(t.id)) objs.push(t);
+      for (const m of draftTable) {
+        for (const t of m) if (selIds.has(t.id)) objs.push(t);
+      }
+      return objs;
+    }
+
+    function doesSelectionFitMeld(meld, mIdx, selObjs) {
+      if (!selObjs || selObjs.length === 0) return false;
+      // Don't glow the meld we are exclusively picking FROM
+      if (selected.every(s => s.source === 'table' && s.meldIdx === mIdx)) return false;
+      // Don't glow locked old melds before opening
+      const reqInit = getRequiredInitial();
+      const isOldLocked = !serverState.me.opened && reqInit > 0 && meld.some(t => !turnStartRackIds.has(t.id));
+      if (isOldLocked) return false;
+
+      const selIds = new Set(selObjs.map(t => t.id));
+      const base = meld.filter(t => !selIds.has(t.id));
+      const combined = [...base, ...selObjs];
+      if (combined.length === meld.length && base.length === meld.length) return false;
+      return validateMeld(combined, getOpts()).valid;
     }
 
     function evaluateDraftTurn() {
@@ -1525,25 +1919,23 @@
           pts += r.points;
         }
         if (pts < reqInit) {
-          return { canCommit: false, label: `Noch ${reqInit - pts} Pkt. bis ${reqInit} (${pts}/${reqInit})` };
+          return { canCommit: false, label: `Noch ${reqInit - pts} Pkt. (${pts}/${reqInit})` };
         }
         if (draftRack.length === 0 && opts.doubleOneTurnWin && !serverState.me.hasPlayedBefore) {
-          return { canCommit: true, label: `⚡ Auf einen Schlag! (×2)` };
+          return { canCommit: true, label: '⚡ Auf einen Schlag! (×2)' };
         }
         return { canCommit: true, label: `✅ Auslegen (${pts} Pkt.)` };
       }
 
       if (draftRack.length === 0 && opts.doubleOneTurnWin && !serverState.me.hasPlayedBefore) {
-        return { canCommit: true, label: `⚡ Auf einen Schlag! (×2)` };
+        return { canCommit: true, label: '⚡ Auf einen Schlag! (×2)' };
       }
-      return { canCommit: true, label: `✅ Zug beenden (${playedCount} ${playedCount === 1 ? 'Stein' : 'Steine'})` };
+      return { canCommit: true, label: `✅ Zug beenden (${playedCount})` };
     }
 
-    /* ================= EXACT OPENING SOLVER (SUPPORTS WRAP-AROUND & JOKER=25) ================= */
+    /* ================= EXACT OPENING SOLVER ================= */
     function solveBestOpening(rack, rawOptions = null) {
-      if (!Array.isArray(rack) || rack.length < 3) {
-        return { points: 0, melds: [] };
-      }
+      if (!Array.isArray(rack) || rack.length < 3) return { points: 0, melds: [] };
       const opts = rawOptions || getOpts();
       const wrapAround = Boolean(opts?.wrapAround);
       const jokerFixed = Number(opts?.jokerPlayFixedPoints) || 0;
@@ -1561,12 +1953,9 @@
       function register(pts, sub, jNeed, type, meta) {
         const key = sub.join(',') + '|' + jNeed;
         const prev = bestByKey.get(key);
-        if (!prev || pts > prev.pts) {
-          bestByKey.set(key, { pts, sub, jNeed, type, meta });
-        }
+        if (!prev || pts > prev.pts) bestByKey.set(key, { pts, sub, jNeed, type, meta });
       }
 
-      // 1. Groups
       for (let num = 1; num <= 13; num++) {
         const present = [];
         for (let c = 0; c < 4; c++) {
@@ -1577,43 +1966,32 @@
         if (k === 0) continue;
         for (let mask = 1; mask < (1 << k); mask++) {
           const sub = [];
-          for (let i = 0; i < k; i++) {
-            if ((mask >> i) & 1) sub.push(present[i]);
-          }
+          for (let i = 0; i < k; i++) if ((mask >> i) & 1) sub.push(present[i]);
           for (const totalLen of [3, 4]) {
             const jNeed = totalLen - sub.length;
             if (jNeed >= 0 && jNeed <= jokersAvail) {
-              const pts = jokerFixed > 0
-                ? sub.length * num + jNeed * jokerFixed
-                : num * totalLen;
+              const pts = jokerFixed > 0 ? sub.length * num + jNeed * jokerFixed : num * totalLen;
               register(pts, sub, jNeed, 'group', { num, totalLen });
             }
           }
         }
       }
 
-      // 2. Runs (length 3, 4, 5 — supports wrapAround 13->1!)
       for (let c = 0; c < 4; c++) {
         const base = c * 13;
         for (const len of [3, 4, 5]) {
           const maxStart = wrapAround ? 13 : (14 - len);
           for (let start = 1; start <= maxStart; start++) {
             const sub = [];
-            let jNeed = 0;
-            let winSum = 0;
-            let subSum = 0;
+            let jNeed = 0, winSum = 0, subSum = 0;
             const winVals = [];
             for (let k = 0; k < len; k++) {
               const v = ((start - 1 + k) % 13) + 1;
               winVals.push(v);
               winSum += v;
               const slot = base + (v - 1);
-              if (counts[slot] > 0) {
-                sub.push(slot);
-                subSum += v;
-              } else {
-                jNeed++;
-              }
+              if (counts[slot] > 0) { sub.push(slot); subSum += v; }
+              else jNeed++;
             }
             if (sub.length >= 1 && jNeed <= jokersAvail) {
               const pts = jokerFixed > 0 ? subSum + jNeed * jokerFixed : winSum;
@@ -1627,61 +2005,41 @@
       candidates.sort((a, b) => (b.pts - a.pts) || (a.jNeed - b.jNeed) || (a.sub.length - b.sub.length));
 
       const activeSlots = new Set();
-      for (const cand of candidates) {
-        for (const s of cand.sub) activeSlots.add(s);
-      }
+      for (const cand of candidates) for (const s of cand.sub) activeSlots.add(s);
 
       const slotVal = Array.from({ length: 52 }, (_, s) => (s % 13) + 1);
       let remActivePts = 0;
       for (const s of activeSlots) remActivePts += counts[s] * slotVal[s];
 
       const maxJokerVal = Math.max(13, jokerFixed);
-      let bestPts = 0;
-      let bestChoice = [];
-      let nodes = 0;
+      let bestPts = 0, bestChoice = [], nodes = 0;
       const MAX_NODES = 18000;
       const startTime = performance.now();
       const nCand = candidates.length;
       const chosen = [];
 
       function dfs(idx, curPts, remPts, remJ) {
-        if (curPts > bestPts) {
-          bestPts = curPts;
-          bestChoice = chosen.slice();
-        }
+        if (curPts > bestPts) { bestPts = curPts; bestChoice = chosen.slice(); }
         if (curPts + remPts + remJ * maxJokerVal <= bestPts) return;
         if (nodes >= MAX_NODES) return;
-        if ((nodes & 255) === 0 && performance.now() - startTime > 35) {
-          nodes = MAX_NODES;
-          return;
-        }
+        if ((nodes & 255) === 0 && performance.now() - startTime > 35) { nodes = MAX_NODES; return; }
 
         for (let i = idx; i < nCand; i++) {
           const cand = candidates[i];
           if (cand.jNeed > remJ) continue;
           let ok = true;
-          for (let k = 0; k < cand.sub.length; k++) {
-            if (counts[cand.sub[k]] === 0) { ok = false; break; }
-          }
+          for (let k = 0; k < cand.sub.length; k++) if (counts[cand.sub[k]] === 0) { ok = false; break; }
           if (!ok) continue;
 
           nodes++;
           if (nodes > MAX_NODES) return;
 
           let usedPts = 0;
-          for (let k = 0; k < cand.sub.length; k++) {
-            const s = cand.sub[k];
-            counts[s]--;
-            usedPts += slotVal[s];
-          }
+          for (let k = 0; k < cand.sub.length; k++) { counts[cand.sub[k]]--; usedPts += slotVal[cand.sub[k]]; }
           chosen.push(cand);
-
           dfs(i, curPts + cand.pts, remPts - usedPts, remJ - cand.jNeed);
-
           chosen.pop();
-          for (let k = 0; k < cand.sub.length; k++) {
-            counts[cand.sub[k]]++;
-          }
+          for (let k = 0; k < cand.sub.length; k++) counts[cand.sub[k]]++;
         }
       }
 
@@ -1702,14 +2060,12 @@
           const tiles = [];
           for (const v of winVals) {
             const slot = base + (v - 1);
-            if (subSet.has(slot)) tiles.push(buckets[slot][usedIdx[slot]++]);
-            else tiles.push(buckets[52][usedIdx[52]++]);
+            tiles.push(subSet.has(slot) ? buckets[slot][usedIdx[slot]++] : buckets[52][usedIdx[52]++]);
           }
           meldsOut.push({ type: 'run', points: cand.pts, tiles, color: c, start, end });
         }
       }
 
-      // Merge adjacent runs of same color when valid
       let merged = true;
       while (merged) {
         merged = false;
@@ -1718,11 +2074,7 @@
           for (let j = 0; j < meldsOut.length; j++) {
             if (i === j || meldsOut[j].type !== 'run') continue;
             const nextExpected = wrapAround ? ((meldsOut[i].end % 13) + 1) : (meldsOut[i].end + 1);
-            if (
-              meldsOut[i].color === meldsOut[j].color &&
-              nextExpected === meldsOut[j].start &&
-              meldsOut[i].tiles.length + meldsOut[j].tiles.length <= 13
-            ) {
+            if (meldsOut[i].color === meldsOut[j].color && nextExpected === meldsOut[j].start && meldsOut[i].tiles.length + meldsOut[j].tiles.length <= 13) {
               const combined = meldsOut[i].tiles.concat(meldsOut[j].tiles);
               const nums = combined.filter(t => !t.joker).map(t => t.number);
               if (new Set(nums).size === nums.length) {
@@ -1743,9 +2095,7 @@
     }
 
     function getOpeningHint() {
-      if (!serverState || serverState.me.opened || getRequiredInitial() === 0) {
-        return { points: 0, melds: [] };
-      }
+      if (!serverState || serverState.me.opened || getRequiredInitial() === 0) return { points: 0, melds: [] };
       const rack = serverState.me.rack || [];
       const opts = getOpts();
       const key = `${opts.wrapAround ? 1 : 0}:${opts.jokerPlayFixedPoints || 0}:` + rack.map(t => t.id).sort().join(',');
@@ -1770,11 +2120,11 @@
       selected = availableIds.map(tileId => ({ source: 'rack', tileId }));
       playSound('click');
       vibrate(15);
-      showToast(`${availableIds.length} Steine markiert — tippe „+ Neue Reihe“`);
+      showToast(`${availableIds.length} Steine markiert — tippe „+ Neue Reihe“ oder den Tisch`);
       renderGame();
     }
 
-    /* ================= LOCAL LINK STORAGE & FORMATTING ================= */
+    /* ================= LOCAL STORAGE & HELPERS ================= */
     function saveLocalGameInfo(info) {
       try {
         const all = JSON.parse(localStorage.getItem(LOCAL_LINKS_KEY) || '{}');
@@ -1788,9 +2138,7 @@
       try {
         const all = JSON.parse(localStorage.getItem(LOCAL_LINKS_KEY) || '{}');
         return id ? all[id] : (all._last ? all[all._last] : null);
-      } catch {
-        return null;
-      }
+      } catch { return null; }
     }
 
     function removeLocalGameInfo(id) {
@@ -1807,9 +2155,7 @@
 
     function fmtDelta(n, scoringMode) {
       const v = Number(n) || 0;
-      if (scoringMode === 'penalty_limit') {
-        return v > 0 ? `+${v} Strafe` : '0';
-      }
+      if (scoringMode === 'penalty_limit') return v > 0 ? `+${v} Strafe` : '0';
       return v > 0 ? `+${v} Pkt.` : `${v} Pkt.`;
     }
 
@@ -1841,6 +2187,7 @@
       if (forceResetDraft || versionChanged || !draftDirty) {
         draftTable = newState.table.map(m => [...m]);
         draftRack = sortRackArray(newState.me.rack);
+        draftHistory = [];
         turnStartRackIds = new Set(newState.me.rack.map(t => t.id));
         turnStartTableSigs = newState.table.map(m => meldSig(m));
         draftDirty = false;
@@ -1893,9 +2240,7 @@
       clearInterval(pollHandle);
       pollHandle = setInterval(() => {
         if (document.visibilityState === 'visible' && !submitting) {
-          if (!serverState || !serverState.isMyTurn || serverState.status === 'finished') {
-            fetchState(true);
-          }
+          if (!serverState || !serverState.isMyTurn || serverState.status === 'finished') fetchState(true);
         }
       }, 2500);
     }
@@ -1938,9 +2283,7 @@
     }
 
     /* ================= SELECTION & MOVE HELPERS ================= */
-    function isSelected(tileId) {
-      return selected.some(s => s.tileId === tileId);
-    }
+    function isSelected(tileId) { return selected.some(s => s.tileId === tileId); }
 
     function toggleSelectRackTile(tileId) {
       if (!serverState || !serverState.isMyTurn) {
@@ -2011,9 +2354,10 @@
 
     function dropSelectionIntoNewMeld() {
       if (selected.length === 0) return;
+      pushUndoSnapshot();
       const picked = extractSelectedTiles();
       draftTable.push(autoArrangeIfValid(picked));
-      playSound('click');
+      playSound('snap');
       vibrate(15);
       renderGame();
     }
@@ -2030,6 +2374,7 @@
         return;
       }
 
+      pushUndoSnapshot();
       const picked = extractSelectedTiles();
       const updatedIdx = draftTable.indexOf(targetRef);
       if (updatedIdx !== -1) {
@@ -2037,7 +2382,7 @@
       } else {
         draftTable.push(autoArrangeIfValid(picked));
       }
-      playSound('click');
+      playSound('snap');
       vibrate(15);
       renderGame();
     }
@@ -2049,12 +2394,12 @@
         showToast('Tisch-Steine dürfen nicht aufs eigene Bänkchen zurück!');
         return;
       }
+      pushUndoSnapshot();
       const picked = extractSelectedTiles();
       draftRack = sortRackArray([...draftRack, ...picked]);
-      if (draftRack.length === turnStartRackIds.size && draftTable.length === turnStartTableSigs.length) {
-        const curSigs = draftTable.map(m => meldSig(m)).sort().join('|');
-        const oldSigs = [...turnStartTableSigs].sort().join('|');
-        if (curSigs === oldSigs) draftDirty = false;
+      if (checkIfDraftIsClean()) {
+        draftDirty = false;
+        draftHistory = [];
       }
       playSound('click');
       renderGame();
@@ -2067,12 +2412,11 @@
       if (!meld || meld.length < 2) return;
       const pos = meld.findIndex(t => t.id === tileId);
       if (pos <= 0) return;
-      const left = meld.slice(0, pos);
-      const right = meld.slice(pos);
-      draftTable.splice(meldIdx, 1, left, right);
+      pushUndoSnapshot();
+      draftTable.splice(meldIdx, 1, meld.slice(0, pos), meld.slice(pos));
       selected = [];
       draftDirty = true;
-      playSound('click');
+      playSound('snap');
       vibrate(15);
       renderGame();
     }
@@ -2081,6 +2425,7 @@
       if (!serverState) return;
       draftTable = serverState.table.map(m => [...m]);
       draftRack = sortRackArray(serverState.me.rack);
+      draftHistory = [];
       selected = [];
       draftDirty = false;
       playSound('click');
@@ -2118,7 +2463,7 @@
           newlyDrawnId = null;
           vibrate(25);
           syncFromServer(data, { forceResetDraft: true });
-          showToast('Zug gespeichert ✅');
+          showToast('Zug gespeichert ✨');
         }
       } catch {
         showToast('Netzwerkfehler — bitte nochmal tippen');
@@ -2136,12 +2481,7 @@
         const res = await fetch('/api/draw', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            gameId,
-            token,
-            expectedVersion: serverState.version,
-            isTimeout
-          })
+          body: JSON.stringify({ gameId, token, expectedVersion: serverState.version, isTimeout })
         });
         const data = await res.json();
         if (!res.ok) {
@@ -2155,13 +2495,9 @@
           playSound('click');
           vibrate(20);
           syncFromServer(data, { forceResetDraft: true });
-          if (data.wasTimeout && list.length > 1) {
-            showToast(`⏱ Zeit abgelaufen — ${list.length} Strafsteine gezogen`);
-          } else if (list.length === 1) {
-            showToast(`Gezogen: ${describeTile(list[0])}`);
-          } else {
-            showToast('Gepasst (Vorrat leer)');
-          }
+          if (data.wasTimeout && list.length > 1) showToast(`⏱ Zeit abgelaufen — ${list.length} Strafsteine gezogen`);
+          else if (list.length === 1) showToast(`Gezogen: ${describeTile(list[0])}`);
+          else showToast('Gepasst (Vorrat leer)');
         }
       } catch {
         showToast('Netzwerkfehler');
@@ -2273,11 +2609,8 @@
       const sb = serverState.scoreboard || { myWins: 0, oppWins: 0, draws: 0, myPoints: 0, oppPoints: 0, myMatchWins: 0, oppMatchWins: 0, history: [] };
       const isPen = opts.scoringMode === 'penalty_limit';
 
-      document.getElementById('sbTitle').textContent = opts.targetScore > 0
-        ? `🏆 Match bis ${opts.targetScore} Pkt.`
-        : '🏆 Gesamtspielstand';
+      document.getElementById('sbTitle').textContent = opts.targetScore > 0 ? `🏆 Match bis ${opts.targetScore} Pkt.` : '🏆 Gesamtspielstand';
       document.getElementById('sbRulesSummary').innerHTML = buildRulesSummaryText(opts);
-
       document.getElementById('sbMeName').textContent = serverState.me.name;
       document.getElementById('sbOppName').textContent = serverState.opponent.name;
       document.getElementById('sbMePts').textContent = opts.targetScore > 0 ? `${sb.myPoints} / ${opts.targetScore}` : `${sb.myPoints} Pkt.`;
@@ -2322,21 +2655,11 @@
           const isMeWin = h.winnerIndex === serverState.myIndex;
           const isDraw = h.winnerIndex === -1;
           const dbl = h.oneTurnDouble ? ' ⚡×2' : '';
-          const title = isDraw
-            ? `Runde ${h.round} · Unentschieden`
-            : `Runde ${h.round} · ${isMeWin ? '🏆 Du' : h.winnerName}${dbl}`;
+          const title = isDraw ? `Runde ${h.round} · Unentschieden` : `Runde ${h.round} · ${isMeWin ? '🏆 Du' : h.winnerName}${dbl}`;
           const sub = `Rest: ${serverState.me.name} ${h.myPenalty} · ${serverState.opponent.name} ${h.oppPenalty}`;
-          let ptsClass = 'draw';
-          if (isPen) {
-            ptsClass = h.myDelta > 0 ? 'neg' : 'pos';
-          } else {
-            ptsClass = h.myDelta > 0 ? 'pos' : (h.myDelta < 0 ? 'neg' : 'draw');
-          }
+          const ptsClass = isPen ? (h.myDelta > 0 ? 'neg' : 'pos') : (h.myDelta > 0 ? 'pos' : (h.myDelta < 0 ? 'neg' : 'draw'));
           row.innerHTML = `
-            <div class="h-left">
-              <strong>${title}</strong>
-              <span>${sub}</span>
-            </div>
+            <div class="h-left"><strong>${title}</strong><span>${sub}</span></div>
             <div class="h-pts ${ptsClass}">${fmtDelta(h.myDelta, opts.scoringMode)}</div>
           `;
           histWrap.appendChild(row);
@@ -2355,18 +2678,14 @@
         document.getElementById('shareLinkPreview').textContent = local.oppUrl;
         waBtn.style.display = 'flex';
         waBtn.href = buildWhatsappUrl(serverState?.opponent?.name || 'Mitspieler/in', local.oppUrl);
-        copyBtn.onclick = async () => {
-          try { await navigator.clipboard.writeText(local.oppUrl); showToast('Link kopiert 📋'); } catch {}
-        };
+        copyBtn.onclick = async () => { try { await navigator.clipboard.writeText(local.oppUrl); showToast('Link kopiert 📋'); } catch {} };
       } else {
         const ownUrl = buildUrl(gameId, token);
         document.getElementById('shareModalTitle').textContent = '🔗 Dein persönlicher Spiel-Link';
         document.getElementById('shareModalDesc').textContent = 'Speichere diesen Link als Lesezeichen oder öffne ihn auf deinem anderen Gerät, um dein Spielbänkchen weiterzuspielen.';
         document.getElementById('shareLinkPreview').textContent = ownUrl;
         waBtn.style.display = 'none';
-        copyBtn.onclick = async () => {
-          try { await navigator.clipboard.writeText(ownUrl); showToast('Eigener Link kopiert 📋'); } catch {}
-        };
+        copyBtn.onclick = async () => { try { await navigator.clipboard.writeText(ownUrl); showToast('Eigener Link kopiert 📋'); } catch {} };
       }
       document.getElementById('shareModal').classList.add('open');
     }
@@ -2380,9 +2699,7 @@
         (selectedClass ? ` ${selectedClass}` : '') +
         (hintHighlight ? ' hint-highlight' : '') +
         (inRack && newlyDrawnId === tile.id ? ' newly-drawn' : '');
-      el.innerHTML = tile.joker
-        ? JOKER_SVG
-        : `<span class="t-num">${tile.number}</span><span class="t-dot"></span>`;
+      el.innerHTML = tile.joker ? JOKER_SVG : `<span class="t-num">${tile.number}</span><span class="t-dot"></span>`;
       if (showRackPip) {
         const pip = document.createElement('span');
         pip.className = 'from-rack-pip';
@@ -2396,37 +2713,45 @@
       const opts = getOpts();
       const reqInit = getRequiredInitial();
 
+      // Top HUD
       const turnPill = document.getElementById('turnPill');
+      const turnText = document.getElementById('turnPillText');
       if (serverState.status === 'finished') {
         turnPill.className = 'turn-pill done';
         const mw = serverState.scoreboard?.matchWinner;
-        turnPill.textContent = mw ? `🏆 MATCH: ${mw.name}` : `🏆 ${serverState.winner?.name || 'Fertig'}`;
+        turnText.textContent = mw ? `🏆 MATCH: ${mw.name}` : `🏆 ${serverState.winner?.name || 'Fertig'}`;
       } else if (serverState.isMyTurn) {
         turnPill.className = 'turn-pill mine';
-        turnPill.textContent = '🟢 Du bist dran!';
+        turnText.textContent = 'Du bist dran!';
       } else {
         turnPill.className = 'turn-pill wait';
-        turnPill.textContent = `⏳ ${serverState.opponent.name} ist dran`;
+        turnText.textContent = `${serverState.opponent.name} ist dran`;
       }
 
-      document.getElementById('oppChip').textContent = `${serverState.opponent.name}: ${serverState.opponent.rackCount}`;
-      document.getElementById('poolChip').textContent = `Vorrat: ${serverState.poolCount}`;
+      document.getElementById('oppChip').innerHTML = `${serverState.opponent.name}: <b>${serverState.opponent.rackCount}</b>`;
+      document.getElementById('poolChip').innerHTML = `Vorrat: <b>${serverState.poolCount}</b>`;
       document.getElementById('lastActionText').textContent = serverState.lastAction || '';
 
       const sb = serverState.scoreboard || { myWins: 0, oppWins: 0, myPoints: 0, oppPoints: 0 };
       const scorePill = document.getElementById('scorePillBtn');
       if (opts.targetScore > 0) {
         const icon = opts.scoringMode === 'penalty_limit' ? '⚠️' : '🏆';
-        scorePill.textContent = `${icon} ${sb.myPoints}:${sb.oppPoints} / ${opts.targetScore} · R${serverState.round || 1}`;
+        scorePill.textContent = `${icon} ${sb.myPoints}:${sb.oppPoints}/${opts.targetScore}`;
       } else {
-        scorePill.textContent = `🏆 ${sb.myWins}:${sb.oppWins} (${sb.myPoints} Pkt.) · R${serverState.round || 1}`;
+        scorePill.textContent = `🏆 ${sb.myWins}:${sb.oppWins} · R${serverState.round || 1}`;
       }
       updateTimerBar();
 
-      // Table & Empty State
+      // Table & Smart Fit Glow
+      const tableArea = document.getElementById('tableArea');
+      tableArea.classList.toggle('compact-mode', compactTableMode);
+      const zoomFab = document.getElementById('zoomFab');
+      zoomFab.classList.toggle('show', draftTable.length >= 5);
+      zoomFab.textContent = compactTableMode ? '🔍 Normal' : '🔍 Kompakt';
+
       const emptyEl = document.getElementById('tableEmpty');
       const meldsWrap = document.getElementById('meldsWrap');
-      const newZone = document.getElementById('newMeldDropzone');
+      const tapHint = document.getElementById('tapTableHint');
       meldsWrap.innerHTML = '';
 
       const openingHint = getOpeningHint();
@@ -2442,7 +2767,7 @@
           if (canOpenNow) {
             descEl.innerHTML = `✨ Du hast bereits <b>${openingHint.points} Pkt.</b> auf dem Bänkchen — im nächsten Zug kannst du rauskommen!`;
           } else if (showOpeningHelper && openingHint.points > 0) {
-            descEl.innerHTML = `Auf deinem Bänkchen sind aktuell max. <b>${openingHint.points} / ${reqInit} Pkt.</b> möglich (es fehlen noch <b>${reqInit - openingHint.points} Pkt.</b>).`;
+            descEl.innerHTML = `Auf deinem Bänkchen sind aktuell max. <b>${openingHint.points} / ${reqInit} Pkt.</b> möglich (noch <b>${reqInit - openingHint.points} Pkt.</b> fehlen).`;
           } else if (showOpeningHelper) {
             descEl.innerHTML = `Noch keine komplette Reihe auf deinem Bänkchen (<b>0 / ${reqInit} Pkt.</b>).`;
           } else {
@@ -2451,33 +2776,41 @@
         } else {
           titleEl.textContent = 'Du bist dran — der Tisch ist noch leer';
           if (canOpenNow) {
-            descEl.innerHTML = `✨ <b>${reqInit}+ Erstauslage möglich</b> (bis zu ${openingHint.points} Pkt.)! Tippe unten Steine an → <b>„+ Neue Reihe“</b> oder auf <b>„💡 Kombi“</b>.`;
+            descEl.innerHTML = `✨ <b>${reqInit}+ Erstauslage möglich</b> (bis zu ${openingHint.points} Pkt.)! Steine antippen → <b>„+ Neue Reihe“</b> oder einfach hier auf den Tisch tippen.`;
           } else if (showOpeningHelper) {
             const miss = reqInit - openingHint.points;
             descEl.innerHTML = `Aktuell max. <b>${openingHint.points} / ${reqInit} Pkt.</b> (fehlen noch ${miss} Pkt.) — tippe unten auf <b>„🎴 Stein ziehen“</b>.`;
           } else {
-            descEl.innerHTML = 'Tippe unten auf deinem Bänkchen auf Spielsteine und dann auf <b>„+ Neue Reihe“</b>.';
+            descEl.innerHTML = 'Tippe unten auf Spielsteine und dann auf <b>„+ Neue Reihe“</b> oder direkt auf die Tischfläche.';
           }
         }
       }
 
       const hasSel = selected.length > 0 && serverState.isMyTurn;
-      newZone.classList.toggle('show', serverState.isMyTurn && (hasSel || draftTable.length > 0));
-      newZone.classList.toggle('highlight', hasSel);
-      newZone.textContent = hasSel
-        ? `+ Neue Reihe aus ${selected.length} ${selected.length === 1 ? 'Stein' : 'Steinen'} bilden`
-        : '+ Steine wählen & hier tippen für neue Reihe';
+      const selObjs = hasSel ? getSelectedTileObjects() : [];
+      tapHint.classList.toggle('show', hasSel && draftTable.length > 0);
+      if (hasSel) {
+        tapHint.textContent = `+ Tisch antippen für neue Reihe (${selected.length} ${selected.length === 1 ? 'Stein' : 'Steine'})`;
+      }
 
       draftTable.forEach((meld, mIdx) => {
         const check = validateMeld(meld, opts);
         const tray = document.createElement('div');
         const isOldLocked = !serverState.me.opened && reqInit > 0 && meld.some(t => !turnStartRackIds.has(t.id));
+        const fits = hasSel && doesSelectionFitMeld(meld, mIdx, selObjs);
+
         tray.className = 'meld-tray' +
           (check.valid ? ' valid' : ' invalid') +
           (hasSel && !isOldLocked ? ' drop-ready' : '') +
+          (fits ? ' smart-fit' : '') +
           (isOldLocked ? ' locked-old' : '');
 
-        if (!check.valid) {
+        if (fits) {
+          const b = document.createElement('span');
+          b.className = 'meld-badge fit';
+          b.textContent = '✦ Passt!';
+          tray.appendChild(b);
+        } else if (!check.valid) {
           const b = document.createElement('span');
           b.className = 'meld-badge err';
           b.textContent = check.reason;
@@ -2504,7 +2837,8 @@
           tray.appendChild(tEl);
         });
 
-        tray.addEventListener('click', () => {
+        tray.addEventListener('click', (e) => {
+          e.stopPropagation();
           if (hasSel) dropSelectionIntoMeld(mIdx);
         });
         meldsWrap.appendChild(tray);
@@ -2558,62 +2892,55 @@
         }
       }
 
-      // Selection Context Bar
-      const selBar = document.getElementById('selBar');
-      selBar.classList.toggle('show', hasSel);
-      if (hasSel) {
-        document.getElementById('selLabel').textContent = `${selected.length} gewählt`;
-        let canSplit = false;
-        if (selected.length === 1 && selected[0].source === 'table') {
-          const m = draftTable[selected[0].meldIdx];
-          if (m && m.length >= 2) {
-            const pos = m.findIndex(t => t.id === selected[0].tileId);
-            canSplit = pos > 0;
-          }
-        }
-        const canReturnRack = selected.some(s => s.source === 'table') && selected.every(s => turnStartRackIds.has(s.tileId));
-        document.getElementById('selSplitBtn').style.display = canSplit ? 'inline-block' : 'none';
-        document.getElementById('selToRackBtn').style.display = canReturnRack ? 'inline-block' : 'none';
-      }
-
-      // Action Bar
+      // Unified Smart Thumb Action Dock
       const waitBanner = document.getElementById('waitBanner');
       const refreshBtn = document.getElementById('refreshBtn');
+      const selNewMeldBtn = document.getElementById('selNewMeldBtn');
+      const selSplitBtn = document.getElementById('selSplitBtn');
+      const selToRackBtn = document.getElementById('selToRackBtn');
+      const selClearBtn = document.getElementById('selClearBtn');
       const resetTurnBtn = document.getElementById('resetTurnBtn');
+      const undoStepBtn = document.getElementById('undoStepBtn');
       const drawBtn = document.getElementById('drawBtn');
       const commitBtn = document.getElementById('commitBtn');
+
+      // Hide all dock items first, then reveal only the exact context-appropriate controls
+      [waitBanner, refreshBtn, selNewMeldBtn, selSplitBtn, selToRackBtn, selClearBtn, resetTurnBtn, undoStepBtn, drawBtn, commitBtn]
+        .forEach(el => { el.style.display = 'none'; });
 
       if (serverState.status === 'finished') {
         waitBanner.style.display = 'block';
         waitBanner.textContent = serverState.scoreboard?.matchWinner ? '🏆 Match beendet!' : '🏆 Runde beendet';
-        refreshBtn.style.display = 'none';
-        resetTurnBtn.style.display = 'none';
-        drawBtn.style.display = 'none';
-        commitBtn.style.display = 'none';
         showVictoryModal();
       } else if (!serverState.isMyTurn) {
         document.getElementById('victoryModal').classList.remove('open');
         waitBanner.style.display = 'block';
         waitBanner.textContent = `⏳ Warte auf ${serverState.opponent.name}...`;
         refreshBtn.style.display = 'flex';
-        resetTurnBtn.style.display = 'none';
-        drawBtn.style.display = 'none';
-        commitBtn.style.display = 'none';
       } else {
         document.getElementById('victoryModal').classList.remove('open');
-        waitBanner.style.display = 'none';
-        refreshBtn.style.display = 'none';
 
-        if (!draftDirty) {
-          resetTurnBtn.style.display = 'none';
-          commitBtn.style.display = 'none';
+        if (hasSel) {
+          selNewMeldBtn.style.display = 'flex';
+          selNewMeldBtn.textContent = `+ Neue Reihe (${selected.length})`;
+          let canSplit = false;
+          if (selected.length === 1 && selected[0].source === 'table') {
+            const m = draftTable[selected[0].meldIdx];
+            if (m && m.length >= 2) canSplit = m.findIndex(t => t.id === selected[0].tileId) > 0;
+          }
+          const canReturnRack = selected.some(s => s.source === 'table') && selected.every(s => turnStartRackIds.has(s.tileId));
+          if (canSplit) selSplitBtn.style.display = 'flex';
+          if (canReturnRack) selToRackBtn.style.display = 'flex';
+          selClearBtn.style.display = 'flex';
+        } else if (!draftDirty) {
           drawBtn.style.display = 'flex';
           drawBtn.disabled = submitting;
-          drawBtn.textContent = serverState.poolCount > 0 ? '🎴 Stein ziehen' : '⏭ Passen (Vorrat leer)';
+          drawBtn.textContent = serverState.poolCount > 0 ? '🎴 Spielstein ziehen' : '⏭ Passen (Vorrat leer)';
         } else {
-          drawBtn.style.display = 'none';
           resetTurnBtn.style.display = 'flex';
           resetTurnBtn.disabled = submitting;
+          undoStepBtn.style.display = 'flex';
+          undoStepBtn.disabled = submitting || draftHistory.length === 0;
           commitBtn.style.display = 'flex';
           const evalRes = evaluateDraftTurn();
           commitBtn.disabled = submitting || !evalRes.canCommit;
@@ -2621,7 +2948,7 @@
         }
       }
 
-      // Private Spielbänkchen
+      // Private Spielbänkchen with Adaptive Tile Density
       document.getElementById('rackTitle').textContent = `${serverState.me.name} · Bänkchen (${draftRack.length})`;
       const openPill = document.getElementById('openPill');
       if (reqInit === 0) {
@@ -2640,7 +2967,10 @@
       document.getElementById('sortColorBtn').classList.toggle('active', sortMode === 'color');
 
       const rackWrap = document.getElementById('rackTiles');
+      rackWrap.classList.toggle('density-med', draftRack.length >= 15 && draftRack.length <= 20);
+      rackWrap.classList.toggle('density-high', draftRack.length >= 21);
       rackWrap.innerHTML = '';
+
       draftRack.forEach(tile => {
         const tEl = createTileElement(tile, {
           inRack: true,
@@ -2661,7 +2991,7 @@
 
       if (mw) {
         document.getElementById('victoryTitle').textContent = mw.index === -1
-          ? `🤝 Match-Unentschieden!`
+          ? '🤝 Match-Unentschieden!'
           : (mw.index === serverState.myIndex ? `🏆 DU GEWINNST DAS ${opts.targetScore}-MATCH!` : `🏆 ${mw.name} GEWINNT DAS ${opts.targetScore}-MATCH!`);
       } else {
         document.getElementById('victoryTitle').textContent = w.index === -1
@@ -2767,9 +3097,7 @@
       const last = getLocalGameInfo();
       if (last && last.myUrl) {
         document.getElementById('resumeCard').style.display = 'flex';
-        const modeInfo = last.variantLabel
-          ? ` · ${last.variantLabel}${last.targetScore > 0 ? ` (${last.targetScore})` : ''}`
-          : '';
+        const modeInfo = last.variantLabel ? ` · ${last.variantLabel}${last.targetScore > 0 ? ` (${last.targetScore})` : ''}` : '';
         document.getElementById('resumeLabel').textContent = `${last.myName || 'Du'} vs. ${last.oppName || 'Mitspieler/in'}${modeInfo}`;
         document.getElementById('resumeBtn').href = last.myUrl;
         document.getElementById('clearResumeBtn').addEventListener('click', () => {
@@ -2779,17 +3107,11 @@
         });
       }
 
-      // Variant preset buttons
       document.querySelectorAll('#variantGrid .variant-card').forEach(btn => {
         btn.addEventListener('click', () => applyVariantPreset(btn.dataset.variant));
       });
-
-      // Target score quick buttons + custom input
       document.querySelectorAll('#targetPresets .seg-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          lobbyCfg.targetScore = Number(btn.dataset.target);
-          syncLobbyInputsFromCfg();
-        });
+        btn.addEventListener('click', () => { lobbyCfg.targetScore = Number(btn.dataset.target); syncLobbyInputsFromCfg(); });
       });
       document.getElementById('targetScoreInput').addEventListener('input', (e) => {
         const v = Math.max(0, Math.min(9999, Math.round(Number(e.target.value) || 0)));
@@ -2799,22 +3121,14 @@
         });
         updateLobbySummaryAndHints();
       });
-
-      // Scoring mode buttons
       document.querySelectorAll('#scoringModeRow .seg-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          lobbyCfg.scoringMode = btn.dataset.scoring;
-          syncLobbyInputsFromCfg();
-        });
+        btn.addEventListener('click', () => { lobbyCfg.scoringMode = btn.dataset.scoring; syncLobbyInputsFromCfg(); });
       });
-
-      // Bonus toggle
       document.getElementById('optDoubleSwitch').addEventListener('click', () => {
         lobbyCfg.doubleOneTurnWin = !lobbyCfg.doubleOneTurnWin;
         syncLobbyInputsFromCfg();
       });
 
-      // Advanced manual overrides
       document.getElementById('advInitialPts').addEventListener('input', (e) => {
         lobbyCfg.initialPoints = Math.max(0, Math.min(100, Math.round(Number(e.target.value) || 0)));
         updateLobbySummaryAndHints();
@@ -2827,22 +3141,11 @@
         lobbyCfg.timerSeconds = Number(e.target.value) || 0;
         updateLobbySummaryAndHints();
       });
-      document.getElementById('advTimeoutPenalty').addEventListener('change', (e) => {
-        lobbyCfg.timeoutPenaltyTiles = Number(e.target.value) || 1;
-      });
-      document.getElementById('advJokerPenalty').addEventListener('change', (e) => {
-        lobbyCfg.jokerPenalty = Number(e.target.value) || 30;
-      });
-      document.getElementById('advJokerPlay').addEventListener('change', (e) => {
-        lobbyCfg.jokerPlayFixedPoints = Number(e.target.value) || 0;
-      });
-      document.getElementById('advUnopenedPenalty').addEventListener('change', (e) => {
-        lobbyCfg.unopenedPenalty = Number(e.target.value) || 0;
-      });
-      document.getElementById('advWrapSwitch').addEventListener('click', () => {
-        lobbyCfg.wrapAround = !lobbyCfg.wrapAround;
-        syncLobbyInputsFromCfg();
-      });
+      document.getElementById('advTimeoutPenalty').addEventListener('change', (e) => { lobbyCfg.timeoutPenaltyTiles = Number(e.target.value) || 1; });
+      document.getElementById('advJokerPenalty').addEventListener('change', (e) => { lobbyCfg.jokerPenalty = Number(e.target.value) || 30; });
+      document.getElementById('advJokerPlay').addEventListener('change', (e) => { lobbyCfg.jokerPlayFixedPoints = Number(e.target.value) || 0; });
+      document.getElementById('advUnopenedPenalty').addEventListener('change', (e) => { lobbyCfg.unopenedPenalty = Number(e.target.value) || 0; });
+      document.getElementById('advWrapSwitch').addEventListener('click', () => { lobbyCfg.wrapAround = !lobbyCfg.wrapAround; syncLobbyInputsFromCfg(); });
 
       syncLobbyInputsFromCfg();
 
@@ -2851,7 +3154,6 @@
         btn.disabled = true;
         btn.textContent = 'Erstelle Match...';
         document.getElementById('redisAlert').classList.remove('show');
-
         try {
           const res = await fetch('/api/create', {
             method: 'POST',
@@ -2864,9 +3166,7 @@
           });
           const data = await res.json();
           if (!res.ok) {
-            if (data.code === 'REDIS_NOT_CONFIGURED') {
-              document.getElementById('redisAlert').classList.add('show');
-            }
+            if (data.code === 'REDIS_NOT_CONFIGURED') document.getElementById('redisAlert').classList.add('show');
             showToast(data.error || 'Fehler beim Erstellen');
             return;
           }
@@ -2890,12 +3190,8 @@
           document.getElementById('createdWaBtn').href = buildWhatsappUrl(data.players[1].name, oppUrl);
           document.getElementById('createdStartBtn').href = myUrl;
           document.getElementById('createdCopyBtn').onclick = async () => {
-            try {
-              await navigator.clipboard.writeText(oppUrl);
-              showToast('Link kopiert 📋');
-            } catch {
-              showToast('Bitte Link manuell markieren');
-            }
+            try { await navigator.clipboard.writeText(oppUrl); showToast('Link kopiert 📋'); }
+            catch { showToast('Bitte Link manuell markieren'); }
           };
         } catch {
           showToast('Server nicht erreichbar');
@@ -2911,18 +3207,36 @@
       document.getElementById('screen-lobby').classList.remove('active');
       document.getElementById('screen-game').classList.add('active');
 
+      // Tap anywhere on open tabletop when tiles are selected -> instantly creates a new meld!
+      document.getElementById('tableArea').addEventListener('click', (e) => {
+        if (!serverState || !serverState.isMyTurn || selected.length === 0) return;
+        if (e.target.closest('.meld-tray') || e.target.closest('#zoomFab')) return;
+        dropSelectionIntoNewMeld();
+      });
+
+      document.getElementById('zoomFab').addEventListener('click', (e) => {
+        e.stopPropagation();
+        compactTableMode = !compactTableMode;
+        playSound('click');
+        renderGame();
+      });
+
       document.getElementById('openingToggleBtn').addEventListener('click', () => {
         openingDrawerOpen = !openingDrawerOpen;
         playSound('click');
         renderGame();
       });
-      document.getElementById('newMeldDropzone').addEventListener('click', dropSelectionIntoNewMeld);
+      document.getElementById('tapTableHint').addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropSelectionIntoNewMeld();
+      });
       document.getElementById('selNewMeldBtn').addEventListener('click', dropSelectionIntoNewMeld);
       document.getElementById('selSplitBtn').addEventListener('click', splitSelectedMeld);
       document.getElementById('selToRackBtn').addEventListener('click', returnSelectionToRack);
       document.getElementById('selClearBtn').addEventListener('click', () => { selected = []; renderGame(); });
 
       document.getElementById('resetTurnBtn').addEventListener('click', resetTurnDraft);
+      document.getElementById('undoStepBtn').addEventListener('click', undoLastStep);
       document.getElementById('drawBtn').addEventListener('click', () => drawOrPass({ isTimeout: false }));
       document.getElementById('commitBtn').addEventListener('click', commitMove);
       document.getElementById('refreshBtn').addEventListener('click', () => fetchState(false));
@@ -2940,7 +3254,6 @@
         renderGame();
       });
 
-      document.getElementById('openShareBtn').addEventListener('click', openShareModal);
       document.getElementById('scorePillBtn').addEventListener('click', openScoreModal);
       document.getElementById('scoreCloseBtn').addEventListener('click', () => {
         document.getElementById('scoreModal').classList.remove('open');
@@ -2969,6 +3282,9 @@
         document.getElementById('menuModal').classList.remove('open');
         openShareModal();
       });
+      document.getElementById('menuLobbyBtn').addEventListener('click', () => {
+        window.location.href = '/';
+      });
       document.getElementById('menuRestartBtn').addEventListener('click', () => {
         handleManageClick('restart_round', 'menuRestartBtn', '⚠️ Wirklich Runde neu starten?');
       });
@@ -2992,15 +3308,13 @@
       });
     }
 
+    initTheme();
     const params = new URLSearchParams(window.location.search);
     gameId = params.get('g');
     token = params.get('p');
 
-    if (gameId && token) {
-      initGameScreen();
-    } else {
-      initLobby();
-    }
+    if (gameId && token) initGameScreen();
+    else initLobby();
   </script>
 </body>
 </html>

@@ -4,8 +4,8 @@
   "description": "Privates 2-Ger\u00e4te Rummikub mit verdeckten Spielb\u00e4nkchen",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0F2B27",
-  "theme_color": "#0F2B27",
+  "background_color": "#151026",
+  "theme_color": "#151026",
   "orientation": "portrait",
   "icons": [
     {

@@ -1,7 +1,7 @@
 {
   "name": "rummikub-duo",
-  "version": "6.0.0",
-  "description": "2-Device Rummikub Web App with Variants, 501 Matches & Custom Rules",
+  "version": "7.0.1",
+  "description": "2-Device Rummikub Web App \u2014 Tactile Mobile Game UI & Atmospheric Themes",
   "type": "module",
   "engines": {
     "node": ">=20.x"
