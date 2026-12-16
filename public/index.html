@@ -215,10 +215,10 @@
       border: 1px solid #DFD2BE;
     }
     .deco-tile.deco-joker {
-      background: linear-gradient(170deg, #272036 0%, #14101E 100%);
-      border-color: rgba(235, 195, 118, 0.55);
-      box-shadow: 0 3px 0 #09070F, 0 8px 18px rgba(0,0,0,0.42);
-      color: #F5D08A !important;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F7EFE2 100%);
+      border: 1.5px solid #E5BC52;
+      box-shadow: 0 3px 0 #C4B399, 0 8px 16px rgba(0,0,0,0.28);
+      color: #DC2626 !important;
     }
     .deco-tile:nth-child(1) { transform: rotate(-4deg); }
     .deco-tile:nth-child(2) { transform: translateY(-3px) rotate(-1deg); }
@@ -844,19 +844,7 @@
     .rack-tiles.density-med .tile.in-rack { width: 40px; height: 55px; border-radius: 8px; }
     .rack-tiles.density-high .tile.in-rack { width: 36px; height: 50px; border-radius: 7px; }
 
-    .tile .t-mini {
-      position: absolute;
-      top: 4px;
-      left: 5px;
-      font-size: 8px;
-      font-weight: 800;
-      line-height: 1;
-      opacity: 0.42;
-      pointer-events: none;
-    }
-    .tile.in-rack .t-mini { font-size: 9px; top: 5px; left: 6px; }
-    .rack-tiles.density-high .tile.in-rack .t-mini,
-    .table-area.compact-mode .tile:not(.in-rack) .t-mini { display: none; }
+
 
     .tile .t-num {
       font-size: 21px;
@@ -892,19 +880,18 @@
     .tile.c-amber { color: var(--c-amber); }
     .tile.c-black { color: var(--c-black); }
 
-    /* CLEAN OBSIDIAN & GOLD-FOIL JOKERS (zero face/hat clutter) */
+    /* CLASSIC LIGHT IVORY JOKERS (Krone + Smiley in Rot/Schwarz) */
     .tile.is-joker {
       padding: 3px;
-      color: #F5D08A;
-      border-color: rgba(235, 195, 118, 0.55);
+      background: linear-gradient(180deg, #FFFDF9 0%, #F7EFE2 100%);
+      border: 1.5px solid #E5BC52;
+      box-shadow: 0 3px 0 #C4B399, 0 5px 10px rgba(0, 0, 0, 0.28);
     }
-    .tile.is-joker.c-black {
-      background: linear-gradient(170deg, #272036 0%, #14101E 100%);
-      box-shadow: 0 3px 0 #09070F, 0 6px 12px rgba(0, 0, 0, 0.42);
-    }
-    .tile.is-joker.c-red {
-      background: linear-gradient(170deg, #5C1325 0%, #2B0710 100%);
-      box-shadow: 0 3px 0 #160207, 0 6px 12px rgba(0, 0, 0, 0.42);
+    .tile.is-joker.c-black { color: var(--c-black); }
+    .tile.is-joker.c-red { color: var(--c-red); }
+    .tile.joker-swap-target {
+      outline: 2.5px solid var(--gold);
+      box-shadow: 0 3px 0 #C4B399, 0 0 0 4px rgba(245, 185, 66, 0.42);
     }
     .tile.is-joker .joker-svg {
       width: 28px;
@@ -923,7 +910,7 @@
       z-index: 6;
     }
     .tile.is-joker.selected {
-      box-shadow: 0 5px 0 #09070F, 0 11px 20px rgba(245, 185, 66, 0.45);
+      box-shadow: 0 5px 0 #C4B399, 0 11px 20px rgba(255, 107, 74, 0.45);
     }
     .tile.selected-table {
       transform: translateY(-6px);
@@ -1029,8 +1016,8 @@
     .hm-tile.c-blue { color: var(--c-blue); }
     .hm-tile.c-amber { color: var(--c-amber); }
     .hm-tile.c-black { color: var(--c-black); }
-    .hm-tile.is-joker-chip { background: #1E172C; color: #F5D08A; border: 1px solid rgba(245, 208, 138, 0.5); }
-    .hm-tile.is-joker-chip.c-red { background: #4B0F1F; }
+    .hm-tile.is-joker-chip { background: #FFFDF8; border: 1px solid #E5BC52; }
+    .hm-tile.is-joker-chip.c-red { color: var(--c-red); }
     .hm-tile .joker-svg { width: 14px; height: 18px; display: block; }
     .hm-pts { font-size: 10.5px; font-weight: 800; color: #FDE68A; margin-left: 2px; }
 
@@ -1641,7 +1628,7 @@
     const COLOR_NAMES = { red: 'Rot', blue: 'Blau', amber: 'Gelb', black: 'Schwarz' };
     const LOCAL_LINKS_KEY = 'rummikub_duo_links_v1';
     const THEME_STORAGE_KEY = 'rummikub_duo_theme_v7';
-    const JOKER_SVG = `<svg class="joker-svg" viewBox="0 0 40 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 7.5L31.5 24L20 40.5L8.5 24Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" opacity="0.88"/><path d="M20 12.5L27.5 24L20 35.5L12.5 24Z" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round" opacity="0.38"/><path d="M20 15.8L22.2 21.8L28.2 24L22.2 26.2L20 32.2L17.8 26.2L11.8 24L17.8 21.8Z" fill="currentColor"/><circle cx="20" cy="24" r="1.4" fill="#151120" opacity="0.85"/></svg>`;
+    const JOKER_SVG = `<svg class="joker-svg" viewBox="0 0 40 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="9.5" cy="11.5" r="2.6" fill="currentColor"/><circle cx="20" cy="7.5" r="2.9" fill="currentColor"/><circle cx="30.5" cy="11.5" r="2.6" fill="currentColor"/><path d="M10.5 14L15 18.5L20 10.5L25 18.5L29.5 14L27.5 22.5H12.5L10.5 14Z" fill="currentColor"/><circle cx="20" cy="31.5" r="10.2" stroke="currentColor" stroke-width="2.6"/><circle cx="16.4" cy="29.6" r="1.7" fill="currentColor"/><circle cx="23.6" cy="29.6" r="1.7" fill="currentColor"/><path d="M15.4 33.4C16.6 36 18.2 37.2 20 37.2C21.8 37.2 23.4 36 24.6 33.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 
     const THEME_META_COLORS = {
       midnight: '#151026',
@@ -1930,6 +1917,27 @@
       return objs;
     }
 
+    function canReplaceJokerInMeld(meld, jokerId, replacementTile) {
+      if (!meld || !replacementTile || replacementTile.joker) return null;
+      const jIdx = meld.findIndex(t => t.id === jokerId && t.joker);
+      if (jIdx === -1) return null;
+      if (meld.some(t => t.id === replacementTile.id)) return null;
+      const replaced = meld.map((t, i) => (i === jIdx ? replacementTile : t));
+      const check = validateMeld(replaced, getOpts());
+      return check.valid ? { ordered: check.ordered, jokerTile: meld[jIdx] } : null;
+    }
+
+    function findReplaceableJoker(meld, replacementTile) {
+      if (!meld || !replacementTile || replacementTile.joker) return null;
+      for (const t of meld) {
+        if (t.joker) {
+          const res = canReplaceJokerInMeld(meld, t.id, replacementTile);
+          if (res) return { jokerId: t.id, ...res };
+        }
+      }
+      return null;
+    }
+
     function doesSelectionFitMeld(meld, mIdx, selObjs) {
       if (!selObjs || selObjs.length === 0) return false;
       // Don't glow the meld we are exclusively picking FROM
@@ -1943,7 +1951,9 @@
       const base = meld.filter(t => !selIds.has(t.id));
       const combined = [...base, ...selObjs];
       if (combined.length === meld.length && base.length === meld.length) return false;
-      return validateMeld(combined, getOpts()).valid;
+      if (validateMeld(combined, getOpts()).valid) return true;
+      if (selObjs.length === 1 && !selObjs[0].joker && findReplaceableJoker(meld, selObjs[0])) return true;
+      return false;
     }
 
     function evaluateDraftTurn() {
@@ -2356,14 +2366,29 @@
       renderGame();
     }
 
-        function toggleSelectTableTile(meldIdx, tileId) {
+    function toggleSelectTableTile(meldIdx, tileId) {
       if (!serverState || !serverState.isMyTurn) return;
 
       const hasAnySelected = selected.length > 0;
       const alreadyPickingFromThisMeld = hasAnySelected && selected.every(s => s.source === 'table' && s.meldIdx === meldIdx);
 
-      // If selection exists from rack or from a DIFFERENT meld, tapping this meld immediately appends/inserts into it!
+      // If selection exists from rack or from a DIFFERENT meld:
       if (hasAnySelected && !alreadyPickingFromThisMeld) {
+        const targetMeld = draftTable[meldIdx];
+        const clickedTile = targetMeld ? targetMeld.find(t => t.id === tileId) : null;
+        if (clickedTile && clickedTile.joker && selected.length === 1) {
+          if (replaceJokerInMeld(meldIdx, clickedTile.id)) return;
+        }
+        if (targetMeld && selected.length === 1) {
+          const selObjs = getSelectedTileObjects();
+          if (selObjs.length === 1 && !selObjs[0].joker) {
+            const normalValid = validateMeld([...targetMeld, selObjs[0]], getOpts()).valid;
+            if (!normalValid) {
+              const swap = findReplaceableJoker(targetMeld, selObjs[0]);
+              if (swap && replaceJokerInMeld(meldIdx, swap.jokerId)) return;
+            }
+          }
+        }
         dropSelectionIntoMeld(meldIdx);
         return;
       }
@@ -2386,7 +2411,8 @@
       renderGame();
     }
 
-    function extractSelectedTiles() {
+    let lastTrackedTargetIdx = -1;
+    function extractSelectedTiles(trackIdx = -1) {
       const picked = [];
       const pickedIds = new Set(selected.map(s => s.tileId));
 
@@ -2397,18 +2423,66 @@
       }
       draftRack = remainingRack;
 
-      draftTable = draftTable.map(meld => {
+      const nextTable = [];
+      lastTrackedTargetIdx = -1;
+      draftTable.forEach((meld, idx) => {
         const keep = [];
         for (const t of meld) {
           if (pickedIds.has(t.id)) picked.push(t);
           else keep.push(t);
         }
-        return keep;
-      }).filter(m => m.length > 0);
+        if (keep.length > 0) {
+          if (idx === trackIdx) lastTrackedTargetIdx = nextTable.length;
+          nextTable.push(keep);
+        }
+      });
+      draftTable = nextTable;
 
       selected = [];
       draftDirty = true;
       return picked;
+    }
+
+    function replaceJokerInMeld(targetMeldIdx, jokerId) {
+      if (selected.length !== 1) return false;
+      const targetRef = draftTable[targetMeldIdx];
+      if (!targetRef) return false;
+
+      const reqInit = getRequiredInitial();
+      const isOldMeld = targetRef.some(t => !turnStartRackIds.has(t.id));
+      if (isOldMeld && reqInit > 0 && !serverState.me.opened) {
+        showToast(`Erst ${reqInit} Punkte als neue Reihe(n) auslegen!`);
+        return true;
+      }
+
+      const selObjs = getSelectedTileObjects();
+      if (selObjs.length !== 1) return false;
+      if (!canReplaceJokerInMeld(targetRef, jokerId, selObjs[0])) return false;
+
+      pushUndoSnapshot();
+      const picked = extractSelectedTiles(targetMeldIdx);
+      const updatedIdx = lastTrackedTargetIdx;
+      if (updatedIdx === -1 || picked.length !== 1) return false;
+
+      const curMeld = draftTable[updatedIdx];
+      const jPos = curMeld.findIndex(t => t.id === jokerId && t.joker);
+      if (jPos === -1) return false;
+
+      const freedJoker = curMeld[jPos];
+      const replaced = curMeld.map((t, i) => (i === jPos ? picked[0] : t));
+      const check = validateMeld(replaced, getOpts());
+      draftTable[updatedIdx] = check.valid ? check.ordered : replaced;
+
+      const jokerMeldIdx = updatedIdx + 1;
+      draftTable.splice(jokerMeldIdx, 0, [freedJoker]);
+      selected = [{ source: 'table', tileId: freedJoker.id, meldIdx: jokerMeldIdx }];
+      draftDirty = true;
+
+      playSound('snap');
+      vibrate(20);
+      showToast('🃏 Joker ersetzt & ausgewählt — jetzt Ziel antippen!');
+      renderGame();
+      return true;
     }
 
     function autoArrangeIfValid(meld) {
@@ -2451,7 +2525,11 @@
         }
       }
 
-      // If existing meld is a group, try keeping existing order + new tiles cleanly
+      // Keep partial 2-tile same-color runs cleanly sorted during intermediate edits
+      if (normals.length >= 2 && normals.every(t => t.color === normals[0].color)) {
+        return [...normals].sort((a, b) => a.number - b.number).concat(jokers);
+      }
+
       return combined;
     }
 
@@ -2468,8 +2546,8 @@
       }
 
       pushUndoSnapshot();
-      const picked = extractSelectedTiles();
-      const updatedIdx = draftTable.indexOf(targetRef);
+      const picked = extractSelectedTiles(targetMeldIdx);
+      const updatedIdx = lastTrackedTargetIdx;
       if (updatedIdx !== -1) {
         draftTable[updatedIdx] = smartMergeIntoMeld(draftTable[updatedIdx], picked);
       } else {
@@ -2925,7 +3003,7 @@
         (inRack && newlyDrawnId === tile.id ? ' newly-drawn' : '');
       el.innerHTML = tile.joker
         ? JOKER_SVG
-        : `<span class="t-mini">${tile.number}</span><span class="t-num">${tile.number}</span><span class="t-orn"><span class="t-gem"></span></span>`;
+        : `<span class="t-num">${tile.number}</span><span class="t-orn"><span class="t-gem"></span></span>`;
       if (showRackPip) {
         const pip = document.createElement('span');
         pip.className = 'from-rack-pip';
@@ -3024,6 +3102,10 @@
         const tray = document.createElement('div');
         const isOldLocked = !serverState.me.opened && reqInit > 0 && meld.some(t => !turnStartRackIds.has(t.id));
         const fits = hasSel && doesSelectionFitMeld(meld, mIdx, selObjs);
+        const swapInfo = (hasSel && !isOldLocked && selObjs.length === 1 && !selObjs[0].joker && !selected.every(s => s.source === 'table' && s.meldIdx === mIdx))
+          ? findReplaceableJoker(meld, selObjs[0])
+          : null;
+        const normalMergeValid = fits && validateMeld([...meld.filter(t => !selObjs.some(s => s.id === t.id)), ...selObjs], getOpts()).valid;
 
         tray.className = 'meld-tray' +
           (check.valid ? ' valid' : ' invalid') +
@@ -3034,7 +3116,9 @@
         if (fits) {
           const b = document.createElement('span');
           b.className = 'meld-badge fit';
-          b.textContent = '✦ Passt!';
+          b.textContent = swapInfo
+            ? (normalMergeValid ? '✦ Passt · 🃏 Tausch' : '🃏 Joker tauschen')
+            : '✦ Passt!';
           tray.appendChild(b);
         } else if (!check.valid) {
           const b = document.createElement('span');
@@ -3051,9 +3135,10 @@
         meld.forEach(tile => {
           const sel = isSelected(tile.id);
           const fromMyRack = serverState.isMyTurn && turnStartRackIds.has(tile.id);
+          const isSwapTarget = Boolean(swapInfo && tile.joker && canReplaceJokerInMeld(meld, tile.id, selObjs[0]));
           const tEl = createTileElement(tile, {
             inRack: false,
-            selectedClass: sel ? 'selected-table' : '',
+            selectedClass: sel ? 'selected-table' : (isSwapTarget ? 'joker-swap-target' : ''),
             showRackPip: fromMyRack
           });
           tEl.addEventListener('click', (e) => {
@@ -3065,7 +3150,11 @@
 
         tray.addEventListener('click', (e) => {
           e.stopPropagation();
-          if (hasSel) dropSelectionIntoMeld(mIdx);
+          if (!hasSel) return;
+          if (swapInfo && !normalMergeValid) {
+            if (replaceJokerInMeld(mIdx, swapInfo.jokerId)) return;
+          }
+          dropSelectionIntoMeld(mIdx);
         });
         meldsWrap.appendChild(tray);
       });
