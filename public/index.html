@@ -165,7 +165,9 @@
       background: var(--bg-base);
       color: var(--text);
       font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      min-height: 100dvh;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
       overscroll-behavior: none;
     }
 
@@ -173,6 +175,8 @@
 
     .screen { display: none; min-height: 100dvh; }
     .screen.active { display: flex; flex-direction: column; }
+
+    #screen-lobby { height: 100dvh; max-height: 100dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 
     /* ================= LOBBY SCREEN ================= */
     #screen-lobby {
@@ -1492,29 +1496,55 @@
     .history-row .h-pts.draw { color: var(--text-muted); }
 
     .menu-divider { height: 1px; background: var(--border); margin: 2px 0; }
-    @media (max-width: 430px) {
-      .hud { padding: calc(4px + var(--safe-top)) 8px 5px; }
-      .turn-pill { padding: 4px 10px; font-size: 12px; }
-      .score-pill-btn { padding: 4px 8px; font-size: 11px; }
-      .hud-icon-btn { width: 28px; height: 28px; font-size: 13px; }
-      .hud-sub { margin-top: 4px; font-size: 10.5px; }
-      .table-area { padding: 10px 8px 16px; gap: 7px; }
-      .tile { width: 33px; height: 45px; border-radius: 7px; }
-      .tile .t-num { font-size: 18.5px; }
-      .opening-bar { padding: 5px 9px; gap: 5px; }
-      .opening-status { font-size: 11px; }
-      .action-bar { padding: 5px 9px; gap: 6px; }
-      .rack-dock { padding: 5px 8px calc(7px + var(--safe-bottom)); max-height: 44dvh; }
-      .rack-header { margin-bottom: 4px; }
-      .rack-title { font-size: 12px; }
-      .rack-tiles { gap: 5px 4px; padding: 7px 5px 8px; }
-      .tile.in-rack { width: 37px; height: 50px; border-radius: 8px; }
-      .tile.in-rack .t-num { font-size: 20px; }
-      .rack-tiles.density-med .tile.in-rack { width: 34px; height: 46px; }
-      .rack-tiles.density-med .tile.in-rack .t-num { font-size: 18px; }
-      .rack-tiles.density-high .tile.in-rack { width: 31px; height: 42px; }
-      .rack-tiles.density-high .tile.in-rack .t-num { font-size: 16.5px; }
-      .btn { height: 38px; font-size: 12.5px; }
+    @media (max-width: 480px) {
+      #screen-game {
+        height: 100dvh;
+        min-height: 100dvh;
+        max-height: 100dvh;
+        overflow: hidden;
+      }
+      .hud {
+        padding: calc(4px + var(--safe-top)) 8px 4px;
+      }
+      .turn-pill { padding: 3px 9px; font-size: 11.5px; }
+      .score-pill-btn { padding: 3px 7px; font-size: 10.5px; }
+      .hud-icon-btn { width: 26px; height: 26px; font-size: 12px; }
+      .hud-sub { margin-top: 3px; font-size: 10px; gap: 6px; }
+      .table-area {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 8px 8px 14px;
+        gap: 6px;
+      }
+      .tile { width: 32px; height: 44px; border-radius: 7px; }
+      .tile .t-num { font-size: 18px; }
+      .opening-bar { padding: 4px 8px; gap: 4px; flex-shrink: 0; }
+      .opening-status { font-size: 10.5px; }
+      .action-bar { padding: 4px 8px; gap: 5px; flex-shrink: 0; }
+      .rack-dock {
+        flex-shrink: 0;
+        padding: 4px 8px calc(10px + var(--safe-bottom));
+        box-sizing: border-box;
+      }
+      .rack-header { margin-bottom: 3px; }
+      .rack-title { font-size: 11.5px; }
+      .sort-btn { height: 24px; font-size: 10.5px; padding: 0 8px; }
+      .rack-tiles {
+        gap: 4px 4px;
+        padding: 6px 5px 8px;
+        max-height: 126px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .tile.in-rack { width: 34px; height: 46px; border-radius: 7px; }
+      .tile.in-rack .t-num { font-size: 18.5px; }
+      .rack-tiles.density-med .tile.in-rack { width: 32px; height: 43px; }
+      .rack-tiles.density-med .tile.in-rack .t-num { font-size: 17px; }
+      .rack-tiles.density-high .tile.in-rack { width: 29px; height: 39px; }
+      .rack-tiles.density-high .tile.in-rack .t-num { font-size: 15.5px; }
+      .btn { height: 36px; font-size: 12px; }
     }
   </style>
 </head>
