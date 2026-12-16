@@ -1,0 +1,9 @@
+{
+  "name": "rummikub-duo",
+  "version": "1.0.0",
+  "description": "2-Device Rummikub Web App (Vercel + Upstash Redis)",
+  "type": "module",
+  "engines": {
+    "node": ">=20.x"
+  }
+}
