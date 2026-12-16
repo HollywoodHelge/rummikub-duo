@@ -204,39 +204,27 @@
     .deco-tile {
       width: 38px;
       height: 52px;
-      border-radius: 9px;
-      background: var(--tile-dimple), var(--tile-bg);
-      box-shadow: 0 3.5px 0 var(--tile-lip), 0 8px 18px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.9);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F7EFE2 100%);
+      box-shadow: 0 3px 0 #C4B399, 0 8px 16px rgba(0,0,0,0.28);
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 20px;
+      font-size: 21px;
       padding: 3px;
-      border: 1px solid var(--tile-border);
-      position: relative;
-    }
-    .deco-tile::before {
-      content: '';
-      position: absolute;
-      inset: 3px;
-      border-radius: 6px;
-      border: 1px solid var(--tile-frame);
-      pointer-events: none;
+      border: 1px solid #DFD2BE;
     }
     .deco-tile.deco-joker {
-      background: linear-gradient(165deg, #2B233D 0%, #151120 62%, #0D0A14 100%);
+      background: linear-gradient(170deg, #272036 0%, #14101E 100%);
       border-color: rgba(235, 195, 118, 0.55);
-      box-shadow: 0 3.5px 0 #09070E, 0 8px 20px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,230,175,0.22);
+      box-shadow: 0 3px 0 #09070F, 0 8px 18px rgba(0,0,0,0.42);
       color: #F5D08A !important;
     }
-    .deco-tile.deco-joker::before {
-      border-color: rgba(245, 208, 138, 0.42);
-    }
-    .deco-tile:nth-child(1) { transform: rotate(-5deg); }
-    .deco-tile:nth-child(2) { transform: translateY(-3px) rotate(-1.5deg); }
+    .deco-tile:nth-child(1) { transform: rotate(-4deg); }
+    .deco-tile:nth-child(2) { transform: translateY(-3px) rotate(-1deg); }
     .deco-tile:nth-child(3) { transform: translateY(-2px) rotate(2deg); }
-    .deco-tile:nth-child(4) { transform: rotate(5.5deg); }
-    .deco-tile .joker-svg { width: 26px; height: 32px; }
+    .deco-tile:nth-child(4) { transform: rotate(4deg); }
+    .deco-tile .joker-svg { width: 26px; height: 34px; }
 
     .lobby-header h1 {
       margin: 0;
@@ -831,185 +819,116 @@
     .table-area.compact-mode .tile:not(.in-rack) .t-dot { width: 4px; height: 4px; margin-top: 2px; }
     .table-area.compact-mode .tile:not(.in-rack).is-joker .joker-svg { width: 24px; height: 28px; }
 
-    /* BESPOKE ART-DECO CERAMIC & BRASS-INLAY RUMMIKUB TILES */
+    /* CRISP ARCHITECTURAL RUMMIKUB TILES */
     .tile {
       width: 38px;
       height: 52px;
-      border-radius: 9px;
-      background: var(--tile-dimple), var(--tile-bg);
-      border: 1px solid var(--tile-border);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F7EFE2 100%);
+      border: 1px solid #DFD2BE;
       box-shadow:
-        0 3.5px 0 var(--tile-lip),
-        0 6px 12px rgba(0, 0, 0, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.92),
-        inset 0 -1px 2px rgba(130, 104, 68, 0.14);
+        0 3px 0 #C4B399,
+        0 5px 10px rgba(0, 0, 0, 0.28);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       position: relative;
       cursor: pointer;
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, outline 0.12s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, outline 0.12s ease;
       flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    /* Fine Art-Deco hairline inner inlay frame */
-    .tile::before {
-      content: '';
-      position: absolute;
-      inset: 3px;
-      border-radius: 6px;
-      border: 1px solid var(--tile-frame);
-      pointer-events: none;
-    }
-
-    /* Subtle top ceramic gloss highlight */
-    .tile::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 44%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
-      pointer-events: none;
     }
 
     /* Adaptive rack tile sizes for maximum mobile thumb comfort */
-    .tile.in-rack { width: 45px; height: 62px; border-radius: 10px; }
-    .tile.in-rack::before { inset: 3.5px; border-radius: 7px; }
-    .rack-tiles.density-med .tile.in-rack { width: 40px; height: 56px; border-radius: 9px; }
-    .rack-tiles.density-high .tile.in-rack { width: 36px; height: 50px; border-radius: 8px; }
-    .rack-tiles.density-high .tile.in-rack::before { inset: 2.5px; border-radius: 5.5px; }
+    .tile.in-rack { width: 45px; height: 61px; border-radius: 9px; }
+    .rack-tiles.density-med .tile.in-rack { width: 40px; height: 55px; border-radius: 8px; }
+    .rack-tiles.density-high .tile.in-rack { width: 36px; height: 50px; border-radius: 7px; }
 
-    /* Subtle micro corner index (luxury plaque aesthetic) */
     .tile .t-mini {
       position: absolute;
       top: 4px;
       left: 5px;
-      font-size: 7.5px;
-      font-weight: 900;
+      font-size: 8px;
+      font-weight: 800;
       line-height: 1;
-      opacity: 0.4;
-      letter-spacing: -0.04em;
+      opacity: 0.42;
       pointer-events: none;
     }
-    .tile.in-rack .t-mini { font-size: 8.5px; top: 5px; left: 6px; }
+    .tile.in-rack .t-mini { font-size: 9px; top: 5px; left: 6px; }
     .rack-tiles.density-high .tile.in-rack .t-mini,
     .table-area.compact-mode .tile:not(.in-rack) .t-mini { display: none; }
 
     .tile .t-num {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 900;
       line-height: 1;
-      letter-spacing: -0.04em;
-      margin-top: 2px;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85), 0 -0.5px 0 rgba(0, 0, 0, 0.1);
-      position: relative;
-      z-index: 1;
+      letter-spacing: -0.03em;
     }
-    .tile.in-rack .t-num { font-size: 24px; margin-top: 3px; }
+    .tile.in-rack .t-num { font-size: 24px; }
     .rack-tiles.density-med .tile.in-rack .t-num { font-size: 21px; }
-    .rack-tiles.density-high .tile.in-rack .t-num { font-size: 19px; margin-top: 1px; }
+    .rack-tiles.density-high .tile.in-rack .t-num { font-size: 19px; }
 
-    /* Sleek Art-Deco diamond-bar ornament below the number (replaces plain round dot) */
+    /* Clean subtle suit-marker bar below number */
     .tile .t-orn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      margin-top: 3.5px;
-      position: relative;
-      z-index: 1;
-      opacity: 0.82;
-    }
-    .tile .t-orn::before,
-    .tile .t-orn::after {
-      content: '';
-      width: 5px;
-      height: 1px;
-      background: currentColor;
-      opacity: 0.42;
-      border-radius: 1px;
+      margin-top: 4px;
+      opacity: 0.78;
     }
     .tile .t-gem {
-      width: 4.5px;
-      height: 4.5px;
+      width: 5px;
+      height: 5px;
       background: currentColor;
       transform: rotate(45deg);
-      border-radius: 0.8px;
+      border-radius: 1px;
       display: block;
     }
-    .tile.in-rack .t-orn { margin-top: 4.5px; }
-    .tile.in-rack .t-orn::before,
-    .tile.in-rack .t-orn::after { width: 6.5px; }
-    .tile.in-rack .t-gem { width: 5px; height: 5px; }
-    .table-area.compact-mode .tile:not(.in-rack) .t-orn::before,
-    .table-area.compact-mode .tile:not(.in-rack) .t-orn::after { display: none; }
-    .table-area.compact-mode .tile:not(.in-rack) .t-gem { width: 3.5px; height: 3.5px; }
+    .tile.in-rack .t-gem { width: 5.5px; height: 5.5px; margin-top: 1px; }
+    .table-area.compact-mode .tile:not(.in-rack) .t-gem { width: 4px; height: 4px; margin-top: 0; }
 
     .tile.c-red { color: var(--c-red); }
     .tile.c-blue { color: var(--c-blue); }
     .tile.c-amber { color: var(--c-amber); }
     .tile.c-black { color: var(--c-black); }
 
-    /* SUBTLE LUXURY DARK VELVET / OBSIDIAN & GOLD-FOIL JOKERS */
+    /* CLEAN OBSIDIAN & GOLD-FOIL JOKERS (zero face/hat clutter) */
     .tile.is-joker {
-      padding: 3px 2px;
+      padding: 3px;
       color: #F5D08A;
-      border-color: rgba(235, 195, 118, 0.52);
+      border-color: rgba(235, 195, 118, 0.55);
     }
     .tile.is-joker.c-black {
-      background:
-        radial-gradient(circle at 50% 34%, rgba(245, 208, 138, 0.13) 0%, transparent 62%),
-        linear-gradient(165deg, #2B243B 0%, #171322 58%, #0E0B15 100%);
-      box-shadow:
-        0 3.5px 0 #09070F,
-        0 6px 14px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 232, 180, 0.24);
+      background: linear-gradient(170deg, #272036 0%, #14101E 100%);
+      box-shadow: 0 3px 0 #09070F, 0 6px 12px rgba(0, 0, 0, 0.42);
     }
     .tile.is-joker.c-red {
-      background:
-        radial-gradient(circle at 50% 34%, rgba(245, 208, 138, 0.16) 0%, transparent 62%),
-        linear-gradient(165deg, #621528 0%, #3E0B18 58%, #25060E 100%);
-      box-shadow:
-        0 3.5px 0 #180308,
-        0 6px 14px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 224, 175, 0.26);
-    }
-    .tile.is-joker::before {
-      border-color: rgba(245, 208, 138, 0.42);
-    }
-    .tile.is-joker::after {
-      background: linear-gradient(145deg, rgba(255, 235, 190, 0.16) 0%, rgba(255, 235, 190, 0) 52%);
+      background: linear-gradient(170deg, #5C1325 0%, #2B0710 100%);
+      box-shadow: 0 3px 0 #160207, 0 6px 12px rgba(0, 0, 0, 0.42);
     }
     .tile.is-joker .joker-svg {
       width: 28px;
       height: 36px;
       display: block;
-      position: relative;
-      z-index: 1;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
     }
-    .tile.in-rack.is-joker .joker-svg { width: 34px; height: 44px; }
-    .rack-tiles.density-med .tile.in-rack.is-joker .joker-svg { width: 31px; height: 40px; }
-    .rack-tiles.density-high .tile.in-rack.is-joker .joker-svg { width: 27px; height: 35px; }
+    .tile.in-rack.is-joker .joker-svg { width: 34px; height: 42px; }
+    .rack-tiles.density-med .tile.in-rack.is-joker .joker-svg { width: 30px; height: 38px; }
+    .rack-tiles.density-high .tile.in-rack.is-joker .joker-svg { width: 27px; height: 34px; }
     .table-area.compact-mode .tile:not(.in-rack).is-joker .joker-svg { width: 22px; height: 28px; }
 
     .tile.selected {
-      transform: translateY(-9px) scale(1.05);
+      transform: translateY(-8px);
       outline: 2.5px solid var(--accent);
-      box-shadow: 0 5px 0 var(--tile-lip), 0 12px 22px rgba(255, 107, 74, 0.48);
+      box-shadow: 0 5px 0 #C4B399, 0 11px 20px rgba(255, 107, 74, 0.45);
       z-index: 6;
     }
     .tile.is-joker.selected {
-      box-shadow: 0 5px 0 #09070F, 0 12px 24px rgba(245, 185, 66, 0.45);
+      box-shadow: 0 5px 0 #09070F, 0 11px 20px rgba(245, 185, 66, 0.45);
     }
     .tile.selected-table {
-      transform: translateY(-6px) scale(1.04);
+      transform: translateY(-6px);
       outline: 2.5px solid var(--gold);
-      box-shadow: 0 5px 0 var(--tile-lip), 0 10px 18px rgba(245, 185, 66, 0.5);
+      box-shadow: 0 5px 0 #C4B399, 0 10px 18px rgba(245, 185, 66, 0.48);
       z-index: 6;
     }
     .tile.newly-drawn {
@@ -1017,12 +936,12 @@
       animation: pulseGold 1.4s ease 2;
     }
     .tile.hint-highlight {
-      box-shadow: 0 3.5px 0 var(--tile-lip), 0 0 0 2.5px var(--gold);
+      box-shadow: 0 3px 0 #C4B399, 0 0 0 2.5px var(--gold);
     }
 
     @keyframes pulseGold {
-      0%, 100% { box-shadow: 0 3.5px 0 var(--tile-lip), 0 0 0 0 rgba(245, 185, 66, 0.75); }
-      50% { box-shadow: 0 3.5px 0 var(--tile-lip), 0 0 0 9px rgba(245, 185, 66, 0); }
+      0%, 100% { box-shadow: 0 3px 0 #C4B399, 0 0 0 0 rgba(245, 185, 66, 0.75); }
+      50% { box-shadow: 0 3px 0 #C4B399, 0 0 0 9px rgba(245, 185, 66, 0); }
     }
 
     .tile .from-rack-pip {
@@ -1714,7 +1633,7 @@
     const COLOR_NAMES = { red: 'Rot', blue: 'Blau', amber: 'Gelb', black: 'Schwarz' };
     const LOCAL_LINKS_KEY = 'rummikub_duo_links_v1';
     const THEME_STORAGE_KEY = 'rummikub_duo_theme_v7';
-    const JOKER_SVG = `<svg class="joker-svg" viewBox="0 0 40 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 9.5L10.6 7.5L12.2 9.5L10.6 11.5Z" fill="currentColor"/><path d="M18.3 5.2L20 2.8L21.7 5.2L20 7.6Z" fill="currentColor"/><path d="M27.8 9.5L29.4 7.5L31 9.5L29.4 11.5Z" fill="currentColor"/><path d="M10.5 19.5L11.2 13.4L16.2 17L20 10.2L23.8 17L28.8 13.4L29.5 19.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 20.5Q20 18.2 29.5 20.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/><path d="M12.5 26.8Q15.2 24.4 17.8 26.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M22.2 26.5Q24.8 24.4 27.5 26.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M20 27.6L21.2 29.2L20 30.8L18.8 29.2Z" fill="currentColor" opacity="0.55"/><path d="M12.2 32.8Q20 38.4 27.8 32.8" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/><path d="M11.6 32.1L12.9 33.4M28.4 32.1L27.1 33.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" opacity="0.7"/><path d="M20 40.2L20.8 42.2L22.8 43L20.8 43.8L20 45.8L19.2 43.8L17.2 43L19.2 42.2Z" fill="currentColor" opacity="0.85"/></svg>`;
+    const JOKER_SVG = `<svg class="joker-svg" viewBox="0 0 40 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 7.5L31.5 24L20 40.5L8.5 24Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" opacity="0.88"/><path d="M20 12.5L27.5 24L20 35.5L12.5 24Z" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round" opacity="0.38"/><path d="M20 15.8L22.2 21.8L28.2 24L22.2 26.2L20 32.2L17.8 26.2L11.8 24L17.8 21.8Z" fill="currentColor"/><circle cx="20" cy="24" r="1.4" fill="#151120" opacity="0.85"/></svg>`;
 
     const THEME_META_COLORS = {
       midnight: '#151026',

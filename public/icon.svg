@@ -18,15 +18,9 @@
   <rect x="92" y="64" width="328" height="384" rx="44" fill="url(#tile)" stroke="url(#gold)" stroke-width="10"/>
   <rect x="116" y="88" width="280" height="336" rx="28" fill="none" stroke="url(#gold)" stroke-width="3" opacity="0.5"/>
   <g transform="translate(128, 102) scale(6.4)">
-    <path d="M9 9.5L10.6 7.5L12.2 9.5L10.6 11.5Z" fill="#F5D08A"/>
-    <path d="M18.3 5.2L20 2.8L21.7 5.2L20 7.6Z" fill="#F5D08A"/>
-    <path d="M27.8 9.5L29.4 7.5L31 9.5L29.4 11.5Z" fill="#F5D08A"/>
-    <path d="M10.5 19.5L11.2 13.4L16.2 17L20 10.2L23.8 17L28.8 13.4L29.5 19.5" stroke="#F5D08A" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <path d="M10.5 20.5Q20 18.2 29.5 20.5" stroke="#F5D08A" stroke-width="1.4" stroke-linecap="round" opacity="0.85" fill="none"/>
-    <path d="M12.5 26.8Q15.2 24.4 17.8 26.5" stroke="#F5D08A" stroke-width="1.7" stroke-linecap="round" fill="none"/>
-    <path d="M22.2 26.5Q24.8 24.4 27.5 26.8" stroke="#F5D08A" stroke-width="1.7" stroke-linecap="round" fill="none"/>
-    <path d="M20 27.6L21.2 29.2L20 30.8L18.8 29.2Z" fill="#F5D08A" opacity="0.55"/>
-    <path d="M12.2 32.8Q20 38.4 27.8 32.8" stroke="#F5D08A" stroke-width="1.85" stroke-linecap="round" fill="none"/>
-    <path d="M20 40.2L20.8 42.2L22.8 43L20.8 43.8L20 45.8L19.2 43.8L17.2 43L19.2 42.2Z" fill="#F5D08A" opacity="0.85"/>
+    <path d="M20 7.5L31.5 24L20 40.5L8.5 24Z" stroke="#F5D08A" stroke-width="1.45" stroke-linejoin="round" fill="none" opacity="0.88"/>
+    <path d="M20 12.5L27.5 24L20 35.5L12.5 24Z" stroke="#F5D08A" stroke-width="0.95" stroke-linejoin="round" fill="none" opacity="0.38"/>
+    <path d="M20 15.8L22.2 21.8L28.2 24L22.2 26.2L20 32.2L17.8 26.2L11.8 24L17.8 21.8Z" fill="#F5D08A"/>
+    <circle cx="20" cy="24" r="1.4" fill="#151120" opacity="0.85"/>
   </g>
 </svg>
