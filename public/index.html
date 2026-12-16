@@ -61,15 +61,16 @@
       --tray-bg: rgba(14, 10, 28, 0.44);
       --tray-valid-border: rgba(245, 185, 66, 0.38);
 
-      /* Porcelain Rummikub Tiles */
-      --tile-bg: linear-gradient(180deg, #FFFDF9 0%, #F7F1E5 100%);
-      --tile-dimple: radial-gradient(circle at 50% 46%, rgba(210, 192, 165, 0.22) 0%, transparent 62%);
-      --tile-lip: #CFC2AE;
-      --tile-border: #EBE1D1;
-      --c-red: #DC2626;
-      --c-blue: #2563EB;
-      --c-amber: #D97706;
-      --c-black: #18181B;
+      /* Bespoke Art-Deco Porcelain & Brass-Inlay Tiles */
+      --tile-bg: linear-gradient(175deg, #FFFDF8 0%, #F8F0E3 58%, #EDE0CC 100%);
+      --tile-dimple: radial-gradient(ellipse at 50% 45%, rgba(196, 173, 138, 0.22) 0%, rgba(196, 173, 138, 0.05) 54%, transparent 70%);
+      --tile-lip: #C7B69D;
+      --tile-border: #E8DBC7;
+      --tile-frame: rgba(180, 148, 102, 0.34);
+      --c-red: #C81E3A;
+      --c-blue: #1D4ED8;
+      --c-amber: #C76508;
+      --c-black: #1B1826;
 
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -201,23 +202,41 @@
     }
 
     .deco-tile {
-      width: 36px;
-      height: 48px;
-      border-radius: 8px;
-      background: var(--tile-bg);
-      box-shadow: 0 3.5px 0 var(--tile-lip), 0 8px 18px rgba(0,0,0,0.28);
+      width: 38px;
+      height: 52px;
+      border-radius: 9px;
+      background: var(--tile-dimple), var(--tile-bg);
+      box-shadow: 0 3.5px 0 var(--tile-lip), 0 8px 18px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.9);
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 19px;
+      font-size: 20px;
       padding: 3px;
       border: 1px solid var(--tile-border);
+      position: relative;
     }
-    .deco-tile:nth-child(1) { transform: rotate(-4deg); }
-    .deco-tile:nth-child(2) { transform: translateY(-3px) rotate(-1deg); }
+    .deco-tile::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 6px;
+      border: 1px solid var(--tile-frame);
+      pointer-events: none;
+    }
+    .deco-tile.deco-joker {
+      background: linear-gradient(165deg, #2B233D 0%, #151120 62%, #0D0A14 100%);
+      border-color: rgba(235, 195, 118, 0.55);
+      box-shadow: 0 3.5px 0 #09070E, 0 8px 20px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,230,175,0.22);
+      color: #F5D08A !important;
+    }
+    .deco-tile.deco-joker::before {
+      border-color: rgba(245, 208, 138, 0.42);
+    }
+    .deco-tile:nth-child(1) { transform: rotate(-5deg); }
+    .deco-tile:nth-child(2) { transform: translateY(-3px) rotate(-1.5deg); }
     .deco-tile:nth-child(3) { transform: translateY(-2px) rotate(2deg); }
-    .deco-tile:nth-child(4) { transform: rotate(5deg); }
-    .deco-tile .joker-svg { width: 27px; height: 31px; }
+    .deco-tile:nth-child(4) { transform: rotate(5.5deg); }
+    .deco-tile .joker-svg { width: 26px; height: 32px; }
 
     .lobby-header h1 {
       margin: 0;
@@ -812,14 +831,18 @@
     .table-area.compact-mode .tile:not(.in-rack) .t-dot { width: 4px; height: 4px; margin-top: 2px; }
     .table-area.compact-mode .tile:not(.in-rack).is-joker .joker-svg { width: 24px; height: 28px; }
 
-    /* TACTILE PRESS-MOLDED CERAMIC RUMMIKUB TILES */
+    /* BESPOKE ART-DECO CERAMIC & BRASS-INLAY RUMMIKUB TILES */
     .tile {
-      width: 37px;
-      height: 51px;
-      border-radius: 8px;
+      width: 38px;
+      height: 52px;
+      border-radius: 9px;
       background: var(--tile-dimple), var(--tile-bg);
       border: 1px solid var(--tile-border);
-      box-shadow: 0 3.5px 0 var(--tile-lip), 0 5px 10px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255,255,255,0.9);
+      box-shadow:
+        0 3.5px 0 var(--tile-lip),
+        0 6px 12px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -1px 2px rgba(130, 104, 68, 0.14);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -828,55 +851,160 @@
       cursor: pointer;
       transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, outline 0.12s ease;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    /* Fine Art-Deco hairline inner inlay frame */
+    .tile::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 6px;
+      border: 1px solid var(--tile-frame);
+      pointer-events: none;
+    }
+
+    /* Subtle top ceramic gloss highlight */
+    .tile::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
     }
 
     /* Adaptive rack tile sizes for maximum mobile thumb comfort */
-    .tile.in-rack { width: 44px; height: 60px; border-radius: 9px; }
-    .rack-tiles.density-med .tile.in-rack { width: 40px; height: 55px; }
-    .rack-tiles.density-high .tile.in-rack { width: 36px; height: 50px; border-radius: 7px; }
+    .tile.in-rack { width: 45px; height: 62px; border-radius: 10px; }
+    .tile.in-rack::before { inset: 3.5px; border-radius: 7px; }
+    .rack-tiles.density-med .tile.in-rack { width: 40px; height: 56px; border-radius: 9px; }
+    .rack-tiles.density-high .tile.in-rack { width: 36px; height: 50px; border-radius: 8px; }
+    .rack-tiles.density-high .tile.in-rack::before { inset: 2.5px; border-radius: 5.5px; }
+
+    /* Subtle micro corner index (luxury plaque aesthetic) */
+    .tile .t-mini {
+      position: absolute;
+      top: 4px;
+      left: 5px;
+      font-size: 7.5px;
+      font-weight: 900;
+      line-height: 1;
+      opacity: 0.4;
+      letter-spacing: -0.04em;
+      pointer-events: none;
+    }
+    .tile.in-rack .t-mini { font-size: 8.5px; top: 5px; left: 6px; }
+    .rack-tiles.density-high .tile.in-rack .t-mini,
+    .table-area.compact-mode .tile:not(.in-rack) .t-mini { display: none; }
 
     .tile .t-num {
       font-size: 20px;
       font-weight: 900;
       line-height: 1;
       letter-spacing: -0.04em;
+      margin-top: 2px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85), 0 -0.5px 0 rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 1;
     }
-    .tile.in-rack .t-num { font-size: 23px; }
+    .tile.in-rack .t-num { font-size: 24px; margin-top: 3px; }
     .rack-tiles.density-med .tile.in-rack .t-num { font-size: 21px; }
-    .rack-tiles.density-high .tile.in-rack .t-num { font-size: 19px; }
+    .rack-tiles.density-high .tile.in-rack .t-num { font-size: 19px; margin-top: 1px; }
 
-    .tile .t-dot {
-      width: 5.5px;
-      height: 5.5px;
-      border-radius: 50%;
-      margin-top: 3px;
-      opacity: 0.78;
+    /* Sleek Art-Deco diamond-bar ornament below the number (replaces plain round dot) */
+    .tile .t-orn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      margin-top: 3.5px;
+      position: relative;
+      z-index: 1;
+      opacity: 0.82;
     }
+    .tile .t-orn::before,
+    .tile .t-orn::after {
+      content: '';
+      width: 5px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.42;
+      border-radius: 1px;
+    }
+    .tile .t-gem {
+      width: 4.5px;
+      height: 4.5px;
+      background: currentColor;
+      transform: rotate(45deg);
+      border-radius: 0.8px;
+      display: block;
+    }
+    .tile.in-rack .t-orn { margin-top: 4.5px; }
+    .tile.in-rack .t-orn::before,
+    .tile.in-rack .t-orn::after { width: 6.5px; }
+    .tile.in-rack .t-gem { width: 5px; height: 5px; }
+    .table-area.compact-mode .tile:not(.in-rack) .t-orn::before,
+    .table-area.compact-mode .tile:not(.in-rack) .t-orn::after { display: none; }
+    .table-area.compact-mode .tile:not(.in-rack) .t-gem { width: 3.5px; height: 3.5px; }
 
     .tile.c-red { color: var(--c-red); }
-    .tile.c-red .t-dot { background: var(--c-red); }
     .tile.c-blue { color: var(--c-blue); }
-    .tile.c-blue .t-dot { background: var(--c-blue); }
     .tile.c-amber { color: var(--c-amber); }
-    .tile.c-amber .t-dot { background: var(--c-amber); }
     .tile.c-black { color: var(--c-black); }
-    .tile.c-black .t-dot { background: var(--c-black); }
 
+    /* SUBTLE LUXURY DARK VELVET / OBSIDIAN & GOLD-FOIL JOKERS */
     .tile.is-joker {
       padding: 3px 2px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #FDF2DA 100%);
-      border-color: #E8C987;
+      color: #F5D08A;
+      border-color: rgba(235, 195, 118, 0.52);
     }
-    .tile.is-joker .joker-svg { width: 30px; height: 35px; display: block; }
-    .tile.in-rack.is-joker .joker-svg { width: 35px; height: 41px; }
-    .rack-tiles.density-med .tile.in-rack.is-joker .joker-svg { width: 32px; height: 37px; }
-    .rack-tiles.density-high .tile.in-rack.is-joker .joker-svg { width: 29px; height: 34px; }
+    .tile.is-joker.c-black {
+      background:
+        radial-gradient(circle at 50% 34%, rgba(245, 208, 138, 0.13) 0%, transparent 62%),
+        linear-gradient(165deg, #2B243B 0%, #171322 58%, #0E0B15 100%);
+      box-shadow:
+        0 3.5px 0 #09070F,
+        0 6px 14px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 232, 180, 0.24);
+    }
+    .tile.is-joker.c-red {
+      background:
+        radial-gradient(circle at 50% 34%, rgba(245, 208, 138, 0.16) 0%, transparent 62%),
+        linear-gradient(165deg, #621528 0%, #3E0B18 58%, #25060E 100%);
+      box-shadow:
+        0 3.5px 0 #180308,
+        0 6px 14px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 224, 175, 0.26);
+    }
+    .tile.is-joker::before {
+      border-color: rgba(245, 208, 138, 0.42);
+    }
+    .tile.is-joker::after {
+      background: linear-gradient(145deg, rgba(255, 235, 190, 0.16) 0%, rgba(255, 235, 190, 0) 52%);
+    }
+    .tile.is-joker .joker-svg {
+      width: 28px;
+      height: 36px;
+      display: block;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+    }
+    .tile.in-rack.is-joker .joker-svg { width: 34px; height: 44px; }
+    .rack-tiles.density-med .tile.in-rack.is-joker .joker-svg { width: 31px; height: 40px; }
+    .rack-tiles.density-high .tile.in-rack.is-joker .joker-svg { width: 27px; height: 35px; }
+    .table-area.compact-mode .tile:not(.in-rack).is-joker .joker-svg { width: 22px; height: 28px; }
 
     .tile.selected {
       transform: translateY(-9px) scale(1.05);
       outline: 2.5px solid var(--accent);
       box-shadow: 0 5px 0 var(--tile-lip), 0 12px 22px rgba(255, 107, 74, 0.48);
       z-index: 6;
+    }
+    .tile.is-joker.selected {
+      box-shadow: 0 5px 0 #09070F, 0 12px 24px rgba(245, 185, 66, 0.45);
     }
     .tile.selected-table {
       transform: translateY(-6px) scale(1.04);
@@ -899,13 +1027,14 @@
 
     .tile .from-rack-pip {
       position: absolute;
-      top: 3px;
-      right: 3px;
-      width: 6.5px;
-      height: 6.5px;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 0 1.5px #FFFDF9;
+      z-index: 2;
     }
 
     /* OPENING HINT BAR (compact & collapsible) */
@@ -981,7 +1110,9 @@
     .hm-tile.c-blue { color: var(--c-blue); }
     .hm-tile.c-amber { color: var(--c-amber); }
     .hm-tile.c-black { color: var(--c-black); }
-    .hm-tile .joker-svg { width: 15px; height: 17px; display: block; }
+    .hm-tile.is-joker-chip { background: #1E172C; color: #F5D08A; border: 1px solid rgba(245, 208, 138, 0.5); }
+    .hm-tile.is-joker-chip.c-red { background: #4B0F1F; }
+    .hm-tile .joker-svg { width: 14px; height: 18px; display: block; }
     .hm-pts { font-size: 10.5px; font-weight: 800; color: #FDE68A; margin-left: 2px; }
 
     /* UNIFIED SMART THUMB ACTION DOCK (single clean row!) */
@@ -1325,7 +1456,7 @@
           <div class="deco-tile" style="color:#DC2626">7</div>
           <div class="deco-tile" style="color:#2563EB">7</div>
           <div class="deco-tile" style="color:#D97706">7</div>
-          <div class="deco-tile" style="color:#DC2626" id="lobbyJokerDeco"></div>
+          <div class="deco-tile deco-joker" id="lobbyJokerDeco"></div>
         </div>
         <h1>Rummikub Duo</h1>
       </div>
@@ -1583,7 +1714,7 @@
     const COLOR_NAMES = { red: 'Rot', blue: 'Blau', amber: 'Gelb', black: 'Schwarz' };
     const LOCAL_LINKS_KEY = 'rummikub_duo_links_v1';
     const THEME_STORAGE_KEY = 'rummikub_duo_theme_v7';
-    const JOKER_SVG = `<svg class="joker-svg" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 17 C6 9, 12 4, 15 11 C17 5, 23 5, 25 11 C28 4, 34 9, 31 17 Z" fill="currentColor"/><circle cx="8" cy="11" r="2.2" fill="currentColor"/><circle cx="20" cy="4.2" r="2.3" fill="currentColor"/><circle cx="32" cy="11" r="2.2" fill="currentColor"/><path d="M9.5 17 Q20 14.5 30.5 17" stroke="#FFFDF7" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="27.5" r="11" stroke="currentColor" stroke-width="2.4" fill="#FFFDF7"/><path d="M14.2 25.5 Q16 22.8 17.8 25.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"/><path d="M22.2 25.5 Q24 22.8 25.8 25.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"/><circle cx="13.5" cy="28.6" r="1.5" fill="currentColor" opacity="0.28"/><circle cx="26.5" cy="28.6" r="1.5" fill="currentColor" opacity="0.28"/><path d="M13.8 29.8 Q20 36.2 26.2 29.8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M15.4 31.2 Q20 34.4 24.6 31.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.45" fill="none"/></svg>`;
+    const JOKER_SVG = `<svg class="joker-svg" viewBox="0 0 40 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 9.5L10.6 7.5L12.2 9.5L10.6 11.5Z" fill="currentColor"/><path d="M18.3 5.2L20 2.8L21.7 5.2L20 7.6Z" fill="currentColor"/><path d="M27.8 9.5L29.4 7.5L31 9.5L29.4 11.5Z" fill="currentColor"/><path d="M10.5 19.5L11.2 13.4L16.2 17L20 10.2L23.8 17L28.8 13.4L29.5 19.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 20.5Q20 18.2 29.5 20.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/><path d="M12.5 26.8Q15.2 24.4 17.8 26.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M22.2 26.5Q24.8 24.4 27.5 26.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M20 27.6L21.2 29.2L20 30.8L18.8 29.2Z" fill="currentColor" opacity="0.55"/><path d="M12.2 32.8Q20 38.4 27.8 32.8" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/><path d="M11.6 32.1L12.9 33.4M28.4 32.1L27.1 33.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" opacity="0.7"/><path d="M20 40.2L20.8 42.2L22.8 43L20.8 43.8L20 45.8L19.2 43.8L17.2 43L19.2 42.2Z" fill="currentColor" opacity="0.85"/></svg>`;
 
     const THEME_META_COLORS = {
       midnight: '#151026',
@@ -2699,7 +2830,9 @@
         (selectedClass ? ` ${selectedClass}` : '') +
         (hintHighlight ? ' hint-highlight' : '') +
         (inRack && newlyDrawnId === tile.id ? ' newly-drawn' : '');
-      el.innerHTML = tile.joker ? JOKER_SVG : `<span class="t-num">${tile.number}</span><span class="t-dot"></span>`;
+      el.innerHTML = tile.joker
+        ? JOKER_SVG
+        : `<span class="t-mini">${tile.number}</span><span class="t-num">${tile.number}</span><span class="t-orn"><span class="t-gem"></span></span>`;
       if (showRackPip) {
         const pip = document.createElement('span');
         pip.className = 'from-rack-pip';
@@ -2878,7 +3011,7 @@
             chip.className = 'hint-meld-chip';
             m.tiles.forEach(t => {
               const span = document.createElement('span');
-              span.className = `hm-tile c-${t.color}`;
+              span.className = `hm-tile c-${t.color}` + (t.joker ? ' is-joker-chip' : '');
               span.innerHTML = t.joker ? JOKER_SVG : String(t.number);
               chip.appendChild(span);
             });
