@@ -3527,7 +3527,8 @@ ${link}
         tapHint.textContent = `+ Tisch antippen für neue Reihe (${selected.length} ${selected.length === 1 ? 'Stein' : 'Steine'})`;
       }
 
-      const origMeldIdSets = (serverState.table || []).map(m => new Set(m.map(t => t.id)));
+      const oppDiff = (!draftDirty && serverState.lastMoveDiff) ? serverState.lastMoveDiff : null;
+      const oppNewTileSet = new Set(oppDiff?.newTileIds || []);
 
       draftTable.forEach((meld, mIdx) => {
         const check = validateMeld(meld, opts);
@@ -3539,31 +3540,16 @@ ${link}
           : null;
         const normalMergeValid = fits && validateMeld([...meld.filter(t => !selObjs.some(s => s.id === t.id)), ...selObjs], getOpts()).valid;
 
-        // Classify how this meld changed compared to turn start
-        const meldIdsSet = new Set(meld.map(t => t.id));
-        const hasNewFromRack = meld.some(t => turnStartRackIds.has(t.id));
-        const overlapCount = (origMeldIdSets || []).filter(origSet => {
-          let hits = 0;
-          for (const id of meldIdsSet) if (origSet.has(id)) hits++;
-          return hits > 0;
-        }).length;
-
+        // Show change markers ONLY for the next player after the previous player's committed move
         let diffKind = '';
-        if (overlapCount === 0 && hasNewFromRack) {
-          diffKind = 'new';
-        } else if (overlapCount > 1) {
-          diffKind = 'merged';
-        } else if (overlapCount === 1) {
-          const origSet = (origMeldIdSets || []).find(s => {
-            for (const id of meldIdsSet) if (s.has(id)) return true;
-            return false;
-          });
-          const sameExactSet = origSet && origSet.size === meldIdsSet.size && [...meldIdsSet].every(id => origSet.has(id));
-          if (!sameExactSet) {
-            diffKind = hasNewFromRack ? 'merged' : 'split';
+        let hasOppNewTileInMeld = false;
+        if (oppDiff && Array.isArray(oppDiff.meldKinds)) {
+          const meldSigKey = meld.map(t => t.id).sort().join(',');
+          const matchedEntry = oppDiff.meldKinds.find(mk => Array.isArray(mk.tileIds) && [...mk.tileIds].sort().join(',') === meldSigKey);
+          if (matchedEntry && matchedEntry.kind) {
+            diffKind = matchedEntry.kind;
           }
-        } else if (meld.length === 1 && meld[0].joker && hasNewFromRack) {
-          diffKind = 'new';
+          hasOppNewTileInMeld = meld.some(t => oppNewTileSet.has(t.id));
         }
 
         const diffClass = diffKind === 'new' ? ' meld-new-group'
@@ -3582,13 +3568,13 @@ ${link}
           const dt = document.createElement('span');
           if (diffKind === 'new') {
             dt.className = 'meld-diff-tag tag-new';
-            dt.textContent = '● Neu';
+            dt.textContent = '● Neu gelegt';
           } else if (diffKind === 'split') {
             dt.className = 'meld-diff-tag tag-split';
-            dt.textContent = '✂ Getrennt';
+            dt.textContent = '✂ Vom Gegner getrennt';
           } else {
             dt.className = 'meld-diff-tag tag-merged';
-            dt.textContent = hasNewFromRack ? '⊕ Angelegt' : '⇄ Vereint';
+            dt.textContent = hasOppNewTileInMeld ? '⊕ Vom Gegner ergänzt' : '⇄ Vom Gegner vereint';
           }
           tray.appendChild(dt);
         }
@@ -3614,7 +3600,7 @@ ${link}
 
         meld.forEach(tile => {
           const sel = isSelected(tile.id);
-          const fromMyRack = turnStartRackIds.has(tile.id);
+          const fromMyRack = Boolean(oppDiff && oppNewTileSet.has(tile.id));
           const isSwapTarget = Boolean(swapInfo && tile.joker && canReplaceJokerInMeld(meld, tile.id, selObjs[0]));
           const tEl = createTileElement(tile, {
             inRack: false,
