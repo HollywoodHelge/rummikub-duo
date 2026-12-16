@@ -165,9 +165,7 @@
       background: var(--bg-base);
       color: var(--text);
       font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      height: 100dvh;
-      max-height: 100dvh;
-      overflow: hidden;
+      min-height: 100dvh;
       overscroll-behavior: none;
     }
 
@@ -175,8 +173,6 @@
 
     .screen { display: none; min-height: 100dvh; }
     .screen.active { display: flex; flex-direction: column; }
-
-    #screen-lobby { height: 100dvh; max-height: 100dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 
     /* ================= LOBBY SCREEN ================= */
     #screen-lobby {
@@ -1496,54 +1492,28 @@
     .history-row .h-pts.draw { color: var(--text-muted); }
 
     .menu-divider { height: 1px; background: var(--border); margin: 2px 0; }
-    @media (max-width: 480px) {
-      #screen-game {
-        height: 100dvh;
-        min-height: 100dvh;
-        max-height: 100dvh;
-        overflow: hidden;
-      }
-      .hud {
-        padding: calc(4px + var(--safe-top)) 8px 4px;
-      }
+    @media (max-width: 430px) {
+      .hud { padding: calc(4px + var(--safe-top)) 8px 5px; }
       .turn-pill { padding: 3px 9px; font-size: 11.5px; }
       .score-pill-btn { padding: 3px 7px; font-size: 10.5px; }
       .hud-icon-btn { width: 26px; height: 26px; font-size: 12px; }
-      .hud-sub { margin-top: 3px; font-size: 10px; gap: 6px; }
-      .table-area {
-        flex: 1 1 auto;
-        min-height: 0;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        padding: 8px 8px 14px;
-        gap: 6px;
-      }
+      .hud-sub { margin-top: 3px; font-size: 10px; }
+      .table-area { padding: 10px 8px 14px; gap: 7px; }
       .tile { width: 32px; height: 44px; border-radius: 7px; }
       .tile .t-num { font-size: 18px; }
-      .opening-bar { padding: 4px 8px; gap: 4px; flex-shrink: 0; }
+      .opening-bar { padding: 4px 8px; gap: 4px; }
       .opening-status { font-size: 10.5px; }
-      .action-bar { padding: 4px 8px; gap: 5px; flex-shrink: 0; }
-      .rack-dock {
-        flex-shrink: 0;
-        padding: 4px 8px calc(10px + var(--safe-bottom));
-        box-sizing: border-box;
-      }
+      .action-bar { padding: 4px 8px; gap: 5px; }
+      .rack-dock { padding: 4px 8px calc(12px + var(--safe-bottom)); max-height: none; overflow-y: visible; }
       .rack-header { margin-bottom: 3px; }
       .rack-title { font-size: 11.5px; }
-      .sort-btn { height: 24px; font-size: 10.5px; padding: 0 8px; }
-      .rack-tiles {
-        gap: 4px 4px;
-        padding: 6px 5px 8px;
-        max-height: 126px;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-      .tile.in-rack { width: 34px; height: 46px; border-radius: 7px; }
-      .tile.in-rack .t-num { font-size: 18.5px; }
-      .rack-tiles.density-med .tile.in-rack { width: 32px; height: 43px; }
-      .rack-tiles.density-med .tile.in-rack .t-num { font-size: 17px; }
-      .rack-tiles.density-high .tile.in-rack { width: 29px; height: 39px; }
-      .rack-tiles.density-high .tile.in-rack .t-num { font-size: 15.5px; }
+      .rack-tiles { gap: 4px 4px; padding: 6px 5px 10px; overflow-y: visible; }
+      .tile.in-rack { width: 35px; height: 47px; border-radius: 7px; }
+      .tile.in-rack .t-num { font-size: 19px; }
+      .rack-tiles.density-med .tile.in-rack { width: 33px; height: 44px; }
+      .rack-tiles.density-med .tile.in-rack .t-num { font-size: 17.5px; }
+      .rack-tiles.density-high .tile.in-rack { width: 30px; height: 40px; }
+      .rack-tiles.density-high .tile.in-rack .t-num { font-size: 16px; }
       .btn { height: 36px; font-size: 12px; }
     }
   </style>
