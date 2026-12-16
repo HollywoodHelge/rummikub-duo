@@ -1,4 +1,4 @@
-import { createNewGame, sanitizeForPlayer, DEFAULT_INITIAL_POINTS } from '../lib/engine.js';
+import { createNewGame, sanitizeForPlayer } from '../lib/engine.js';
 import { saveGame, readBody, sendError } from '../lib/redis.js';
 
 export default async function handler(req, res) {
@@ -7,15 +7,16 @@ export default async function handler(req, res) {
   }
   try {
     const body = readBody(req);
-    const initialPoints = typeof body.initialPoints === 'number'
-      ? Math.max(0, body.initialPoints)
-      : (body.requireInitial30 === false ? 0 : DEFAULT_INITIAL_POINTS);
-
     const game = createNewGame({
       player0Name: body.player0Name,
       player1Name: body.player1Name,
-      initialPoints,
-      timerSeconds: body.timerSeconds || 0
+      options: body.options || {
+        variant: body.variant || 'classic',
+        initialPoints: body.initialPoints,
+        timerSeconds: body.timerSeconds,
+        scoringMode: body.scoringMode || 'plus_only',
+        targetScore: body.targetScore !== undefined ? body.targetScore : 501
+      }
     });
 
     await saveGame(game);

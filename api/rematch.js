@@ -1,4 +1,11 @@
-import { getPlayerIndex, createNewGame, sanitizeForPlayer, getRequiredInitialPoints, DEFAULT_INITIAL_POINTS } from '../lib/engine.js';
+import {
+  getPlayerIndex,
+  createNewGame,
+  createEmptyScoreboard,
+  ensureScoreboard,
+  normalizeOptions,
+  sanitizeForPlayer
+} from '../lib/engine.js';
 import { getGame, saveGame, withGameLock, readBody, sendError } from '../lib/redis.js';
 
 export default async function handler(req, res) {
@@ -18,20 +25,33 @@ export default async function handler(req, res) {
       const idx = getPlayerIndex(oldGame, token);
       if (idx === -1) return { status: 403, body: { error: 'Ungültiger Spieler-Link.' } };
 
-      const nextRound = (oldGame.round || 1) + 1;
-      const nextStarter = nextRound % 2 === 1 ? 0 : 1;
+      const opts = normalizeOptions(oldGame.options);
+      const oldSb = ensureScoreboard(oldGame);
+      const matchFinished = Boolean(oldSb.matchWinner);
+
+      const nextRound = matchFinished ? 1 : (oldGame.round || 1) + 1;
+      const nextStarter = matchFinished
+        ? ((oldSb.matchWins[0] + oldSb.matchWins[1]) % 2)
+        : (nextRound % 2 === 1 ? 0 : 1);
+
+      const nextScoreboard = matchFinished
+        ? createEmptyScoreboard(oldSb.matchWins)
+        : oldSb;
 
       const freshGame = createNewGame({
         player0Name: oldGame.players[0].name,
         player1Name: oldGame.players[1].name,
-        initialPoints: getRequiredInitialPoints(oldGame.options) > 0 ? DEFAULT_INITIAL_POINTS : 0,
-        timerSeconds: oldGame.options?.timerSeconds || 0,
+        options: opts,
         existingId: oldGame.id,
         existingTokens: [oldGame.players[0].token, oldGame.players[1].token],
         round: nextRound,
-        startingTurn: nextStarter
+        startingTurn: nextStarter,
+        existingScoreboard: nextScoreboard
       });
-      freshGame.version = oldGame.version + 1;
+      freshGame.version = (oldGame.version || 1) + 1;
+      if (matchFinished) {
+        freshGame.lastAction = `🏆 Neues ${opts.targetScore}-Match gestartet — ${freshGame.players[nextStarter].name} beginnt!`;
+      }
 
       await saveGame(freshGame);
       return { status: 200, body: sanitizeForPlayer(freshGame, idx) };

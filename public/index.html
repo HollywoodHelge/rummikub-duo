@@ -54,57 +54,57 @@
       overscroll-behavior: none;
     }
 
-    input { user-select: text; -webkit-user-select: text; }
+    input, select { user-select: text; -webkit-user-select: text; }
 
     .screen { display: none; min-height: 100dvh; }
     .screen.active { display: flex; flex-direction: column; }
 
     /* ================= LOBBY SCREEN ================= */
     .lobby-wrap {
-      max-width: 440px;
+      max-width: 460px;
       width: 100%;
       margin: 0 auto;
-      padding: 24px 16px 36px;
+      padding: 20px 14px 40px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .lobby-header {
       text-align: center;
-      padding: 8px 0 4px;
+      padding: 6px 0 2px;
     }
 
     .lobby-tiles-deco {
       display: inline-flex;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .deco-tile {
-      width: 36px;
-      height: 46px;
+      width: 34px;
+      height: 44px;
       border-radius: 7px;
       background: var(--tile-bg);
       box-shadow: 0 3px 0 var(--tile-lip), 0 6px 14px rgba(0,0,0,0.3);
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 19px;
+      font-size: 18px;
       padding: 3px;
     }
-    .deco-tile .joker-svg { width: 28px; height: 32px; }
+    .deco-tile .joker-svg { width: 26px; height: 30px; }
 
     .lobby-header h1 {
       margin: 0;
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 900;
       letter-spacing: -0.01em;
     }
 
     .lobby-header p {
-      margin: 4px 0 0;
-      font-size: 13.5px;
+      margin: 3px 0 0;
+      font-size: 13px;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -113,10 +113,10 @@
       background: var(--felt-light);
       border: 1px solid var(--felt-border);
       border-radius: 20px;
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
       box-shadow: 0 12px 28px rgba(0,0,0,0.22);
     }
 
@@ -126,6 +126,12 @@
       font-weight: 800;
     }
 
+    .name-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
     .field-group {
       display: flex;
       flex-direction: column;
@@ -133,42 +139,158 @@
     }
 
     .field-group label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-muted);
     }
 
-    .text-input {
+    .text-input, .num-input, .select-input {
       width: 100%;
-      height: 46px;
-      border-radius: 12px;
+      height: 42px;
+      border-radius: 11px;
       border: 1.5px solid rgba(255,255,255,0.16);
-      background: rgba(0,0,0,0.22);
+      background: rgba(0,0,0,0.24);
       color: #FFFFFF;
       font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 0 14px;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 0 12px;
       outline: none;
     }
-    .text-input:focus { border-color: var(--emerald); }
+    .text-input:focus, .num-input:focus, .select-input:focus { border-color: var(--emerald); }
+    .select-input option { background: #163C36; color: #FFFFFF; }
+
+    /* VARIANT PRESET GRID */
+    .variant-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .variant-card {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 13px;
+      padding: 9px 10px;
+      text-align: left;
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+    .variant-card.span-2 { grid-column: 1 / -1; }
+    .variant-card strong { font-size: 12.5px; font-weight: 900; display: flex; align-items: center; gap: 5px; }
+    .variant-card span { font-size: 10.5px; color: var(--text-muted); font-weight: 600; line-height: 1.25; }
+    .variant-card.active {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+    }
+    .variant-card.active strong { color: #6EE7B7; }
+
+    /* SEGMENTED CONTROLS & TARGET SCORE */
+    .seg-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .seg-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .seg-btn {
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.22);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 6px;
+      transition: all 0.12s ease;
+    }
+    .seg-btn.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #052218;
+    }
+
+    .target-custom-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .target-custom-row span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .target-custom-row .num-input {
+      height: 36px;
+      width: 100px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .scoring-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 9px;
+      padding: 7px 10px;
+    }
+
+    /* ADVANCED DETAILS ACCORDION */
+    details.adv-box {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 13px;
+      padding: 10px 12px;
+    }
+    details.adv-box summary {
+      font-size: 12px;
+      font-weight: 800;
+      color: #A7F3D0;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.adv-box summary::-webkit-details-marker { display: none; }
+    .adv-grid {
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .adv-full { grid-column: 1 / -1; }
 
     .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 4px 0;
+      gap: 10px;
+      padding: 2px 0;
     }
 
-    .toggle-info strong { display: block; font-size: 13.5px; font-weight: 800; }
-    .toggle-info span { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+    .toggle-info strong { display: block; font-size: 13px; font-weight: 800; }
+    .toggle-info span { font-size: 11px; color: var(--text-muted); font-weight: 600; line-height: 1.3; display: block; }
 
     .switch {
-      width: 48px;
-      height: 28px;
+      width: 46px;
+      height: 26px;
       border-radius: 99px;
       background: rgba(255,255,255,0.18);
       border: none;
@@ -182,8 +304,8 @@
       position: absolute;
       top: 3px;
       left: 3px;
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: #FFFFFF;
       transition: transform 0.18s ease;
@@ -192,18 +314,18 @@
     .switch.on::after { transform: translateX(20px); }
 
     .btn {
-      height: 48px;
-      border-radius: 14px;
+      height: 46px;
+      border-radius: 13px;
       border: none;
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 0 16px;
+      padding: 0 14px;
       transition: transform 0.12s ease, opacity 0.15s ease;
       text-decoration: none;
     }
@@ -211,9 +333,12 @@
     .btn:disabled { opacity: 0.45; cursor: default; }
 
     .btn-primary { background: var(--emerald); color: #062118; }
+    .btn-gold { background: var(--gold); color: #261602; }
     .btn-whatsapp { background: #25D366; color: #062112; }
     .btn-secondary { background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.15); }
+    .btn-warn { background: rgba(245, 158, 11, 0.2); color: #FDE68A; border: 1px solid rgba(245, 158, 11, 0.45); }
     .btn-danger { background: rgba(239, 68, 68, 0.22); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .btn.armed { background: var(--danger) !important; color: #FFFFFF !important; border-color: var(--danger) !important; }
 
     .setup-alert {
       background: rgba(245, 158, 11, 0.16);
@@ -237,6 +362,8 @@
       word-break: break-all;
       font-family: monospace;
     }
+
+    .resume-actions { display: flex; gap: 8px; }
 
     /* ================= GAME SCREEN ================= */
     #screen-game {
@@ -267,9 +394,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 99px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 900;
       white-space: nowrap;
     }
@@ -277,18 +404,14 @@
     .turn-pill.wait { background: rgba(255,255,255,0.12); color: #E2EFEA; }
     .turn-pill.done { background: var(--gold); color: #261602; }
 
-    .hud-chips {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .hud-chips { display: flex; align-items: center; gap: 5px; }
 
     .hud-chip {
       background: rgba(255,255,255,0.09);
       border: 1px solid rgba(255,255,255,0.1);
       border-radius: 10px;
-      padding: 5px 8px;
-      font-size: 11px;
+      padding: 5px 7px;
+      font-size: 10.5px;
       font-weight: 800;
       color: var(--text);
       white-space: nowrap;
@@ -308,8 +431,8 @@
     }
 
     .hud-icon-btn {
-      width: 31px;
-      height: 31px;
+      width: 30px;
+      height: 30px;
       border-radius: 9px;
       border: 1px solid rgba(255,255,255,0.14);
       background: rgba(255,255,255,0.08);
@@ -337,6 +460,21 @@
       white-space: nowrap;
       flex: 1;
     }
+
+    .score-pill-btn {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: #FDE68A;
+      border-radius: 99px;
+      padding: 2px 8px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .score-pill-btn:active { transform: scale(0.95); }
 
     .timer-bar-wrap {
       margin-top: 6px;
@@ -373,18 +511,8 @@
       color: var(--text-muted);
       max-width: 320px;
     }
-    .table-empty strong {
-      display: block;
-      font-size: 15px;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-    .table-empty p {
-      margin: 0;
-      font-size: 12.5px;
-      line-height: 1.45;
-      font-weight: 600;
-    }
+    .table-empty strong { display: block; font-size: 15px; color: var(--text); margin-bottom: 6px; }
+    .table-empty p { margin: 0; font-size: 12.5px; line-height: 1.45; font-weight: 600; }
 
     .melds-wrap {
       display: flex;
@@ -407,17 +535,9 @@
       max-width: 100%;
       flex-wrap: wrap;
     }
-
     .meld-tray.valid { border-color: rgba(16, 185, 129, 0.45); }
-    .meld-tray.invalid {
-      border-color: rgba(239, 68, 68, 0.85);
-      border-style: dashed;
-      background: rgba(239, 68, 68, 0.12);
-    }
-    .meld-tray.drop-ready {
-      border-color: var(--emerald);
-      background: rgba(16, 185, 129, 0.14);
-    }
+    .meld-tray.invalid { border-color: rgba(239, 68, 68, 0.85); border-style: dashed; background: rgba(239, 68, 68, 0.12); }
+    .meld-tray.drop-ready { border-color: var(--emerald); background: rgba(16, 185, 129, 0.14); }
     .meld-tray.locked-old { opacity: 0.88; }
 
     .meld-badge {
@@ -448,11 +568,7 @@
       display: none;
     }
     .new-meld-dropzone.show { display: block; }
-    .new-meld-dropzone.highlight {
-      border-color: var(--emerald);
-      color: #A7F3D0;
-      background: rgba(16, 185, 129, 0.15);
-    }
+    .new-meld-dropzone.highlight { border-color: var(--emerald); color: #A7F3D0; background: rgba(16, 185, 129, 0.15); }
 
     /* TACTILE RUMMIKUB TILE */
     .tile {
@@ -471,28 +587,10 @@
       transition: transform 0.12s ease, box-shadow 0.12s ease, outline 0.12s ease;
       flex-shrink: 0;
     }
-
-    .tile.in-rack {
-      width: 40px;
-      height: 54px;
-    }
-
-    .tile .t-num {
-      font-size: 19px;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -0.03em;
-    }
-
+    .tile.in-rack { width: 40px; height: 54px; }
+    .tile .t-num { font-size: 19px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
     .tile.in-rack .t-num { font-size: 21px; }
-
-    .tile .t-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      margin-top: 3px;
-      opacity: 0.75;
-    }
+    .tile .t-dot { width: 5px; height: 5px; border-radius: 50%; margin-top: 3px; opacity: 0.75; }
 
     .tile.c-red { color: var(--c-red); }
     .tile.c-red .t-dot { background: var(--c-red); }
@@ -503,20 +601,9 @@
     .tile.c-black { color: var(--c-black); }
     .tile.c-black .t-dot { background: var(--c-black); }
 
-    /* SMILING JOKER FACE */
-    .tile.is-joker {
-      padding: 3px 2px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #FAF4E6 100%);
-    }
-    .tile.is-joker .joker-svg {
-      width: 30px;
-      height: 35px;
-      display: block;
-    }
-    .tile.in-rack.is-joker .joker-svg {
-      width: 33px;
-      height: 38px;
-    }
+    .tile.is-joker { padding: 3px 2px; background: linear-gradient(180deg, #FFFFFF 0%, #FAF4E6 100%); }
+    .tile.is-joker .joker-svg { width: 30px; height: 35px; display: block; }
+    .tile.in-rack.is-joker .joker-svg { width: 33px; height: 38px; }
 
     .tile.selected {
       transform: translateY(-7px);
@@ -524,18 +611,14 @@
       box-shadow: 0 5px 0 var(--tile-lip), 0 10px 18px rgba(16, 185, 129, 0.45);
       z-index: 5;
     }
-
     .tile.selected-table {
       transform: translateY(-5px);
       outline: 2.5px solid var(--gold);
       box-shadow: 0 5px 0 var(--tile-lip), 0 8px 16px rgba(245, 158, 11, 0.45);
       z-index: 5;
     }
-
-    .tile.newly-drawn {
-      outline: 2.5px solid var(--gold);
-      animation: pulseGold 1.4s ease 2;
-    }
+    .tile.newly-drawn { outline: 2.5px solid var(--gold); animation: pulseGold 1.4s ease 2; }
+    .tile.hint-highlight { box-shadow: 0 3px 0 var(--tile-lip), 0 0 0 2px var(--gold); }
 
     @keyframes pulseGold {
       0%, 100% { box-shadow: 0 3px 0 var(--tile-lip), 0 0 0 0 rgba(245, 158, 11, 0.7); }
@@ -552,8 +635,7 @@
       background: var(--emerald);
     }
 
-    
-    /* OPENING HINT BAR (only visible while !opened && initialPoints > 0) */
+    /* OPENING HINT BAR */
     .opening-bar {
       background: rgba(11, 34, 30, 0.96);
       border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -568,24 +650,9 @@
       background: linear-gradient(90deg, rgba(16, 185, 129, 0.2) 0%, rgba(11, 34, 30, 0.96) 100%);
       border-top-color: rgba(16, 185, 129, 0.48);
     }
-
-    .opening-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .opening-status {
-      font-size: 12px;
-      font-weight: 800;
-      color: #FDE68A;
-      line-height: 1.3;
-    }
-    .opening-bar.ready .opening-status {
-      color: #6EE7B7;
-    }
-
+    .opening-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .opening-status { font-size: 12px; font-weight: 800; color: #FDE68A; line-height: 1.3; }
+    .opening-bar.ready .opening-status { color: #6EE7B7; }
     .opening-toggle-btn {
       border: 1px solid rgba(255, 255, 255, 0.2);
       background: rgba(255, 255, 255, 0.1);
@@ -604,7 +671,6 @@
       border-color: rgba(16, 185, 129, 0.55);
       color: #A7F3D0;
     }
-
     .opening-drawer {
       display: none;
       flex-wrap: wrap;
@@ -613,7 +679,6 @@
       border-top: 1px dashed rgba(255, 255, 255, 0.12);
     }
     .opening-drawer.open { display: flex; }
-
     .hint-meld-chip {
       display: inline-flex;
       align-items: center;
@@ -623,11 +688,7 @@
       border-radius: 10px;
       padding: 4px 7px;
       cursor: pointer;
-      transition: border-color 0.14s ease, transform 0.1s ease;
     }
-    .hint-meld-chip:active { transform: scale(0.96); }
-    .hint-meld-chip.clickable:hover { border-color: var(--emerald); }
-
     .hm-tile {
       display: inline-flex;
       align-items: center;
@@ -646,17 +707,7 @@
     .hm-tile.c-amber { color: var(--c-amber); }
     .hm-tile.c-black { color: var(--c-black); }
     .hm-tile .joker-svg { width: 15px; height: 17px; display: block; }
-
-    .hm-pts {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #A7C2BC;
-      margin-left: 2px;
-    }
-
-    .tile.hint-highlight {
-      box-shadow: 0 3px 0 var(--tile-lip), 0 0 0 2px var(--gold);
-    }
+    .hm-pts { font-size: 10.5px; font-weight: 800; color: #A7C2BC; margin-left: 2px; }
 
     /* CONTEXT SELECTION BAR */
     .sel-bar {
@@ -670,20 +721,8 @@
       flex-shrink: 0;
     }
     .sel-bar.show { display: flex; }
-
-    .sel-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #A7F3D0;
-      white-space: nowrap;
-    }
-
-    .sel-actions {
-      display: flex;
-      gap: 5px;
-      flex-wrap: nowrap;
-    }
-
+    .sel-label { font-size: 11.5px; font-weight: 800; color: #A7F3D0; white-space: nowrap; }
+    .sel-actions { display: flex; gap: 5px; flex-wrap: nowrap; }
     .mini-btn {
       border: 1px solid rgba(255,255,255,0.18);
       background: rgba(255,255,255,0.1);
@@ -709,23 +748,10 @@
       align-items: center;
       flex-shrink: 0;
     }
+    .action-bar .btn { height: 44px; border-radius: 12px; font-size: 13.5px; }
+    .wait-banner { flex: 1; text-align: center; font-size: 12.5px; font-weight: 800; color: var(--text-muted); padding: 6px 4px; }
 
-    .action-bar .btn {
-      height: 44px;
-      border-radius: 12px;
-      font-size: 13.5px;
-    }
-
-    .wait-banner {
-      flex: 1;
-      text-align: center;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--text-muted);
-      padding: 6px 4px;
-    }
-
-    /* PRIVATE SPIELBÄNKCHEN (BOTTOM WOODEN TRAY) */
+    /* PRIVATE SPIELBÄNKCHEN */
     .rack-dock {
       background: linear-gradient(180deg, var(--rack-rim) 0%, var(--rack-bg) 24%);
       border-top: 2px solid #523F2E;
@@ -733,39 +759,11 @@
       flex-shrink: 0;
       box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
     }
-
-    .rack-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .rack-title {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #E7D7C1;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .open-pill {
-      font-size: 10px;
-      font-weight: 900;
-      padding: 2px 7px;
-      border-radius: 99px;
-      background: rgba(245, 158, 11, 0.2);
-      color: #FCD34D;
-    }
-    .open-pill.opened {
-      background: rgba(16, 185, 129, 0.22);
-      color: #6EE7B7;
-    }
-
+    .rack-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .rack-title { font-size: 11.5px; font-weight: 800; color: #E7D7C1; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .open-pill { font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 99px; background: rgba(245, 158, 11, 0.2); color: #FCD34D; }
+    .open-pill.opened { background: rgba(16, 185, 129, 0.22); color: #6EE7B7; }
     .rack-tools { display: flex; gap: 5px; }
-
     .sort-btn {
       border: 1px solid rgba(255,255,255,0.16);
       background: rgba(255,255,255,0.09);
@@ -777,12 +775,7 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .sort-btn.active {
-      background: var(--emerald);
-      border-color: var(--emerald);
-      color: #052218;
-    }
-
+    .sort-btn.active { background: var(--emerald); border-color: var(--emerald); color: #052218; }
     .rack-tiles {
       display: flex;
       flex-wrap: wrap;
@@ -817,10 +810,10 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       display: none;
       place-items: center;
-      padding: 18px;
+      padding: 16px;
       z-index: 90;
       backdrop-filter: blur(4px);
     }
@@ -830,31 +823,94 @@
       background: var(--felt-light);
       border: 1px solid rgba(255,255,255,0.16);
       border-radius: 22px;
-      padding: 20px;
-      max-width: 370px;
+      padding: 18px;
+      max-width: 380px;
       width: 100%;
+      max-height: 90dvh;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       box-shadow: 0 18px 40px rgba(0,0,0,0.5);
     }
 
-    .modal-box h3 { margin: 0; font-size: 19px; font-weight: 900; text-align: center; }
-    .modal-box p { margin: 0; font-size: 13px; color: var(--text-muted); text-align: center; line-height: 1.45; font-weight: 600; }
+    .modal-box h3 { margin: 0; font-size: 18.5px; font-weight: 900; text-align: center; }
+    .modal-box p { margin: 0; font-size: 12.5px; color: var(--text-muted); text-align: center; line-height: 1.45; font-weight: 600; }
 
-    .score-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .score-card {
       background: rgba(0,0,0,0.22);
       border-radius: 12px;
-      padding: 10px;
+      padding: 10px 8px;
       text-align: center;
     }
     .score-card span { display: block; font-size: 11px; color: var(--text-muted); font-weight: 700; }
     .score-card strong { display: block; font-size: 18px; font-weight: 900; margin-top: 2px; }
+
+    .progress-mini {
+      margin-top: 6px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+    .progress-mini-fill {
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+    .progress-mini-fill.danger { background: var(--danger); }
+
+    .series-banner {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 9px 12px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #FDE68A;
+    }
+    .series-banner.match-win {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.32), rgba(16, 185, 129, 0.22));
+      border-color: var(--gold);
+      color: #FFFFFF;
+      font-size: 14px;
+    }
+
+    .rules-summary {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      font-weight: 700;
+    }
+    .rules-summary strong { color: #FFFFFF; }
+
+    .history-list { max-height: 190px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .history-row {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .history-row .h-left strong { display: block; font-size: 12.5px; color: #FFFFFF; }
+    .history-row .h-left span { font-size: 10.5px; color: var(--text-muted); font-weight: 600; }
+    .history-row .h-pts { font-weight: 900; font-size: 13px; white-space: nowrap; }
+    .history-row .h-pts.pos { color: #6EE7B7; }
+    .history-row .h-pts.neg { color: #FCA5A5; }
+    .history-row .h-pts.draw { color: var(--text-muted); }
+
+    .menu-divider { height: 1px; background: rgba(255, 255, 255, 0.12); margin: 2px 0; }
   </style>
 </head>
 <body>
@@ -872,7 +928,7 @@
     </div>
   </div>
 
-  <!-- VICTORY MODAL -->
+  <!-- VICTORY / MATCH-END MODAL -->
   <div class="modal-backdrop" id="victoryModal">
     <div class="modal-box">
       <h3 id="victoryTitle">🏆 Gewonnen!</h3>
@@ -887,8 +943,65 @@
           <strong id="scoreVal1">0 Pkt.</strong>
         </div>
       </div>
-      <button class="btn btn-primary" id="rematchBtn" type="button">🔁 Neue Runde (gleiche Links!)</button>
-      <button class="btn btn-secondary" id="victoryLobbyBtn" type="button">Neues Spiel erstellen</button>
+      <div class="series-banner" id="victorySeriesBanner">Gesamtstand: 0 : 0</div>
+      <button class="btn btn-primary" id="rematchBtn" type="button">🔁 Nächste Runde (gleiche Links!)</button>
+      <button class="btn btn-secondary" id="victoryLobbyBtn" type="button">Neues Spiel / Variante wählen</button>
+    </div>
+  </div>
+
+  <!-- SCOREBOARD & HISTORY MODAL -->
+  <div class="modal-backdrop" id="scoreModal">
+    <div class="modal-box">
+      <h3 id="sbTitle">🏆 Spielstand</h3>
+      <div class="rules-summary" id="sbRulesSummary"></div>
+      <div class="score-grid">
+        <div class="score-card">
+          <span id="sbMeName">Du</span>
+          <strong id="sbMePts">0 Pkt.</strong>
+          <span id="sbMeWins" style="margin-top:2px;">0 Siege</span>
+          <div class="progress-mini" id="sbMeBarWrap" style="display:none"><div class="progress-mini-fill" id="sbMeBar"></div></div>
+        </div>
+        <div class="score-card">
+          <span id="sbOppName">Gegner</span>
+          <strong id="sbOppPts">0 Pkt.</strong>
+          <span id="sbOppWins" style="margin-top:2px;">0 Siege</span>
+          <div class="progress-mini" id="sbOppBarWrap" style="display:none"><div class="progress-mini-fill" id="sbOppBar"></div></div>
+        </div>
+      </div>
+      <p id="sbMatchWinsInfo" style="display:none; font-size:12px; color:#FDE68A; font-weight:800;"></p>
+      <div class="history-list" id="sbHistoryList"></div>
+      <button class="btn btn-primary" id="scoreCloseBtn" type="button">Schließen</button>
+    </div>
+  </div>
+
+  <!-- GAME MENU MODAL -->
+  <div class="modal-backdrop" id="menuModal">
+    <div class="modal-box">
+      <h3>⚙️ Spiel-Menü</h3>
+      <div class="rules-summary" id="menuRulesSummary"></div>
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <strong>Spiel-Töne</strong>
+          <span>Klick- und Zug-Signal aktivieren</span>
+        </div>
+        <button class="switch on" id="menuSoundSwitch" type="button" aria-label="Ton an/aus"></button>
+      </div>
+      <button class="btn btn-secondary" id="menuScoreBtn" type="button">🏆 Spielstand &amp; letzte Runden</button>
+      <button class="btn btn-secondary" id="menuShareBtn" type="button">🔗 Spiel-Link teilen / kopieren</button>
+      <div class="menu-divider"></div>
+      <button class="btn btn-warn" id="menuRestartBtn" type="button">🔄 Laufende Runde neu starten</button>
+      <button class="btn btn-warn" id="menuResetScoreBtn" type="button">🧹 Spielstand auf 0 setzen</button>
+      <button class="btn btn-danger" id="menuDeleteBtn" type="button">🗑️ Spiel komplett löschen</button>
+      <button class="btn btn-primary" id="menuCloseBtn" type="button">Zurück zum Spiel</button>
+    </div>
+  </div>
+
+  <!-- GAME DELETED MODAL -->
+  <div class="modal-backdrop" id="deletedModal">
+    <div class="modal-box">
+      <h3>🗑️ Spiel beendet / gelöscht</h3>
+      <p id="deletedModalText">Dieses Spiel wurde gelöscht oder ist abgelaufen.</p>
+      <button class="btn btn-primary" id="deletedLobbyBtn" type="button">Zur Startseite</button>
     </div>
   </div>
 
@@ -903,50 +1016,165 @@
           <div class="deco-tile" style="color:#D62828" id="lobbyJokerDeco"></div>
         </div>
         <h1>Rummikub Duo</h1>
-        <p>2 Geräte · Verdeckte Spielbänkchen · Live oder zeitversetzt</p>
+        <p>2 Geräte · Verdeckte Spielbänkchen · Alle Varianten</p>
       </div>
 
       <div class="setup-alert" id="redisAlert">
         <strong>Noch 1 Klick in Vercel:</strong> Upstash Redis ist noch nicht verbunden.<br/>
-        Öffne in Vercel dein Projekt → <strong>Storage</strong> → <strong>Create Database</strong> → <strong>Upstash Redis</strong> verbinden → einmal redeployen. Fertig!
+        Öffne in Vercel dein Projekt → <strong>Storage</strong> → <strong>Create Database</strong> → <strong>Upstash Redis</strong> verbinden → einmal redeployen.
       </div>
 
       <div class="card" id="resumeCard" style="display:none">
         <h2>▶ Laufendes Spiel fortsetzen</h2>
         <div id="resumeLabel" style="font-size:13px; color:var(--text-muted); font-weight:700;"></div>
-        <a class="btn btn-primary" id="resumeBtn" href="#">Weiterspielen</a>
+        <div class="resume-actions">
+          <a class="btn btn-primary" id="resumeBtn" href="#" style="flex:1">Weiterspielen</a>
+          <button class="btn btn-danger" id="clearResumeBtn" type="button" title="Aus Liste entfernen" style="width:46px; padding:0">✕</button>
+        </div>
       </div>
 
       <div class="card" id="createCard">
-        <h2>Neues 2-Spieler-Spiel</h2>
+        <h2>Neues 2-Spieler-Match</h2>
 
-        <div class="field-group">
-          <label for="p0Name">Dein Name</label>
-          <input class="text-input" id="p0Name" type="text" maxlength="24" placeholder="z. B. Spieler 1" value="Spieler 1" />
+        <div class="name-row">
+          <div class="field-group">
+            <label for="p0Name">Dein Name</label>
+            <input class="text-input" id="p0Name" type="text" maxlength="24" placeholder="Spieler 1" value="Spieler 1" />
+          </div>
+          <div class="field-group">
+            <label for="p1Name">Mitspieler/in</label>
+            <input class="text-input" id="p1Name" type="text" maxlength="24" placeholder="Spieler 2" value="Spieler 2" />
+          </div>
         </div>
 
+        <!-- 1. VARIANT PRESETS -->
         <div class="field-group">
-          <label for="p1Name">Name Mitspieler/in</label>
-          <input class="text-input" id="p1Name" type="text" maxlength="24" placeholder="z. B. Spieler 2" value="Spieler 2" />
+          <label>1 · Spielvariante wählen</label>
+          <div class="variant-grid" id="variantGrid">
+            <button class="variant-card active" data-variant="classic" type="button">
+              <strong>🎲 Klassik</strong>
+              <span>Offiziell · 14 Steine · 30+</span>
+            </button>
+            <button class="variant-card" data-variant="tournament" type="button">
+              <strong>🔥 Turnier</strong>
+              <span>60s (3 Strafe) · Joker 50 · Ungeöffn. 100</span>
+            </button>
+            <button class="variant-card" data-variant="wraparound" type="button">
+              <strong>🔄 Um die Ecke</strong>
+              <span>Umlauf erlaubt: 12–13–1–2</span>
+            </button>
+            <button class="variant-card" data-variant="turbo" type="button">
+              <strong>⚡ Turbo</strong>
+              <span>10 Steine · 0+ · Sofort umbauen</span>
+            </button>
+            <button class="variant-card span-2" data-variant="rummy40" type="button">
+              <strong>👑 Rummy-Edition (40+)</strong>
+              <span>40-Punkte-Erstauslage · Joker zählt fix 25 Pkt. (Auslage &amp; Reststein)</span>
+            </button>
+          </div>
         </div>
 
+        <!-- 2. TARGET SCORE (501 / CUSTOM / ENDLESS) -->
+        <div class="field-group">
+          <label>2 · Zielpunktzahl (Match-Limit)</label>
+          <div class="seg-row cols-4" id="targetPresets">
+            <button class="seg-btn" data-target="0" type="button">∞ Endlos</button>
+            <button class="seg-btn" data-target="250" type="button">250</button>
+            <button class="seg-btn active" data-target="501" type="button">501</button>
+            <button class="seg-btn" data-target="1000" type="button">1000</button>
+          </div>
+          <div class="target-custom-row">
+            <span>Eigener Zielwert (0 = Endlos):</span>
+            <input class="num-input" id="targetScoreInput" type="number" min="0" max="9999" step="1" value="501" />
+          </div>
+        </div>
+
+        <!-- 3. SCORING MODE -->
+        <div class="field-group">
+          <label>3 · Punktewertung</label>
+          <div class="seg-row" id="scoringModeRow">
+            <button class="seg-btn active" data-scoring="plus_only" type="button">Nur +</button>
+            <button class="seg-btn" data-scoring="plus_minus" type="button">+/− Offiziell</button>
+            <button class="seg-btn" data-scoring="penalty_limit" type="button">Straf-Limit</button>
+          </div>
+          <div class="scoring-hint" id="scoringHint">
+            <strong>Nur Pluspunkte (ideal für 501):</strong> Sieger kassiert Reststeine des Gegners als +, Verlierer bleibt bei 0. Wer zuerst 501 erreicht, gewinnt!
+          </div>
+        </div>
+
+        <!-- 4. BONUS RULE -->
         <div class="toggle-row">
           <div class="toggle-info">
-            <strong>30-Punkte-Erstauslage</strong>
-            <span>Offizielle Rummikub-Regel: Erste Auslage ≥ 30 Punkte vom eigenen Bänkchen</span>
+            <strong>⚡ Bonus: „Auf einen Schlag“ (×2)</strong>
+            <span>Komplettes Bänkchen in 1 einzigen Zug leeren = doppelte Punkte</span>
           </div>
-          <button class="switch on" id="opt30Switch" type="button" aria-label="30-Punkte-Regel"></button>
+          <button class="switch" id="optDoubleSwitch" type="button" aria-label="Auf einen Schlag Bonus"></button>
         </div>
 
-        <div class="toggle-row">
-          <div class="toggle-info">
-            <strong>60-Sekunden-Zugtimer</strong>
-            <span>Aus = entspannt über den Tag verteilt spielen</span>
+        <!-- 5. ALL INDIVIDUAL RULE OVERRIDES -->
+        <details class="adv-box">
+          <summary>
+            <span>🎛️ Alle Einzelregeln frei anpassen</span>
+            <span id="advSummaryTag" style="font-size:11px; color:var(--text-muted);">30+ · 14 Steine</span>
+          </summary>
+          <div class="adv-grid">
+            <div class="field-group">
+              <label for="advInitialPts">Erstauslage (Pkt.)</label>
+              <input class="num-input" id="advInitialPts" type="number" min="0" max="100" value="30" />
+            </div>
+            <div class="field-group">
+              <label for="advStartTiles">Startsteine</label>
+              <input class="num-input" id="advStartTiles" type="number" min="7" max="20" value="14" />
+            </div>
+            <div class="field-group">
+              <label for="advTimerSec">Zugtimer (Sek., 0=Aus)</label>
+              <select class="select-input" id="advTimerSec">
+                <option value="0">Aus (entspannt)</option>
+                <option value="60">60 Sekunden</option>
+                <option value="90">90 Sekunden</option>
+                <option value="120">120 Sekunden</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="advTimeoutPenalty">Strafe bei Zeitablauf</label>
+              <select class="select-input" id="advTimeoutPenalty">
+                <option value="1">1 Stein ziehen</option>
+                <option value="3">3 Strafsteine (Turnier)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="advJokerPenalty">Joker-Strafwert</label>
+              <select class="select-input" id="advJokerPenalty">
+                <option value="25">25 Punkte (Rummy)</option>
+                <option value="30" selected>30 Punkte (Klassik)</option>
+                <option value="50">50 Punkte (Turnier)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="advJokerPlay">Joker beim Auslegen</label>
+              <select class="select-input" id="advJokerPlay">
+                <option value="0" selected>Ersetzter Steinwert</option>
+                <option value="25">Fix 25 Punkte</option>
+              </select>
+            </div>
+            <div class="field-group adv-full">
+              <label for="advUnopenedPenalty">Strafe wenn gar nicht rausgekommen</label>
+              <select class="select-input" id="advUnopenedPenalty">
+                <option value="0" selected>Normal (Summe der Reststeine)</option>
+                <option value="100">Pauschal 100 Strafpunkte (Turnier)</option>
+              </select>
+            </div>
+            <div class="toggle-row adv-full">
+              <div class="toggle-info">
+                <strong>🔄 Um die Ecke (13 → 1 Umlauf)</strong>
+                <span>Straßen wie 12–13–1–2 sind erlaubt</span>
+              </div>
+              <button class="switch" id="advWrapSwitch" type="button" aria-label="Um die Ecke"></button>
+            </div>
           </div>
-          <button class="switch" id="optTimerSwitch" type="button" aria-label="60s Timer"></button>
-        </div>
+        </details>
 
-        <button class="btn btn-primary" id="createGameBtn" type="button">🎲 Spiel starten & Links erstellen</button>
+        <button class="btn btn-primary" id="createGameBtn" type="button">🎲 Spiel starten &amp; Links erstellen</button>
       </div>
 
       <div class="card" id="createdLinksCard" style="display:none">
@@ -972,12 +1200,12 @@
           <span class="hud-chip" id="oppChip">Gegner: 14</span>
           <span class="hud-chip" id="poolChip">Vorrat: 78</span>
           <button class="hud-icon-btn" id="openShareBtn" type="button" title="Link teilen">🔗</button>
-          <button class="hud-icon-btn" id="soundToggleBtn" type="button" title="Ton an/aus">🔊</button>
+          <button class="hud-icon-btn" id="openMenuBtn" type="button" title="Spiel-Menü &amp; Reset">⚙️</button>
         </div>
       </div>
       <div class="hud-sub">
         <span class="last-action-text" id="lastActionText">Spielstand wird geladen...</span>
-        <span id="roundLabel">Runde 1</span>
+        <button class="score-pill-btn" id="scorePillBtn" type="button" title="Gesamtspielstand anzeigen">🏆 0/501 · R1</button>
       </div>
       <div class="timer-bar-wrap" id="timerBarWrap">
         <div class="timer-bar-fill" id="timerBarFill"></div>
@@ -993,7 +1221,7 @@
       <div class="new-meld-dropzone" id="newMeldDropzone">+ Neue Reihe mit Auswahl starten</div>
     </main>
 
-    <!-- OPENING HINT BAR (30+ Erstauslage) -->
+    <!-- OPENING HINT BAR -->
     <div class="opening-bar" id="openingBar">
       <div class="opening-row">
         <span class="opening-status" id="openingStatus">🔒 Erstauslage: 0 / 30 Pkt.</span>
@@ -1044,41 +1272,65 @@
     const LOCAL_LINKS_KEY = 'rummikub_duo_links_v1';
     const JOKER_SVG = `<svg class="joker-svg" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 17 C6 9, 12 4, 15 11 C17 5, 23 5, 25 11 C28 4, 34 9, 31 17 Z" fill="currentColor"/><circle cx="8" cy="11" r="2.2" fill="currentColor"/><circle cx="20" cy="4.2" r="2.3" fill="currentColor"/><circle cx="32" cy="11" r="2.2" fill="currentColor"/><path d="M9.5 17 Q20 14.5 30.5 17" stroke="#FFFDF7" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="27.5" r="11" stroke="currentColor" stroke-width="2.4" fill="#FFFDF7"/><path d="M14.2 25.5 Q16 22.8 17.8 25.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"/><path d="M22.2 25.5 Q24 22.8 25.8 25.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"/><circle cx="13.5" cy="28.6" r="1.5" fill="currentColor" opacity="0.28"/><circle cx="26.5" cy="28.6" r="1.5" fill="currentColor" opacity="0.28"/><path d="M13.8 29.8 Q20 36.2 26.2 29.8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M15.4 31.2 Q20 34.4 24.6 31.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.45" fill="none"/></svg>`;
 
+    const CLIENT_PRESETS = {
+      classic:    { label: 'Klassik',     startTiles: 14, initialPoints: 30, wrapAround: false, jokerPenalty: 30, jokerPlayFixedPoints: 0,  unopenedPenalty: 0,   timerSeconds: 0,  timeoutPenaltyTiles: 1 },
+      tournament: { label: 'Turnier',     startTiles: 14, initialPoints: 30, wrapAround: false, jokerPenalty: 50, jokerPlayFixedPoints: 0,  unopenedPenalty: 100, timerSeconds: 60, timeoutPenaltyTiles: 3 },
+      wraparound: { label: 'Um die Ecke', startTiles: 14, initialPoints: 30, wrapAround: true,  jokerPenalty: 30, jokerPlayFixedPoints: 0,  unopenedPenalty: 0,   timerSeconds: 0,  timeoutPenaltyTiles: 1 },
+      turbo:      { label: 'Turbo',       startTiles: 10, initialPoints: 0,  wrapAround: false, jokerPenalty: 30, jokerPlayFixedPoints: 0,  unopenedPenalty: 0,   timerSeconds: 0,  timeoutPenaltyTiles: 1 },
+      rummy40:    { label: 'Rummy 40+',   startTiles: 14, initialPoints: 40, wrapAround: false, jokerPenalty: 25, jokerPlayFixedPoints: 25, unopenedPenalty: 0,   timerSeconds: 0,  timeoutPenaltyTiles: 1 }
+    };
+
+    const SCORING_LABELS = {
+      plus_only: 'Nur Pluspunkte',
+      plus_minus: 'Offiziell +/−',
+      penalty_limit: 'Strafpunkte-Limit'
+    };
+
     let gameId = null;
     let token = null;
     let serverState = null;
 
-    // Local working copy during player's turn
     let draftTable = [];
     let draftRack = [];
     let turnStartRackIds = new Set();
     let turnStartTableSigs = [];
     let draftDirty = false;
 
-    // Selection: array of { source: 'rack' | 'table', tileId: string, meldIdx?: number }
     let selected = [];
-    let sortMode = 'number'; // 'number' | 'color'
+    let sortMode = 'number';
     let soundEnabled = true;
     let newlyDrawnId = null;
     let pollHandle = null;
     let timerHandle = null;
     let submitting = false;
     let lastAlertedVersion = -1;
-    let timerExpiredAlertedForVersion = -1;
+    let timerTriggeredForVersion = -1;
     let openingDrawerOpen = false;
     let cachedOpeningKey = '';
     let cachedOpeningResult = { points: 0, melds: [] };
 
-    // Lobby options
-    let opt30 = true;
-    let optTimer = false;
+    // Lobby config state
+    const lobbyCfg = {
+      variant: 'classic',
+      targetScore: 501,
+      scoringMode: 'plus_only',
+      doubleOneTurnWin: false,
+      startTiles: 14,
+      initialPoints: 30,
+      wrapAround: false,
+      jokerPenalty: 30,
+      jokerPlayFixedPoints: 0,
+      unopenedPenalty: 0,
+      timerSeconds: 0,
+      timeoutPenaltyTiles: 1
+    };
 
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window._toastT);
-      window._toastT = setTimeout(() => el.classList.remove('show'), 2400);
+      window._toastT = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
     function vibrate(p) {
@@ -1125,8 +1377,38 @@
       return `${COLOR_NAMES[tile.color] || tile.color} ${tile.number}`;
     }
 
+    function getOpts() {
+      return serverState?.options || lobbyCfg;
+    }
+
+    function getRequiredInitial() {
+      return Number(serverState?.options?.initialPoints) || 0;
+    }
+
+    function buildRulesSummaryText(opts) {
+      const parts = [];
+      const vName = opts.variantLabel || CLIENT_PRESETS[opts.variant]?.label || 'Klassik';
+      parts.push(`<strong>${vName}</strong>`);
+      parts.push(opts.targetScore > 0
+        ? `Ziel: <strong>${opts.targetScore} Pkt.</strong> (${SCORING_LABELS[opts.scoringMode] || 'Nur +'})`
+        : `Endlos (${SCORING_LABELS[opts.scoringMode] || 'Nur +'})`
+      );
+      parts.push(opts.initialPoints > 0 ? `Erstauslage: ${opts.initialPoints}+` : 'Sofort-Start (0+)');
+      if (opts.wrapAround) parts.push('🔄 Umlauf 13→1');
+      if (opts.doubleOneTurnWin) parts.push('⚡ Auf einen Schlag ×2');
+      if (opts.timerSeconds > 0) parts.push(`⏱ ${opts.timerSeconds}s (${opts.timeoutPenaltyTiles || 1} Strafe)`);
+      if (opts.jokerPenalty && opts.jokerPenalty !== 30) parts.push(`Joker-Strafe: ${opts.jokerPenalty}`);
+      if (opts.jokerPlayFixedPoints > 0) parts.push(`Joker Auslage: ${opts.jokerPlayFixedPoints}`);
+      if (opts.unopenedPenalty > 0) parts.push(`Ungeöffnet: ${opts.unopenedPenalty}`);
+      return parts.join(' · ');
+    }
+
     /* ================= IDENTICAL RULE ENGINE MIRROR ================= */
-    function validateMeld(tiles) {
+    function validateMeld(tiles, rawOptions = null) {
+      const opts = rawOptions || getOpts();
+      const wrapAround = Boolean(opts?.wrapAround);
+      const jokerFixed = Number(opts?.jokerPlayFixedPoints) || 0;
+
       if (!Array.isArray(tiles) || tiles.length < 3 || tiles.length > 13) {
         return { valid: false, reason: tiles && tiles.length < 3 ? 'min. 3' : 'ungültig', points: 0, type: null, ordered: tiles || [] };
       }
@@ -1138,10 +1420,13 @@
       if (tiles.length === 3 || tiles.length === 4) {
         const n0 = normals[0].number;
         if (normals.every(t => t.number === n0) && new Set(normals.map(t => t.color)).size === normals.length) {
+          const pts = jokerFixed > 0
+            ? normals.length * n0 + jokers.length * jokerFixed
+            : n0 * tiles.length;
           groupRes = {
             valid: true,
             type: 'group',
-            points: n0 * tiles.length,
+            points: pts,
             ordered: [...[...normals].sort((a, b) => COLOR_ORDER[a.color] - COLOR_ORDER[b.color]), ...jokers]
           };
         }
@@ -1150,30 +1435,40 @@
       let runRes = null;
       const c0 = normals[0].color;
       if (normals.every(t => t.color === c0) && new Set(normals.map(t => t.number)).size === normals.length) {
-        const sortedNormals = [...normals].sort((a, b) => a.number - b.number);
-        const minN = sortedNormals[0].number;
-        const maxN = sortedNormals[sortedNormals.length - 1].number;
-        const span = maxN - minN + 1;
-        if (span <= tiles.length) {
-          const extra = tiles.length - span;
-          const addHigh = Math.min(extra, 13 - maxN);
-          const addLow = extra - addHigh;
-          const start = minN - addLow;
-          const end = maxN + addHigh;
-          if (start >= 1 && end <= 13) {
-            const byNum = new Map(sortedNormals.map(t => [t.number, t]));
-            const jPool = [...jokers];
-            const ordered = [];
-            for (let v = start; v <= end; v++) {
-              ordered.push(byNum.has(v) ? byNum.get(v) : jPool.shift());
-            }
-            runRes = {
-              valid: true,
-              type: 'run',
-              points: ((start + end) * tiles.length) / 2,
-              ordered
-            };
+        const len = tiles.length;
+        const byNum = new Map(normals.map(t => [t.number, t]));
+        const normalSum = normals.reduce((acc, t) => acc + t.number, 0);
+        const maxStart = wrapAround ? 13 : (14 - len);
+
+        let bestRun = null;
+        for (let start = 1; start <= maxStart; start++) {
+          const winVals = [];
+          let matched = 0;
+          let winSum = 0;
+          for (let k = 0; k < len; k++) {
+            const v = ((start - 1 + k) % 13) + 1;
+            winVals.push(v);
+            winSum += v;
+            if (byNum.has(v)) matched++;
           }
+          if (matched !== normals.length) continue;
+
+          const pts = jokerFixed > 0 ? normalSum + jokers.length * jokerFixed : winSum;
+          const isWrapping = start + len - 1 > 13;
+
+          if (
+            !bestRun ||
+            pts > bestRun.points ||
+            (pts === bestRun.points && bestRun.isWrapping && !isWrapping) ||
+            (pts === bestRun.points && bestRun.isWrapping === isWrapping && start > bestRun.start)
+          ) {
+            const jPool = [...jokers];
+            const ordered = winVals.map(v => (byNum.has(v) ? byNum.get(v) : jPool.shift()));
+            bestRun = { valid: true, type: 'run', points: pts, ordered, isWrapping, start };
+          }
+        }
+        if (bestRun) {
+          runRes = { valid: true, type: 'run', points: bestRun.points, ordered: bestRun.ordered };
         }
       }
 
@@ -1185,10 +1480,6 @@
 
     function meldSig(meld) {
       return meld.map(t => t.id).sort().join(',');
-    }
-
-    function getRequiredInitial() {
-      return Number(serverState?.options?.initialPoints) || 0;
     }
 
     function sortRackArray(arr) {
@@ -1205,13 +1496,14 @@
 
     function evaluateDraftTurn() {
       if (!serverState || !serverState.isMyTurn) return { canCommit: false, label: '' };
+      const opts = getOpts();
       const cleanMelds = draftTable.filter(m => m.length > 0);
       const playedCount = turnStartRackIds.size - draftRack.length;
       if (playedCount < 1) {
         return { canCommit: false, label: 'Mind. 1 Stein legen' };
       }
 
-      const checks = cleanMelds.map(m => validateMeld(m));
+      const checks = cleanMelds.map(m => validateMeld(m, opts));
       const badIdx = checks.findIndex(c => !c.valid);
       if (badIdx !== -1) {
         return { canCommit: false, label: `Reihe ${badIdx + 1} ungültig` };
@@ -1235,27 +1527,31 @@
         if (pts < reqInit) {
           return { canCommit: false, label: `Noch ${reqInit - pts} Pkt. bis ${reqInit} (${pts}/${reqInit})` };
         }
+        if (draftRack.length === 0 && opts.doubleOneTurnWin && !serverState.me.hasPlayedBefore) {
+          return { canCommit: true, label: `⚡ Auf einen Schlag! (×2)` };
+        }
         return { canCommit: true, label: `✅ Auslegen (${pts} Pkt.)` };
       }
 
+      if (draftRack.length === 0 && opts.doubleOneTurnWin && !serverState.me.hasPlayedBefore) {
+        return { canCommit: true, label: `⚡ Auf einen Schlag! (×2)` };
+      }
       return { canCommit: true, label: `✅ Zug beenden (${playedCount} ${playedCount === 1 ? 'Stein' : 'Steine'})` };
     }
 
-    
-    /* ================= EXACT OPENING COMBINATION SOLVER ================= */
-    function solveBestOpening(rack) {
+    /* ================= EXACT OPENING SOLVER (SUPPORTS WRAP-AROUND & JOKER=25) ================= */
+    function solveBestOpening(rack, rawOptions = null) {
       if (!Array.isArray(rack) || rack.length < 3) {
         return { points: 0, melds: [] };
       }
+      const opts = rawOptions || getOpts();
+      const wrapAround = Boolean(opts?.wrapAround);
+      const jokerFixed = Number(opts?.jokerPlayFixedPoints) || 0;
 
       const buckets = Array.from({ length: 53 }, () => []);
       for (const t of rack) {
-        if (t.joker) {
-          buckets[52].push(t);
-        } else {
-          const slot = COLOR_ORDER[t.color] * 13 + (t.number - 1);
-          buckets[slot].push(t);
-        }
+        if (t.joker) buckets[52].push(t);
+        else buckets[COLOR_ORDER[t.color] * 13 + (t.number - 1)].push(t);
       }
 
       const counts = buckets.map(b => b.length);
@@ -1270,7 +1566,7 @@
         }
       }
 
-      // 1. Groups (3 or 4 same number, distinct colors, with 0..2 Jokers)
+      // 1. Groups
       for (let num = 1; num <= 13; num++) {
         const present = [];
         for (let c = 0; c < 4; c++) {
@@ -1287,28 +1583,41 @@
           for (const totalLen of [3, 4]) {
             const jNeed = totalLen - sub.length;
             if (jNeed >= 0 && jNeed <= jokersAvail) {
-              register(num * totalLen, sub, jNeed, 'group', { num, totalLen });
+              const pts = jokerFixed > 0
+                ? sub.length * num + jNeed * jokerFixed
+                : num * totalLen;
+              register(pts, sub, jNeed, 'group', { num, totalLen });
             }
           }
         }
       }
 
-      // 2. Runs (lengths 3, 4, 5 are 100% lossless for any run 3..13 with <= 2 Jokers)
+      // 2. Runs (length 3, 4, 5 — supports wrapAround 13->1!)
       for (let c = 0; c < 4; c++) {
         const base = c * 13;
         for (const len of [3, 4, 5]) {
-          for (let start = 1; start <= 14 - len; start++) {
-            const end = start + len - 1;
+          const maxStart = wrapAround ? 13 : (14 - len);
+          for (let start = 1; start <= maxStart; start++) {
             const sub = [];
             let jNeed = 0;
-            for (let v = start; v <= end; v++) {
+            let winSum = 0;
+            let subSum = 0;
+            const winVals = [];
+            for (let k = 0; k < len; k++) {
+              const v = ((start - 1 + k) % 13) + 1;
+              winVals.push(v);
+              winSum += v;
               const slot = base + (v - 1);
-              if (counts[slot] > 0) sub.push(slot);
-              else jNeed++;
+              if (counts[slot] > 0) {
+                sub.push(slot);
+                subSum += v;
+              } else {
+                jNeed++;
+              }
             }
             if (sub.length >= 1 && jNeed <= jokersAvail) {
-              const pts = ((start + end) * len) / 2;
-              register(pts, sub, jNeed, 'run', { c, start, end });
+              const pts = jokerFixed > 0 ? subSum + jNeed * jokerFixed : winSum;
+              register(pts, sub, jNeed, 'run', { c, winVals, start, end: winVals[len - 1] });
             }
           }
         }
@@ -1326,6 +1635,7 @@
       let remActivePts = 0;
       for (const s of activeSlots) remActivePts += counts[s] * slotVal[s];
 
+      const maxJokerVal = Math.max(13, jokerFixed);
       let bestPts = 0;
       let bestChoice = [];
       let nodes = 0;
@@ -1339,7 +1649,7 @@
           bestPts = curPts;
           bestChoice = chosen.slice();
         }
-        if (curPts + remPts + remJ * 13 <= bestPts) return;
+        if (curPts + remPts + remJ * maxJokerVal <= bestPts) return;
         if (nodes >= MAX_NODES) return;
         if ((nodes & 255) === 0 && performance.now() - startTime > 35) {
           nodes = MAX_NODES;
@@ -1377,25 +1687,20 @@
 
       dfs(0, 0, remActivePts, jokersAvail);
 
-      // Materialize actual tiles from the player's Spielbänkchen
       const usedIdx = new Array(53).fill(0);
       const meldsOut = [];
       for (const cand of bestChoice) {
         if (cand.type === 'group') {
           const tiles = [];
-          for (const s of cand.sub) {
-            tiles.push(buckets[s][usedIdx[s]++]);
-          }
-          for (let j = 0; j < cand.jNeed; j++) {
-            tiles.push(buckets[52][usedIdx[52]++]);
-          }
+          for (const s of cand.sub) tiles.push(buckets[s][usedIdx[s]++]);
+          for (let j = 0; j < cand.jNeed; j++) tiles.push(buckets[52][usedIdx[52]++]);
           meldsOut.push({ type: 'group', points: cand.pts, tiles });
         } else {
-          const { c, start, end } = cand.meta;
+          const { c, winVals, start, end } = cand.meta;
           const base = c * 13;
           const subSet = new Set(cand.sub);
           const tiles = [];
-          for (let v = start; v <= end; v++) {
+          for (const v of winVals) {
             const slot = base + (v - 1);
             if (subSet.has(slot)) tiles.push(buckets[slot][usedIdx[slot]++]);
             else tiles.push(buckets[52][usedIdx[52]++]);
@@ -1404,7 +1709,7 @@
         }
       }
 
-      // Merge adjacent same-color runs for clean display (e.g. 4-5-6 + 7-8-9 -> 4..9)
+      // Merge adjacent runs of same color when valid
       let merged = true;
       while (merged) {
         merged = false;
@@ -1412,13 +1717,22 @@
           if (meldsOut[i].type !== 'run') continue;
           for (let j = 0; j < meldsOut.length; j++) {
             if (i === j || meldsOut[j].type !== 'run') continue;
-            if (meldsOut[i].color === meldsOut[j].color && meldsOut[i].end + 1 === meldsOut[j].start) {
-              meldsOut[i].tiles = meldsOut[i].tiles.concat(meldsOut[j].tiles);
-              meldsOut[i].end = meldsOut[j].end;
-              meldsOut[i].points += meldsOut[j].points;
-              meldsOut.splice(j, 1);
-              merged = true;
-              break;
+            const nextExpected = wrapAround ? ((meldsOut[i].end % 13) + 1) : (meldsOut[i].end + 1);
+            if (
+              meldsOut[i].color === meldsOut[j].color &&
+              nextExpected === meldsOut[j].start &&
+              meldsOut[i].tiles.length + meldsOut[j].tiles.length <= 13
+            ) {
+              const combined = meldsOut[i].tiles.concat(meldsOut[j].tiles);
+              const nums = combined.filter(t => !t.joker).map(t => t.number);
+              if (new Set(nums).size === nums.length) {
+                meldsOut[i].tiles = combined;
+                meldsOut[i].end = meldsOut[j].end;
+                meldsOut[i].points += meldsOut[j].points;
+                meldsOut.splice(j, 1);
+                merged = true;
+                break;
+              }
             }
           }
         }
@@ -1433,10 +1747,11 @@
         return { points: 0, melds: [] };
       }
       const rack = serverState.me.rack || [];
-      const key = rack.map(t => t.id).sort().join(',');
+      const opts = getOpts();
+      const key = `${opts.wrapAround ? 1 : 0}:${opts.jokerPlayFixedPoints || 0}:` + rack.map(t => t.id).sort().join(',');
       if (key !== cachedOpeningKey) {
         cachedOpeningKey = key;
-        cachedOpeningResult = solveBestOpening(rack);
+        cachedOpeningResult = solveBestOpening(rack, opts);
       }
       return cachedOpeningResult;
     }
@@ -1459,7 +1774,7 @@
       renderGame();
     }
 
-    /* ================= LOCAL LINK STORAGE ================= */
+    /* ================= LOCAL LINK STORAGE & FORMATTING ================= */
     function saveLocalGameInfo(info) {
       try {
         const all = JSON.parse(localStorage.getItem(LOCAL_LINKS_KEY) || '{}');
@@ -1476,6 +1791,26 @@
       } catch {
         return null;
       }
+    }
+
+    function removeLocalGameInfo(id) {
+      try {
+        const all = JSON.parse(localStorage.getItem(LOCAL_LINKS_KEY) || '{}');
+        if (id && all[id]) delete all[id];
+        if (!id || all._last === id) {
+          const remaining = Object.keys(all).filter(k => k !== '_last');
+          all._last = remaining.length > 0 ? remaining[remaining.length - 1] : null;
+        }
+        localStorage.setItem(LOCAL_LINKS_KEY, JSON.stringify(all));
+      } catch {}
+    }
+
+    function fmtDelta(n, scoringMode) {
+      const v = Number(n) || 0;
+      if (scoringMode === 'penalty_limit') {
+        return v > 0 ? `+${v} Strafe` : '0';
+      }
+      return v > 0 ? `+${v} Pkt.` : `${v} Pkt.`;
     }
 
     function buildUrl(g, p) {
@@ -1497,7 +1832,9 @@
         gameId: newState.gameId,
         myUrl: buildUrl(newState.gameId, token),
         myName: newState.me.name,
-        oppName: newState.opponent.name
+        oppName: newState.opponent.name,
+        variantLabel: newState.options?.variantLabel || 'Klassik',
+        targetScore: newState.options?.targetScore || 0
       });
 
       const versionChanged = prevVersion !== newState.version;
@@ -1519,7 +1856,6 @@
 
       renderGame();
 
-      // Scroll newly drawn tile into view on the Spielbänkchen
       if (newlyDrawnId) {
         requestAnimationFrame(() => {
           const el = document.querySelector('.tile.newly-drawn');
@@ -1534,6 +1870,14 @@
         const res = await fetch(`/api/state?g=${encodeURIComponent(gameId)}&p=${encodeURIComponent(token)}`, { cache: 'no-store' });
         const data = await res.json();
         if (!res.ok) {
+          if (res.status === 404) {
+            clearInterval(pollHandle);
+            clearInterval(timerHandle);
+            removeLocalGameInfo(gameId);
+            document.getElementById('deletedModalText').textContent = data.error || 'Dieses Spiel wurde gelöscht oder ist abgelaufen.';
+            document.getElementById('deletedModal').classList.add('open');
+            return;
+          }
           if (!silent) showToast(data.error || 'Fehler beim Laden');
           return;
         }
@@ -1583,11 +1927,13 @@
       chip.classList.toggle('low', isLow);
       chip.textContent = sec > 0 ? `⏱ ${sec}s` : '⏱ 0s!';
 
-      if (sec === 0 && serverState.isMyTurn && timerExpiredAlertedForVersion !== serverState.version) {
-        timerExpiredAlertedForVersion = serverState.version;
+      if (sec === 0 && serverState.isMyTurn && !submitting && timerTriggeredForVersion !== serverState.version) {
+        timerTriggeredForVersion = serverState.version;
         playSound('timeout');
         vibrate([120, 60, 120]);
-        showToast('⏱ Zugzeit abgelaufen!');
+        const pen = serverState.options.timeoutPenaltyTiles || 1;
+        showToast(`⏱ Zeit abgelaufen! Ziehe ${pen} Strafstein${pen > 1 ? 'e' : ''}...`);
+        drawOrPass({ isTimeout: true });
       }
     }
 
@@ -1782,7 +2128,7 @@
       }
     }
 
-    async function drawOrPass() {
+    async function drawOrPass({ isTimeout = false } = {}) {
       if (submitting || !serverState) return;
       submitting = true;
       renderGame();
@@ -1793,7 +2139,8 @@
           body: JSON.stringify({
             gameId,
             token,
-            expectedVersion: serverState.version
+            expectedVersion: serverState.version,
+            isTimeout
           })
         });
         const data = await res.json();
@@ -1801,11 +2148,20 @@
           showToast(data.error || 'Fehler beim Ziehen');
           if (data.state) syncFromServer(data.state, { forceResetDraft: true });
         } else {
-          newlyDrawnId = data.drawnTile ? data.drawnTile.id : null;
+          const list = Array.isArray(data.drawnTiles) && data.drawnTiles.length > 0
+            ? data.drawnTiles
+            : (data.drawnTile ? [data.drawnTile] : []);
+          newlyDrawnId = list.length > 0 ? list[list.length - 1].id : null;
           playSound('click');
           vibrate(20);
           syncFromServer(data, { forceResetDraft: true });
-          showToast(data.drawnTile ? `Gezogen: ${describeTile(data.drawnTile)}` : 'Gepasst (Vorrat leer)');
+          if (data.wasTimeout && list.length > 1) {
+            showToast(`⏱ Zeit abgelaufen — ${list.length} Strafsteine gezogen`);
+          } else if (list.length === 1) {
+            showToast(`Gezogen: ${describeTile(list[0])}`);
+          } else {
+            showToast('Gepasst (Vorrat leer)');
+          }
         }
       } catch {
         showToast('Netzwerkfehler');
@@ -1829,20 +2185,190 @@
         });
         const data = await res.json();
         if (!res.ok) {
-          showToast(data.error || 'Rematch fehlgeschlagen');
+          showToast(data.error || 'Neustart fehlgeschlagen');
         } else {
           document.getElementById('victoryModal').classList.remove('open');
           newlyDrawnId = null;
           syncFromServer(data, { forceResetDraft: true });
-          showToast(`Runde ${data.round} gestartet!`);
+          showToast(data.round === 1 ? '🏆 Neues Match gestartet!' : `Runde ${data.round} gestartet!`);
         }
       } catch {
         showToast('Netzwerkfehler');
       } finally {
         submitting = false;
         btn.disabled = false;
-        btn.textContent = '🔁 Neue Runde (gleiche Links!)';
+        renderGame();
       }
+    }
+
+    let armedAction = null;
+    let armedResetTimer = null;
+
+    function clearArmedButtons() {
+      armedAction = null;
+      clearTimeout(armedResetTimer);
+      [
+        ['menuRestartBtn', '🔄 Laufende Runde neu starten'],
+        ['menuResetScoreBtn', '🧹 Spielstand auf 0 setzen'],
+        ['menuDeleteBtn', '🗑️ Spiel komplett löschen']
+      ].forEach(([id, label]) => {
+        const b = document.getElementById(id);
+        if (b) { b.classList.remove('armed'); b.textContent = label; }
+      });
+    }
+
+    function handleManageClick(action, btnId, confirmLabel) {
+      if (submitting) return;
+      const btn = document.getElementById(btnId);
+      if (armedAction !== action) {
+        clearArmedButtons();
+        armedAction = action;
+        btn.classList.add('armed');
+        btn.textContent = confirmLabel;
+        vibrate(15);
+        armedResetTimer = setTimeout(clearArmedButtons, 4500);
+        return;
+      }
+      clearArmedButtons();
+      executeManageAction(action);
+    }
+
+    async function executeManageAction(action) {
+      if (submitting || !gameId || !token) return;
+      submitting = true;
+      try {
+        const res = await fetch('/api/manage', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ gameId, token, action })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || 'Aktion fehlgeschlagen');
+          return;
+        }
+        document.getElementById('menuModal').classList.remove('open');
+        if (action === 'delete_game' || data.deleted) {
+          clearInterval(pollHandle);
+          clearInterval(timerHandle);
+          removeLocalGameInfo(gameId);
+          window.location.href = '/';
+          return;
+        }
+        newlyDrawnId = null;
+        document.getElementById('victoryModal').classList.remove('open');
+        syncFromServer(data, { forceResetDraft: true });
+        showToast(action === 'reset_score' ? 'Spielstand auf 0 gesetzt 🧹' : 'Runde neu gemischt 🔄');
+      } catch {
+        showToast('Netzwerkfehler');
+      } finally {
+        submitting = false;
+        renderGame();
+      }
+    }
+
+    function openScoreModal() {
+      if (!serverState) return;
+      const opts = getOpts();
+      const sb = serverState.scoreboard || { myWins: 0, oppWins: 0, draws: 0, myPoints: 0, oppPoints: 0, myMatchWins: 0, oppMatchWins: 0, history: [] };
+      const isPen = opts.scoringMode === 'penalty_limit';
+
+      document.getElementById('sbTitle').textContent = opts.targetScore > 0
+        ? `🏆 Match bis ${opts.targetScore} Pkt.`
+        : '🏆 Gesamtspielstand';
+      document.getElementById('sbRulesSummary').innerHTML = buildRulesSummaryText(opts);
+
+      document.getElementById('sbMeName').textContent = serverState.me.name;
+      document.getElementById('sbOppName').textContent = serverState.opponent.name;
+      document.getElementById('sbMePts').textContent = opts.targetScore > 0 ? `${sb.myPoints} / ${opts.targetScore}` : `${sb.myPoints} Pkt.`;
+      document.getElementById('sbOppPts').textContent = opts.targetScore > 0 ? `${sb.oppPoints} / ${opts.targetScore}` : `${sb.oppPoints} Pkt.`;
+      document.getElementById('sbMeWins').textContent = `${sb.myWins} ${sb.myWins === 1 ? 'Rundensieg' : 'Rundensiege'}`;
+      document.getElementById('sbOppWins').textContent = `${sb.oppWins} ${sb.oppWins === 1 ? 'Rundensieg' : 'Rundensiege'}`;
+
+      const meBarWrap = document.getElementById('sbMeBarWrap');
+      const oppBarWrap = document.getElementById('sbOppBarWrap');
+      if (opts.targetScore > 0) {
+        meBarWrap.style.display = 'block';
+        oppBarWrap.style.display = 'block';
+        const pMe = Math.max(0, Math.min(100, (sb.myPoints / opts.targetScore) * 100));
+        const pOpp = Math.max(0, Math.min(100, (sb.oppPoints / opts.targetScore) * 100));
+        const meBar = document.getElementById('sbMeBar');
+        const oppBar = document.getElementById('sbOppBar');
+        meBar.style.width = `${pMe}%`;
+        oppBar.style.width = `${pOpp}%`;
+        meBar.classList.toggle('danger', isPen && pMe >= 70);
+        oppBar.classList.toggle('danger', isPen && pOpp >= 70);
+      } else {
+        meBarWrap.style.display = 'none';
+        oppBarWrap.style.display = 'none';
+      }
+
+      const mwEl = document.getElementById('sbMatchWinsInfo');
+      if ((sb.myMatchWins || 0) + (sb.oppMatchWins || 0) > 0) {
+        mwEl.style.display = 'block';
+        mwEl.textContent = `🏆 Gewonnene Matches: ${serverState.me.name} ${sb.myMatchWins} : ${sb.oppMatchWins} ${serverState.opponent.name}`;
+      } else {
+        mwEl.style.display = 'none';
+      }
+
+      const histWrap = document.getElementById('sbHistoryList');
+      histWrap.innerHTML = '';
+      if (!sb.history || sb.history.length === 0) {
+        histWrap.innerHTML = '<p style="font-size:12px; padding:8px 0;">Noch keine abgeschlossene Runde in diesem Match.</p>';
+      } else {
+        sb.history.slice(0, 12).forEach(h => {
+          const row = document.createElement('div');
+          row.className = 'history-row';
+          const isMeWin = h.winnerIndex === serverState.myIndex;
+          const isDraw = h.winnerIndex === -1;
+          const dbl = h.oneTurnDouble ? ' ⚡×2' : '';
+          const title = isDraw
+            ? `Runde ${h.round} · Unentschieden`
+            : `Runde ${h.round} · ${isMeWin ? '🏆 Du' : h.winnerName}${dbl}`;
+          const sub = `Rest: ${serverState.me.name} ${h.myPenalty} · ${serverState.opponent.name} ${h.oppPenalty}`;
+          let ptsClass = 'draw';
+          if (isPen) {
+            ptsClass = h.myDelta > 0 ? 'neg' : 'pos';
+          } else {
+            ptsClass = h.myDelta > 0 ? 'pos' : (h.myDelta < 0 ? 'neg' : 'draw');
+          }
+          row.innerHTML = `
+            <div class="h-left">
+              <strong>${title}</strong>
+              <span>${sub}</span>
+            </div>
+            <div class="h-pts ${ptsClass}">${fmtDelta(h.myDelta, opts.scoringMode)}</div>
+          `;
+          histWrap.appendChild(row);
+        });
+      }
+      document.getElementById('scoreModal').classList.add('open');
+    }
+
+    function openShareModal() {
+      const local = getLocalGameInfo(gameId);
+      const waBtn = document.getElementById('shareWhatsappBtn');
+      const copyBtn = document.getElementById('shareCopyBtn');
+      if (local && local.oppUrl) {
+        document.getElementById('shareModalTitle').textContent = '🔗 Mitspieler-Link teilen';
+        document.getElementById('shareModalDesc').textContent = 'Schicke diesen privaten Link an deine Mitspielerin — jedes Gerät sieht nur sein eigenes Spielbänkchen.';
+        document.getElementById('shareLinkPreview').textContent = local.oppUrl;
+        waBtn.style.display = 'flex';
+        waBtn.href = buildWhatsappUrl(serverState?.opponent?.name || 'Mitspieler/in', local.oppUrl);
+        copyBtn.onclick = async () => {
+          try { await navigator.clipboard.writeText(local.oppUrl); showToast('Link kopiert 📋'); } catch {}
+        };
+      } else {
+        const ownUrl = buildUrl(gameId, token);
+        document.getElementById('shareModalTitle').textContent = '🔗 Dein persönlicher Spiel-Link';
+        document.getElementById('shareModalDesc').textContent = 'Speichere diesen Link als Lesezeichen oder öffne ihn auf deinem anderen Gerät, um dein Spielbänkchen weiterzuspielen.';
+        document.getElementById('shareLinkPreview').textContent = ownUrl;
+        waBtn.style.display = 'none';
+        copyBtn.onclick = async () => {
+          try { await navigator.clipboard.writeText(ownUrl); showToast('Eigener Link kopiert 📋'); } catch {}
+        };
+      }
+      document.getElementById('shareModal').classList.add('open');
     }
 
     /* ================= RENDERING ================= */
@@ -1867,13 +2393,14 @@
 
     function renderGame() {
       if (!serverState) return;
+      const opts = getOpts();
       const reqInit = getRequiredInitial();
 
-      // HUD
       const turnPill = document.getElementById('turnPill');
       if (serverState.status === 'finished') {
         turnPill.className = 'turn-pill done';
-        turnPill.textContent = `🏆 ${serverState.winner?.name || 'Fertig'}`;
+        const mw = serverState.scoreboard?.matchWinner;
+        turnPill.textContent = mw ? `🏆 MATCH: ${mw.name}` : `🏆 ${serverState.winner?.name || 'Fertig'}`;
       } else if (serverState.isMyTurn) {
         turnPill.className = 'turn-pill mine';
         turnPill.textContent = '🟢 Du bist dran!';
@@ -1885,10 +2412,18 @@
       document.getElementById('oppChip').textContent = `${serverState.opponent.name}: ${serverState.opponent.rackCount}`;
       document.getElementById('poolChip').textContent = `Vorrat: ${serverState.poolCount}`;
       document.getElementById('lastActionText').textContent = serverState.lastAction || '';
-      document.getElementById('roundLabel').textContent = `Runde ${serverState.round || 1}`;
+
+      const sb = serverState.scoreboard || { myWins: 0, oppWins: 0, myPoints: 0, oppPoints: 0 };
+      const scorePill = document.getElementById('scorePillBtn');
+      if (opts.targetScore > 0) {
+        const icon = opts.scoringMode === 'penalty_limit' ? '⚠️' : '🏆';
+        scorePill.textContent = `${icon} ${sb.myPoints}:${sb.oppPoints} / ${opts.targetScore} · R${serverState.round || 1}`;
+      } else {
+        scorePill.textContent = `🏆 ${sb.myWins}:${sb.oppWins} (${sb.myPoints} Pkt.) · R${serverState.round || 1}`;
+      }
       updateTimerBar();
 
-      // Table melds
+      // Table & Empty State
       const emptyEl = document.getElementById('tableEmpty');
       const meldsWrap = document.getElementById('meldsWrap');
       const newZone = document.getElementById('newMeldDropzone');
@@ -1925,6 +2460,7 @@
           }
         }
       }
+
       const hasSel = selected.length > 0 && serverState.isMyTurn;
       newZone.classList.toggle('show', serverState.isMyTurn && (hasSel || draftTable.length > 0));
       newZone.classList.toggle('highlight', hasSel);
@@ -1933,7 +2469,7 @@
         : '+ Steine wählen & hier tippen für neue Reihe';
 
       draftTable.forEach((meld, mIdx) => {
-        const check = validateMeld(meld);
+        const check = validateMeld(meld, opts);
         const tray = document.createElement('div');
         const isOldLocked = !serverState.me.opened && reqInit > 0 && meld.some(t => !turnStartRackIds.has(t.id));
         tray.className = 'meld-tray' +
@@ -1974,7 +2510,7 @@
         meldsWrap.appendChild(tray);
       });
 
-      // Opening Hint Bar (for 30+ Erstauslage)
+      // Opening Hint Bar
       const openingBar = document.getElementById('openingBar');
       const openingStatus = document.getElementById('openingStatus');
       const openingToggleBtn = document.getElementById('openingToggleBtn');
@@ -1996,9 +2532,7 @@
         const hasMelds = openingHint.melds.length > 0;
         openingToggleBtn.style.display = hasMelds ? 'inline-block' : 'none';
         if (!hasMelds) openingDrawerOpen = false;
-        openingToggleBtn.textContent = openingDrawerOpen
-          ? '✕ Ausblenden'
-          : (canOpenNow ? '💡 Kombi' : '💡 Zeigen');
+        openingToggleBtn.textContent = openingDrawerOpen ? '✕ Ausblenden' : (canOpenNow ? '💡 Kombi' : '💡 Zeigen');
 
         openingDrawer.classList.toggle('open', openingDrawerOpen && hasMelds);
         openingDrawer.innerHTML = '';
@@ -2007,8 +2541,7 @@
             m.tiles.forEach(t => hintedTileIds.add(t.id));
             const chip = document.createElement('button');
             chip.type = 'button';
-            chip.className = 'hint-meld-chip' + (serverState.isMyTurn ? ' clickable' : '');
-            chip.title = serverState.isMyTurn ? 'Antippen zum Markieren' : 'Mögliche Reihe auf deinem Bänkchen';
+            chip.className = 'hint-meld-chip';
             m.tiles.forEach(t => {
               const span = document.createElement('span');
               span.className = `hm-tile c-${t.color}`;
@@ -2052,7 +2585,7 @@
 
       if (serverState.status === 'finished') {
         waitBanner.style.display = 'block';
-        waitBanner.textContent = '🏆 Runde beendet';
+        waitBanner.textContent = serverState.scoreboard?.matchWinner ? '🏆 Match beendet!' : '🏆 Runde beendet';
         refreshBtn.style.display = 'none';
         resetTurnBtn.style.display = 'none';
         drawBtn.style.display = 'none';
@@ -2092,11 +2625,15 @@
       document.getElementById('rackTitle').textContent = `${serverState.me.name} · Bänkchen (${draftRack.length})`;
       const openPill = document.getElementById('openPill');
       if (reqInit === 0) {
-        openPill.style.display = 'none';
+        openPill.style.display = 'inline-block';
+        openPill.className = 'open-pill opened';
+        openPill.textContent = opts.wrapAround ? '🔄 Umlauf' : `⚡ ${opts.variantLabel || 'Frei'}`;
       } else {
         openPill.style.display = 'inline-block';
         openPill.className = 'open-pill' + (serverState.me.opened ? ' opened' : '');
-        openPill.textContent = serverState.me.opened ? `✓ ${reqInit}+ offen` : `🔒 ${reqInit}+ nötig`;
+        openPill.textContent = serverState.me.opened
+          ? (opts.wrapAround ? `✓ ${reqInit}+ · 🔄` : `✓ ${reqInit}+ offen`)
+          : `🔒 ${reqInit}+ nötig`;
       }
 
       document.getElementById('sortNumBtn').classList.toggle('active', sortMode === 'number');
@@ -2118,21 +2655,110 @@
     function showVictoryModal() {
       const w = serverState.winner;
       if (!w) return;
-      document.getElementById('victoryTitle').textContent = w.index === -1
-        ? '🤝 Unentschieden!'
-        : (w.index === serverState.myIndex ? '🏆 Du hast gewonnen!' : `🏆 ${w.name} gewinnt!`);
+      const opts = getOpts();
+      const sb = serverState.scoreboard || { myWins: 0, oppWins: 0, myPoints: 0, oppPoints: 0, matchWinner: null };
+      const mw = sb.matchWinner;
+
+      if (mw) {
+        document.getElementById('victoryTitle').textContent = mw.index === -1
+          ? `🤝 Match-Unentschieden!`
+          : (mw.index === serverState.myIndex ? `🏆 DU GEWINNST DAS ${opts.targetScore}-MATCH!` : `🏆 ${mw.name} GEWINNT DAS ${opts.targetScore}-MATCH!`);
+      } else {
+        document.getElementById('victoryTitle').textContent = w.index === -1
+          ? '🤝 Unentschieden!'
+          : (w.index === serverState.myIndex ? '🏆 Du hast die Runde gewonnen!' : `🏆 ${w.name} gewinnt die Runde!`);
+      }
       document.getElementById('victoryReason').textContent = w.reason || '';
 
-      const myPenalty = w.penalties ? w.penalties[serverState.myIndex] : 0;
-      const oppPenalty = w.penalties ? w.penalties[1 - serverState.myIndex] : 0;
-      document.getElementById('scoreName0').textContent = `${serverState.me.name} (Rest)`;
-      document.getElementById('scoreVal0').textContent = `${myPenalty} Pkt.`;
-      document.getElementById('scoreName1').textContent = `${serverState.opponent.name} (Rest)`;
-      document.getElementById('scoreVal1').textContent = `${oppPenalty} Pkt.`;
+      const myDelta = w.delta ? w.delta[serverState.myIndex] : 0;
+      const oppDelta = w.delta ? w.delta[1 - serverState.myIndex] : 0;
+      document.getElementById('scoreName0').textContent = `${serverState.me.name} (Runde)`;
+      document.getElementById('scoreVal0').textContent = fmtDelta(myDelta, opts.scoringMode);
+      document.getElementById('scoreName1').textContent = `${serverState.opponent.name} (Runde)`;
+      document.getElementById('scoreVal1').textContent = fmtDelta(oppDelta, opts.scoringMode);
+
+      const banner = document.getElementById('victorySeriesBanner');
+      banner.classList.toggle('match-win', Boolean(mw));
+      if (opts.targetScore > 0) {
+        banner.textContent = mw
+          ? `Endstand: ${serverState.me.name} ${sb.myPoints} : ${sb.oppPoints} ${serverState.opponent.name} (Ziel ${opts.targetScore})`
+          : `Stand bis ${opts.targetScore}: ${serverState.me.name} ${sb.myPoints} : ${sb.oppPoints} ${serverState.opponent.name}`;
+      } else {
+        banner.textContent = `Gesamtstand: ${serverState.me.name} ${sb.myWins} : ${sb.oppWins} ${serverState.opponent.name} (${sb.myPoints} : ${sb.oppPoints} Pkt.)`;
+      }
+
+      const rematchBtn = document.getElementById('rematchBtn');
+      rematchBtn.className = mw ? 'btn btn-gold' : 'btn btn-primary';
+      rematchBtn.textContent = mw
+        ? `🏆 Neues ${opts.targetScore}-Match (gleiche Links!)`
+        : '🔁 Nächste Runde (gleiche Links!)';
+
       document.getElementById('victoryModal').classList.add('open');
     }
 
     /* ================= LOBBY LOGIC ================= */
+    function updateLobbySummaryAndHints() {
+      const target = Math.max(0, Math.round(Number(lobbyCfg.targetScore) || 0));
+      const hintEl = document.getElementById('scoringHint');
+      if (lobbyCfg.scoringMode === 'plus_only') {
+        hintEl.innerHTML = target > 0
+          ? `<strong>Nur Pluspunkte (ideal für ${target}):</strong> Sieger kassiert Reststeine als +, Verlierer bleibt bei 0. Wer zuerst <strong>${target} Pkt.</strong> erreicht, gewinnt das Match!`
+          : `<strong>Nur Pluspunkte:</strong> Rundensieger kassiert die Reststeine als Pluspunkte, Verlierer bekommt 0.`;
+      } else if (lobbyCfg.scoringMode === 'plus_minus') {
+        hintEl.innerHTML = target > 0
+          ? `<strong>Offiziell +/−:</strong> Sieger bekommt +X, Verlierer −X (Nullsummenspiel). Wer zuerst <strong>+${target} Pkt.</strong> erreicht, gewinnt das Match.`
+          : `<strong>Offiziell +/−:</strong> Klassische Rummikub-Wertung — Sieger bekommt +X, Verlierer −X.`;
+      } else {
+        hintEl.innerHTML = target > 0
+          ? `<strong>Strafpunkte-Limit (Rommé-Prinzip):</strong> Nur der Verlierer kassiert seine Reststeine als Strafpunkte. Wer zuerst <strong>${target} Pkt.</strong> erreicht, hat verloren!`
+          : `<strong>Strafpunkte-Wertung:</strong> Verlierer sammelt Restpunkte als Strafe — weniger ist besser.`;
+      }
+
+      const tags = [`${lobbyCfg.initialPoints}+`, `${lobbyCfg.startTiles} Steine`];
+      if (lobbyCfg.wrapAround) tags.push('🔄 Umlauf');
+      if (lobbyCfg.timerSeconds > 0) tags.push(`⏱ ${lobbyCfg.timerSeconds}s`);
+      document.getElementById('advSummaryTag').textContent = tags.join(' · ');
+    }
+
+    function syncLobbyInputsFromCfg() {
+      document.getElementById('advInitialPts').value = lobbyCfg.initialPoints;
+      document.getElementById('advStartTiles').value = lobbyCfg.startTiles;
+      document.getElementById('advTimerSec').value = String(lobbyCfg.timerSeconds);
+      document.getElementById('advTimeoutPenalty').value = String(lobbyCfg.timeoutPenaltyTiles);
+      document.getElementById('advJokerPenalty').value = String(lobbyCfg.jokerPenalty);
+      document.getElementById('advJokerPlay').value = String(lobbyCfg.jokerPlayFixedPoints);
+      document.getElementById('advUnopenedPenalty').value = String(lobbyCfg.unopenedPenalty);
+      document.getElementById('advWrapSwitch').classList.toggle('on', lobbyCfg.wrapAround);
+      document.getElementById('optDoubleSwitch').classList.toggle('on', lobbyCfg.doubleOneTurnWin);
+      document.getElementById('targetScoreInput').value = lobbyCfg.targetScore;
+
+      document.querySelectorAll('#variantGrid .variant-card').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.variant === lobbyCfg.variant);
+      });
+      document.querySelectorAll('#targetPresets .seg-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.target) === Number(lobbyCfg.targetScore));
+      });
+      document.querySelectorAll('#scoringModeRow .seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.scoring === lobbyCfg.scoringMode);
+      });
+      updateLobbySummaryAndHints();
+    }
+
+    function applyVariantPreset(variantId) {
+      const p = CLIENT_PRESETS[variantId];
+      if (!p) return;
+      lobbyCfg.variant = variantId;
+      lobbyCfg.startTiles = p.startTiles;
+      lobbyCfg.initialPoints = p.initialPoints;
+      lobbyCfg.wrapAround = p.wrapAround;
+      lobbyCfg.jokerPenalty = p.jokerPenalty;
+      lobbyCfg.jokerPlayFixedPoints = p.jokerPlayFixedPoints;
+      lobbyCfg.unopenedPenalty = p.unopenedPenalty;
+      lobbyCfg.timerSeconds = p.timerSeconds;
+      lobbyCfg.timeoutPenaltyTiles = p.timeoutPenaltyTiles;
+      syncLobbyInputsFromCfg();
+    }
+
     function initLobby() {
       document.getElementById('screen-lobby').classList.add('active');
       document.getElementById('screen-game').classList.remove('active');
@@ -2141,23 +2767,89 @@
       const last = getLocalGameInfo();
       if (last && last.myUrl) {
         document.getElementById('resumeCard').style.display = 'flex';
-        document.getElementById('resumeLabel').textContent = `${last.myName || 'Du'} vs. ${last.oppName || 'Mitspieler/in'}`;
+        const modeInfo = last.variantLabel
+          ? ` · ${last.variantLabel}${last.targetScore > 0 ? ` (${last.targetScore})` : ''}`
+          : '';
+        document.getElementById('resumeLabel').textContent = `${last.myName || 'Du'} vs. ${last.oppName || 'Mitspieler/in'}${modeInfo}`;
         document.getElementById('resumeBtn').href = last.myUrl;
+        document.getElementById('clearResumeBtn').addEventListener('click', () => {
+          removeLocalGameInfo(last.gameId);
+          document.getElementById('resumeCard').style.display = 'none';
+          showToast('Aus „Fortsetzen“ entfernt');
+        });
       }
 
-      document.getElementById('opt30Switch').addEventListener('click', (e) => {
-        opt30 = !opt30;
-        e.currentTarget.classList.toggle('on', opt30);
+      // Variant preset buttons
+      document.querySelectorAll('#variantGrid .variant-card').forEach(btn => {
+        btn.addEventListener('click', () => applyVariantPreset(btn.dataset.variant));
       });
-      document.getElementById('optTimerSwitch').addEventListener('click', (e) => {
-        optTimer = !optTimer;
-        e.currentTarget.classList.toggle('on', optTimer);
+
+      // Target score quick buttons + custom input
+      document.querySelectorAll('#targetPresets .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          lobbyCfg.targetScore = Number(btn.dataset.target);
+          syncLobbyInputsFromCfg();
+        });
       });
+      document.getElementById('targetScoreInput').addEventListener('input', (e) => {
+        const v = Math.max(0, Math.min(9999, Math.round(Number(e.target.value) || 0)));
+        lobbyCfg.targetScore = v;
+        document.querySelectorAll('#targetPresets .seg-btn').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.target) === v);
+        });
+        updateLobbySummaryAndHints();
+      });
+
+      // Scoring mode buttons
+      document.querySelectorAll('#scoringModeRow .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          lobbyCfg.scoringMode = btn.dataset.scoring;
+          syncLobbyInputsFromCfg();
+        });
+      });
+
+      // Bonus toggle
+      document.getElementById('optDoubleSwitch').addEventListener('click', () => {
+        lobbyCfg.doubleOneTurnWin = !lobbyCfg.doubleOneTurnWin;
+        syncLobbyInputsFromCfg();
+      });
+
+      // Advanced manual overrides
+      document.getElementById('advInitialPts').addEventListener('input', (e) => {
+        lobbyCfg.initialPoints = Math.max(0, Math.min(100, Math.round(Number(e.target.value) || 0)));
+        updateLobbySummaryAndHints();
+      });
+      document.getElementById('advStartTiles').addEventListener('input', (e) => {
+        lobbyCfg.startTiles = Math.max(7, Math.min(20, Math.round(Number(e.target.value) || 14)));
+        updateLobbySummaryAndHints();
+      });
+      document.getElementById('advTimerSec').addEventListener('change', (e) => {
+        lobbyCfg.timerSeconds = Number(e.target.value) || 0;
+        updateLobbySummaryAndHints();
+      });
+      document.getElementById('advTimeoutPenalty').addEventListener('change', (e) => {
+        lobbyCfg.timeoutPenaltyTiles = Number(e.target.value) || 1;
+      });
+      document.getElementById('advJokerPenalty').addEventListener('change', (e) => {
+        lobbyCfg.jokerPenalty = Number(e.target.value) || 30;
+      });
+      document.getElementById('advJokerPlay').addEventListener('change', (e) => {
+        lobbyCfg.jokerPlayFixedPoints = Number(e.target.value) || 0;
+      });
+      document.getElementById('advUnopenedPenalty').addEventListener('change', (e) => {
+        lobbyCfg.unopenedPenalty = Number(e.target.value) || 0;
+      });
+      document.getElementById('advWrapSwitch').addEventListener('click', () => {
+        lobbyCfg.wrapAround = !lobbyCfg.wrapAround;
+        syncLobbyInputsFromCfg();
+      });
+
+      syncLobbyInputsFromCfg();
 
       document.getElementById('createGameBtn').addEventListener('click', async () => {
         const btn = document.getElementById('createGameBtn');
         btn.disabled = true;
-        btn.textContent = 'Erstelle Spiel...';
+        btn.textContent = 'Erstelle Match...';
         document.getElementById('redisAlert').classList.remove('show');
 
         try {
@@ -2167,8 +2859,7 @@
             body: JSON.stringify({
               player0Name: document.getElementById('p0Name').value,
               player1Name: document.getElementById('p1Name').value,
-              initialPoints: opt30 ? 30 : 0,
-              timerSeconds: optTimer ? 60 : 0
+              options: { ...lobbyCfg }
             })
           });
           const data = await res.json();
@@ -2188,7 +2879,9 @@
             myUrl,
             oppUrl,
             myName: data.players[0].name,
-            oppName: data.players[1].name
+            oppName: data.players[1].name,
+            variantLabel: data.state?.options?.variantLabel || 'Klassik',
+            targetScore: data.state?.options?.targetScore || 0
           });
 
           document.getElementById('createCard').style.display = 'none';
@@ -2227,19 +2920,14 @@
       document.getElementById('selNewMeldBtn').addEventListener('click', dropSelectionIntoNewMeld);
       document.getElementById('selSplitBtn').addEventListener('click', splitSelectedMeld);
       document.getElementById('selToRackBtn').addEventListener('click', returnSelectionToRack);
-      document.getElementById('selClearBtn').addEventListener('click', () => {
-        selected = [];
-        renderGame();
-      });
+      document.getElementById('selClearBtn').addEventListener('click', () => { selected = []; renderGame(); });
 
       document.getElementById('resetTurnBtn').addEventListener('click', resetTurnDraft);
-      document.getElementById('drawBtn').addEventListener('click', drawOrPass);
+      document.getElementById('drawBtn').addEventListener('click', () => drawOrPass({ isTimeout: false }));
       document.getElementById('commitBtn').addEventListener('click', commitMove);
       document.getElementById('refreshBtn').addEventListener('click', () => fetchState(false));
       document.getElementById('rematchBtn').addEventListener('click', startRematch);
-      document.getElementById('victoryLobbyBtn').addEventListener('click', () => {
-        window.location.href = '/';
-      });
+      document.getElementById('victoryLobbyBtn').addEventListener('click', () => { window.location.href = '/'; });
 
       document.getElementById('sortNumBtn').addEventListener('click', () => {
         sortMode = 'number';
@@ -2252,38 +2940,45 @@
         renderGame();
       });
 
-      document.getElementById('soundToggleBtn').addEventListener('click', (e) => {
-        soundEnabled = !soundEnabled;
-        e.currentTarget.textContent = soundEnabled ? '🔊' : '🔇';
-        showToast(soundEnabled ? 'Ton AN' : 'Ton AUS');
+      document.getElementById('openShareBtn').addEventListener('click', openShareModal);
+      document.getElementById('scorePillBtn').addEventListener('click', openScoreModal);
+      document.getElementById('scoreCloseBtn').addEventListener('click', () => {
+        document.getElementById('scoreModal').classList.remove('open');
       });
 
-      // Share modal: Player 1 shares opponent link; Player 2 can copy own link for bookmarking/another device
-      document.getElementById('openShareBtn').addEventListener('click', () => {
-        const local = getLocalGameInfo(gameId);
-        const waBtn = document.getElementById('shareWhatsappBtn');
-        const copyBtn = document.getElementById('shareCopyBtn');
-        if (local && local.oppUrl) {
-          document.getElementById('shareModalTitle').textContent = '🔗 Mitspieler-Link teilen';
-          document.getElementById('shareModalDesc').textContent = 'Schicke diesen privaten Link an deine Mitspielerin — jedes Gerät sieht nur sein eigenes Spielbänkchen.';
-          document.getElementById('shareLinkPreview').textContent = local.oppUrl;
-          waBtn.style.display = 'flex';
-          waBtn.href = buildWhatsappUrl(serverState?.opponent?.name || 'Mitspieler/in', local.oppUrl);
-          copyBtn.onclick = async () => {
-            try { await navigator.clipboard.writeText(local.oppUrl); showToast('Link kopiert 📋'); } catch {}
-          };
-        } else {
-          const ownUrl = buildUrl(gameId, token);
-          document.getElementById('shareModalTitle').textContent = '🔗 Dein persönlicher Spiel-Link';
-          document.getElementById('shareModalDesc').textContent = 'Speichere diesen Link als Lesezeichen oder öffne ihn auf deinem anderen Gerät, um dein Spielbänkchen weiterzuspielen.';
-          document.getElementById('shareLinkPreview').textContent = ownUrl;
-          waBtn.style.display = 'none';
-          copyBtn.onclick = async () => {
-            try { await navigator.clipboard.writeText(ownUrl); showToast('Eigener Link kopiert 📋'); } catch {}
-          };
-        }
-        document.getElementById('shareModal').classList.add('open');
+      document.getElementById('openMenuBtn').addEventListener('click', () => {
+        clearArmedButtons();
+        document.getElementById('menuRulesSummary').innerHTML = buildRulesSummaryText(getOpts());
+        document.getElementById('menuSoundSwitch').classList.toggle('on', soundEnabled);
+        document.getElementById('menuModal').classList.add('open');
       });
+      document.getElementById('menuCloseBtn').addEventListener('click', () => {
+        clearArmedButtons();
+        document.getElementById('menuModal').classList.remove('open');
+      });
+      document.getElementById('menuSoundSwitch').addEventListener('click', (e) => {
+        soundEnabled = !soundEnabled;
+        e.currentTarget.classList.toggle('on', soundEnabled);
+        showToast(soundEnabled ? 'Ton AN' : 'Ton AUS');
+      });
+      document.getElementById('menuScoreBtn').addEventListener('click', () => {
+        document.getElementById('menuModal').classList.remove('open');
+        openScoreModal();
+      });
+      document.getElementById('menuShareBtn').addEventListener('click', () => {
+        document.getElementById('menuModal').classList.remove('open');
+        openShareModal();
+      });
+      document.getElementById('menuRestartBtn').addEventListener('click', () => {
+        handleManageClick('restart_round', 'menuRestartBtn', '⚠️ Wirklich Runde neu starten?');
+      });
+      document.getElementById('menuResetScoreBtn').addEventListener('click', () => {
+        handleManageClick('reset_score', 'menuResetScoreBtn', '⚠️ Wirklich alles auf 0 setzen?');
+      });
+      document.getElementById('menuDeleteBtn').addEventListener('click', () => {
+        handleManageClick('delete_game', 'menuDeleteBtn', '⚠️ Endgültig löschen? Nochmal tippen');
+      });
+      document.getElementById('deletedLobbyBtn').addEventListener('click', () => { window.location.href = '/'; });
       document.getElementById('shareCloseBtn').addEventListener('click', () => {
         document.getElementById('shareModal').classList.remove('open');
       });
@@ -2297,7 +2992,6 @@
       });
     }
 
-    // Boot
     const params = new URLSearchParams(window.location.search);
     gameId = params.get('g');
     token = params.get('p');

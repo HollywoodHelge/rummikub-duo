@@ -6,7 +6,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
   try {
-    const { gameId, token, expectedVersion } = readBody(req);
+    const { gameId, token, expectedVersion, isTimeout } = readBody(req);
     if (!gameId || !token) {
       return res.status(400).json({ error: 'Spiel-ID oder Token fehlt.' });
     }
@@ -25,7 +25,7 @@ export default async function handler(req, res) {
         };
       }
 
-      const applied = applyDrawOrPass(game, idx);
+      const applied = applyDrawOrPass(game, idx, { isTimeout: Boolean(isTimeout) });
       if (!applied.ok) {
         return { status: 400, body: { error: applied.error } };
       }
@@ -35,7 +35,9 @@ export default async function handler(req, res) {
         status: 200,
         body: {
           ...sanitizeForPlayer(applied.game, idx),
-          drawnTile: applied.drawnTile || null
+          drawnTile: applied.drawnTile || null,
+          drawnTiles: applied.drawnTiles || [],
+          wasTimeout: Boolean(applied.wasTimeout)
         }
       };
     });
