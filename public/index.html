@@ -552,6 +552,112 @@
       background: var(--emerald);
     }
 
+    
+    /* OPENING HINT BAR (only visible while !opened && initialPoints > 0) */
+    .opening-bar {
+      background: rgba(11, 34, 30, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 7px 10px;
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .opening-bar.show { display: flex; }
+    .opening-bar.ready {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.2) 0%, rgba(11, 34, 30, 0.96) 100%);
+      border-top-color: rgba(16, 185, 129, 0.48);
+    }
+
+    .opening-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .opening-status {
+      font-size: 12px;
+      font-weight: 800;
+      color: #FDE68A;
+      line-height: 1.3;
+    }
+    .opening-bar.ready .opening-status {
+      color: #6EE7B7;
+    }
+
+    .opening-toggle-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border-radius: 9px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .opening-bar.ready .opening-toggle-btn {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #A7F3D0;
+    }
+
+    .opening-drawer {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+    }
+    .opening-drawer.open { display: flex; }
+
+    .hint-meld-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 4px 7px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.1s ease;
+    }
+    .hint-meld-chip:active { transform: scale(0.96); }
+    .hint-meld-chip.clickable:hover { border-color: var(--emerald); }
+
+    .hm-tile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 22px;
+      padding: 0 3px;
+      border-radius: 4px;
+      background: var(--tile-bg);
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .hm-tile.c-red { color: var(--c-red); }
+    .hm-tile.c-blue { color: var(--c-blue); }
+    .hm-tile.c-amber { color: var(--c-amber); }
+    .hm-tile.c-black { color: var(--c-black); }
+    .hm-tile .joker-svg { width: 15px; height: 17px; display: block; }
+
+    .hm-pts {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #A7C2BC;
+      margin-left: 2px;
+    }
+
+    .tile.hint-highlight {
+      box-shadow: 0 3px 0 var(--tile-lip), 0 0 0 2px var(--gold);
+    }
+
     /* CONTEXT SELECTION BAR */
     .sel-bar {
       background: #102420;
@@ -826,10 +932,10 @@
 
         <div class="toggle-row">
           <div class="toggle-info">
-            <strong>40-Punkte-Erstauslage</strong>
-            <span>Erste Auslage mindestens 40 Punkte vom eigenen Spielbänkchen</span>
+            <strong>30-Punkte-Erstauslage</strong>
+            <span>Offizielle Rummikub-Regel: Erste Auslage ≥ 30 Punkte vom eigenen Bänkchen</span>
           </div>
-          <button class="switch on" id="opt40Switch" type="button" aria-label="40-Punkte-Regel"></button>
+          <button class="switch on" id="opt30Switch" type="button" aria-label="30-Punkte-Regel"></button>
         </div>
 
         <div class="toggle-row">
@@ -880,12 +986,21 @@
 
     <main class="table-area" id="tableArea">
       <div class="table-empty" id="tableEmpty">
-        <strong>Der Tisch ist noch leer</strong>
-        <p>Tippe unten auf deinem Bänkchen auf Spielsteine und dann auf <b>„+ Neue Reihe“</b>, um auszulegen.</p>
+        <strong id="tableEmptyTitle">Der Tisch ist noch leer</strong>
+        <p id="tableEmptyDesc">Spielstand wird geladen...</p>
       </div>
       <div class="melds-wrap" id="meldsWrap"></div>
       <div class="new-meld-dropzone" id="newMeldDropzone">+ Neue Reihe mit Auswahl starten</div>
     </main>
+
+    <!-- OPENING HINT BAR (30+ Erstauslage) -->
+    <div class="opening-bar" id="openingBar">
+      <div class="opening-row">
+        <span class="opening-status" id="openingStatus">🔒 Erstauslage: 0 / 30 Pkt.</span>
+        <button class="opening-toggle-btn" id="openingToggleBtn" type="button" style="display:none">💡 Kombi</button>
+      </div>
+      <div class="opening-drawer" id="openingDrawer"></div>
+    </div>
 
     <!-- SELECTION CONTEXT BAR -->
     <div class="sel-bar" id="selBar">
@@ -912,7 +1027,7 @@
       <div class="rack-header">
         <div class="rack-title">
           <span id="rackTitle">Dein Bänkchen (14)</span>
-          <span class="open-pill" id="openPill">🔒 40+ nötig</span>
+          <span class="open-pill" id="openPill">🔒 30+ nötig</span>
         </div>
         <div class="rack-tools">
           <button class="sort-btn active" id="sortNumBtn" type="button">123</button>
@@ -950,9 +1065,12 @@
     let submitting = false;
     let lastAlertedVersion = -1;
     let timerExpiredAlertedForVersion = -1;
+    let openingDrawerOpen = false;
+    let cachedOpeningKey = '';
+    let cachedOpeningResult = { points: 0, melds: [] };
 
     // Lobby options
-    let opt40 = true;
+    let opt30 = true;
     let optTimer = false;
 
     function showToast(msg) {
@@ -1123,6 +1241,224 @@
       return { canCommit: true, label: `✅ Zug beenden (${playedCount} ${playedCount === 1 ? 'Stein' : 'Steine'})` };
     }
 
+    
+    /* ================= EXACT OPENING COMBINATION SOLVER ================= */
+    function solveBestOpening(rack) {
+      if (!Array.isArray(rack) || rack.length < 3) {
+        return { points: 0, melds: [] };
+      }
+
+      const buckets = Array.from({ length: 53 }, () => []);
+      for (const t of rack) {
+        if (t.joker) {
+          buckets[52].push(t);
+        } else {
+          const slot = COLOR_ORDER[t.color] * 13 + (t.number - 1);
+          buckets[slot].push(t);
+        }
+      }
+
+      const counts = buckets.map(b => b.length);
+      const jokersAvail = counts[52];
+      const bestByKey = new Map();
+
+      function register(pts, sub, jNeed, type, meta) {
+        const key = sub.join(',') + '|' + jNeed;
+        const prev = bestByKey.get(key);
+        if (!prev || pts > prev.pts) {
+          bestByKey.set(key, { pts, sub, jNeed, type, meta });
+        }
+      }
+
+      // 1. Groups (3 or 4 same number, distinct colors, with 0..2 Jokers)
+      for (let num = 1; num <= 13; num++) {
+        const present = [];
+        for (let c = 0; c < 4; c++) {
+          const slot = c * 13 + (num - 1);
+          if (counts[slot] > 0) present.push(slot);
+        }
+        const k = present.length;
+        if (k === 0) continue;
+        for (let mask = 1; mask < (1 << k); mask++) {
+          const sub = [];
+          for (let i = 0; i < k; i++) {
+            if ((mask >> i) & 1) sub.push(present[i]);
+          }
+          for (const totalLen of [3, 4]) {
+            const jNeed = totalLen - sub.length;
+            if (jNeed >= 0 && jNeed <= jokersAvail) {
+              register(num * totalLen, sub, jNeed, 'group', { num, totalLen });
+            }
+          }
+        }
+      }
+
+      // 2. Runs (lengths 3, 4, 5 are 100% lossless for any run 3..13 with <= 2 Jokers)
+      for (let c = 0; c < 4; c++) {
+        const base = c * 13;
+        for (const len of [3, 4, 5]) {
+          for (let start = 1; start <= 14 - len; start++) {
+            const end = start + len - 1;
+            const sub = [];
+            let jNeed = 0;
+            for (let v = start; v <= end; v++) {
+              const slot = base + (v - 1);
+              if (counts[slot] > 0) sub.push(slot);
+              else jNeed++;
+            }
+            if (sub.length >= 1 && jNeed <= jokersAvail) {
+              const pts = ((start + end) * len) / 2;
+              register(pts, sub, jNeed, 'run', { c, start, end });
+            }
+          }
+        }
+      }
+
+      const candidates = Array.from(bestByKey.values());
+      candidates.sort((a, b) => (b.pts - a.pts) || (a.jNeed - b.jNeed) || (a.sub.length - b.sub.length));
+
+      const activeSlots = new Set();
+      for (const cand of candidates) {
+        for (const s of cand.sub) activeSlots.add(s);
+      }
+
+      const slotVal = Array.from({ length: 52 }, (_, s) => (s % 13) + 1);
+      let remActivePts = 0;
+      for (const s of activeSlots) remActivePts += counts[s] * slotVal[s];
+
+      let bestPts = 0;
+      let bestChoice = [];
+      let nodes = 0;
+      const MAX_NODES = 18000;
+      const startTime = performance.now();
+      const nCand = candidates.length;
+      const chosen = [];
+
+      function dfs(idx, curPts, remPts, remJ) {
+        if (curPts > bestPts) {
+          bestPts = curPts;
+          bestChoice = chosen.slice();
+        }
+        if (curPts + remPts + remJ * 13 <= bestPts) return;
+        if (nodes >= MAX_NODES) return;
+        if ((nodes & 255) === 0 && performance.now() - startTime > 35) {
+          nodes = MAX_NODES;
+          return;
+        }
+
+        for (let i = idx; i < nCand; i++) {
+          const cand = candidates[i];
+          if (cand.jNeed > remJ) continue;
+          let ok = true;
+          for (let k = 0; k < cand.sub.length; k++) {
+            if (counts[cand.sub[k]] === 0) { ok = false; break; }
+          }
+          if (!ok) continue;
+
+          nodes++;
+          if (nodes > MAX_NODES) return;
+
+          let usedPts = 0;
+          for (let k = 0; k < cand.sub.length; k++) {
+            const s = cand.sub[k];
+            counts[s]--;
+            usedPts += slotVal[s];
+          }
+          chosen.push(cand);
+
+          dfs(i, curPts + cand.pts, remPts - usedPts, remJ - cand.jNeed);
+
+          chosen.pop();
+          for (let k = 0; k < cand.sub.length; k++) {
+            counts[cand.sub[k]]++;
+          }
+        }
+      }
+
+      dfs(0, 0, remActivePts, jokersAvail);
+
+      // Materialize actual tiles from the player's Spielbänkchen
+      const usedIdx = new Array(53).fill(0);
+      const meldsOut = [];
+      for (const cand of bestChoice) {
+        if (cand.type === 'group') {
+          const tiles = [];
+          for (const s of cand.sub) {
+            tiles.push(buckets[s][usedIdx[s]++]);
+          }
+          for (let j = 0; j < cand.jNeed; j++) {
+            tiles.push(buckets[52][usedIdx[52]++]);
+          }
+          meldsOut.push({ type: 'group', points: cand.pts, tiles });
+        } else {
+          const { c, start, end } = cand.meta;
+          const base = c * 13;
+          const subSet = new Set(cand.sub);
+          const tiles = [];
+          for (let v = start; v <= end; v++) {
+            const slot = base + (v - 1);
+            if (subSet.has(slot)) tiles.push(buckets[slot][usedIdx[slot]++]);
+            else tiles.push(buckets[52][usedIdx[52]++]);
+          }
+          meldsOut.push({ type: 'run', points: cand.pts, tiles, color: c, start, end });
+        }
+      }
+
+      // Merge adjacent same-color runs for clean display (e.g. 4-5-6 + 7-8-9 -> 4..9)
+      let merged = true;
+      while (merged) {
+        merged = false;
+        for (let i = 0; i < meldsOut.length && !merged; i++) {
+          if (meldsOut[i].type !== 'run') continue;
+          for (let j = 0; j < meldsOut.length; j++) {
+            if (i === j || meldsOut[j].type !== 'run') continue;
+            if (meldsOut[i].color === meldsOut[j].color && meldsOut[i].end + 1 === meldsOut[j].start) {
+              meldsOut[i].tiles = meldsOut[i].tiles.concat(meldsOut[j].tiles);
+              meldsOut[i].end = meldsOut[j].end;
+              meldsOut[i].points += meldsOut[j].points;
+              meldsOut.splice(j, 1);
+              merged = true;
+              break;
+            }
+          }
+        }
+      }
+
+      meldsOut.sort((a, b) => b.points - a.points);
+      return { points: bestPts, melds: meldsOut };
+    }
+
+    function getOpeningHint() {
+      if (!serverState || serverState.me.opened || getRequiredInitial() === 0) {
+        return { points: 0, melds: [] };
+      }
+      const rack = serverState.me.rack || [];
+      const key = rack.map(t => t.id).sort().join(',');
+      if (key !== cachedOpeningKey) {
+        cachedOpeningKey = key;
+        cachedOpeningResult = solveBestOpening(rack);
+      }
+      return cachedOpeningResult;
+    }
+
+    function selectHintMeld(meld) {
+      if (!serverState || !serverState.isMyTurn) {
+        showToast(`Erst wenn du dran bist (${serverState?.opponent?.name || 'Gegner'} ist noch am Zug)`);
+        return;
+      }
+      const rackIds = new Set(draftRack.map(t => t.id));
+      const availableIds = meld.tiles.map(t => t.id).filter(id => rackIds.has(id));
+      if (availableIds.length === 0) {
+        showToast('Diese Steine liegen schon auf dem Tisch');
+        return;
+      }
+      selected = availableIds.map(tileId => ({ source: 'rack', tileId }));
+      playSound('click');
+      vibrate(15);
+      showToast(`${availableIds.length} Steine markiert — tippe „+ Neue Reihe“`);
+      renderGame();
+    }
+
     /* ================= LOCAL LINK STORAGE ================= */
     function saveLocalGameInfo(info) {
       try {
@@ -1172,6 +1508,7 @@
         turnStartTableSigs = newState.table.map(m => meldSig(m));
         draftDirty = false;
         selected = [];
+        if (newState.me.opened) openingDrawerOpen = false;
       }
 
       if (becameMyTurn && lastAlertedVersion !== newState.version) {
@@ -1509,12 +1846,13 @@
     }
 
     /* ================= RENDERING ================= */
-    function createTileElement(tile, { inRack = false, selectedClass = '', showRackPip = false } = {}) {
+    function createTileElement(tile, { inRack = false, selectedClass = '', showRackPip = false, hintHighlight = false } = {}) {
       const el = document.createElement('div');
       el.className = `tile c-${tile.color}` +
         (inRack ? ' in-rack' : '') +
         (tile.joker ? ' is-joker' : '') +
         (selectedClass ? ` ${selectedClass}` : '') +
+        (hintHighlight ? ' hint-highlight' : '') +
         (inRack && newlyDrawnId === tile.id ? ' newly-drawn' : '');
       el.innerHTML = tile.joker
         ? JOKER_SVG
@@ -1556,7 +1894,37 @@
       const newZone = document.getElementById('newMeldDropzone');
       meldsWrap.innerHTML = '';
 
+      const openingHint = getOpeningHint();
+      const showOpeningHelper = serverState.status === 'playing' && !serverState.me.opened && reqInit > 0;
+      const canOpenNow = showOpeningHelper && openingHint.points >= reqInit;
+
       emptyEl.style.display = draftTable.length === 0 ? 'block' : 'none';
+      if (draftTable.length === 0) {
+        const titleEl = document.getElementById('tableEmptyTitle');
+        const descEl = document.getElementById('tableEmptyDesc');
+        if (!serverState.isMyTurn) {
+          titleEl.textContent = `⏳ Warte auf ${serverState.opponent.name}...`;
+          if (canOpenNow) {
+            descEl.innerHTML = `✨ Du hast bereits <b>${openingHint.points} Pkt.</b> auf dem Bänkchen — im nächsten Zug kannst du rauskommen!`;
+          } else if (showOpeningHelper && openingHint.points > 0) {
+            descEl.innerHTML = `Auf deinem Bänkchen sind aktuell max. <b>${openingHint.points} / ${reqInit} Pkt.</b> möglich (es fehlen noch <b>${reqInit - openingHint.points} Pkt.</b>).`;
+          } else if (showOpeningHelper) {
+            descEl.innerHTML = `Noch keine komplette Reihe auf deinem Bänkchen (<b>0 / ${reqInit} Pkt.</b>).`;
+          } else {
+            descEl.textContent = `Du bist dran, sobald ${serverState.opponent.name} gezogen oder gelegt hat.`;
+          }
+        } else {
+          titleEl.textContent = 'Du bist dran — der Tisch ist noch leer';
+          if (canOpenNow) {
+            descEl.innerHTML = `✨ <b>${reqInit}+ Erstauslage möglich</b> (bis zu ${openingHint.points} Pkt.)! Tippe unten Steine an → <b>„+ Neue Reihe“</b> oder auf <b>„💡 Kombi“</b>.`;
+          } else if (showOpeningHelper) {
+            const miss = reqInit - openingHint.points;
+            descEl.innerHTML = `Aktuell max. <b>${openingHint.points} / ${reqInit} Pkt.</b> (fehlen noch ${miss} Pkt.) — tippe unten auf <b>„🎴 Stein ziehen“</b>.`;
+          } else {
+            descEl.innerHTML = 'Tippe unten auf deinem Bänkchen auf Spielsteine und dann auf <b>„+ Neue Reihe“</b>.';
+          }
+        }
+      }
       const hasSel = selected.length > 0 && serverState.isMyTurn;
       newZone.classList.toggle('show', serverState.isMyTurn && (hasSel || draftTable.length > 0));
       newZone.classList.toggle('highlight', hasSel);
@@ -1605,6 +1973,57 @@
         });
         meldsWrap.appendChild(tray);
       });
+
+      // Opening Hint Bar (for 30+ Erstauslage)
+      const openingBar = document.getElementById('openingBar');
+      const openingStatus = document.getElementById('openingStatus');
+      const openingToggleBtn = document.getElementById('openingToggleBtn');
+      const openingDrawer = document.getElementById('openingDrawer');
+
+      openingBar.classList.toggle('show', showOpeningHelper);
+      openingBar.classList.toggle('ready', canOpenNow);
+
+      const hintedTileIds = new Set();
+      if (showOpeningHelper) {
+        if (canOpenNow) {
+          openingStatus.textContent = `✨ Rauskommen möglich! (bis zu ${openingHint.points} Pkt.)`;
+        } else if (openingHint.points > 0) {
+          openingStatus.textContent = `🔒 Erstauslage: max. ${openingHint.points} / ${reqInit} Pkt. · noch ${reqInit - openingHint.points} fehlen`;
+        } else {
+          openingStatus.textContent = `🔒 Erstauslage: 0 / ${reqInit} Pkt. · noch keine gültige Reihe`;
+        }
+
+        const hasMelds = openingHint.melds.length > 0;
+        openingToggleBtn.style.display = hasMelds ? 'inline-block' : 'none';
+        if (!hasMelds) openingDrawerOpen = false;
+        openingToggleBtn.textContent = openingDrawerOpen
+          ? '✕ Ausblenden'
+          : (canOpenNow ? '💡 Kombi' : '💡 Zeigen');
+
+        openingDrawer.classList.toggle('open', openingDrawerOpen && hasMelds);
+        openingDrawer.innerHTML = '';
+        if (openingDrawerOpen && hasMelds) {
+          openingHint.melds.forEach(m => {
+            m.tiles.forEach(t => hintedTileIds.add(t.id));
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'hint-meld-chip' + (serverState.isMyTurn ? ' clickable' : '');
+            chip.title = serverState.isMyTurn ? 'Antippen zum Markieren' : 'Mögliche Reihe auf deinem Bänkchen';
+            m.tiles.forEach(t => {
+              const span = document.createElement('span');
+              span.className = `hm-tile c-${t.color}`;
+              span.innerHTML = t.joker ? JOKER_SVG : String(t.number);
+              chip.appendChild(span);
+            });
+            const ptsEl = document.createElement('span');
+            ptsEl.className = 'hm-pts';
+            ptsEl.textContent = `${m.points}`;
+            chip.appendChild(ptsEl);
+            chip.addEventListener('click', () => selectHintMeld(m));
+            openingDrawer.appendChild(chip);
+          });
+        }
+      }
 
       // Selection Context Bar
       const selBar = document.getElementById('selBar');
@@ -1688,7 +2107,8 @@
       draftRack.forEach(tile => {
         const tEl = createTileElement(tile, {
           inRack: true,
-          selectedClass: isSelected(tile.id) ? 'selected' : ''
+          selectedClass: isSelected(tile.id) ? 'selected' : '',
+          hintHighlight: openingDrawerOpen && hintedTileIds.has(tile.id) && !isSelected(tile.id)
         });
         tEl.addEventListener('click', () => toggleSelectRackTile(tile.id));
         rackWrap.appendChild(tEl);
@@ -1725,9 +2145,9 @@
         document.getElementById('resumeBtn').href = last.myUrl;
       }
 
-      document.getElementById('opt40Switch').addEventListener('click', (e) => {
-        opt40 = !opt40;
-        e.currentTarget.classList.toggle('on', opt40);
+      document.getElementById('opt30Switch').addEventListener('click', (e) => {
+        opt30 = !opt30;
+        e.currentTarget.classList.toggle('on', opt30);
       });
       document.getElementById('optTimerSwitch').addEventListener('click', (e) => {
         optTimer = !optTimer;
@@ -1747,7 +2167,7 @@
             body: JSON.stringify({
               player0Name: document.getElementById('p0Name').value,
               player1Name: document.getElementById('p1Name').value,
-              initialPoints: opt40 ? 40 : 0,
+              initialPoints: opt30 ? 30 : 0,
               timerSeconds: optTimer ? 60 : 0
             })
           });
@@ -1798,6 +2218,11 @@
       document.getElementById('screen-lobby').classList.remove('active');
       document.getElementById('screen-game').classList.add('active');
 
+      document.getElementById('openingToggleBtn').addEventListener('click', () => {
+        openingDrawerOpen = !openingDrawerOpen;
+        playSound('click');
+        renderGame();
+      });
       document.getElementById('newMeldDropzone').addEventListener('click', dropSelectionIntoNewMeld);
       document.getElementById('selNewMeldBtn').addEventListener('click', dropSelectionIntoNewMeld);
       document.getElementById('selSplitBtn').addEventListener('click', splitSelectedMeld);

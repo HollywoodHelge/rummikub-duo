@@ -9,7 +9,7 @@ export default async function handler(req, res) {
     const body = readBody(req);
     const initialPoints = typeof body.initialPoints === 'number'
       ? Math.max(0, body.initialPoints)
-      : (body.requireInitial40 === false ? 0 : DEFAULT_INITIAL_POINTS);
+      : (body.requireInitial30 === false ? 0 : DEFAULT_INITIAL_POINTS);
 
     const game = createNewGame({
       player0Name: body.player0Name,

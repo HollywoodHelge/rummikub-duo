@@ -1,4 +1,4 @@
-import { getPlayerIndex, createNewGame, sanitizeForPlayer, getRequiredInitialPoints } from '../lib/engine.js';
+import { getPlayerIndex, createNewGame, sanitizeForPlayer, getRequiredInitialPoints, DEFAULT_INITIAL_POINTS } from '../lib/engine.js';
 import { getGame, saveGame, withGameLock, readBody, sendError } from '../lib/redis.js';
 
 export default async function handler(req, res) {
@@ -24,7 +24,7 @@ export default async function handler(req, res) {
       const freshGame = createNewGame({
         player0Name: oldGame.players[0].name,
         player1Name: oldGame.players[1].name,
-        initialPoints: getRequiredInitialPoints(oldGame.options),
+        initialPoints: getRequiredInitialPoints(oldGame.options) > 0 ? DEFAULT_INITIAL_POINTS : 0,
         timerSeconds: oldGame.options?.timerSeconds || 0,
         existingId: oldGame.id,
         existingTokens: [oldGame.players[0].token, oldGame.players[1].token],
