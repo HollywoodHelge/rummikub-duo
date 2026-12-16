@@ -61,15 +61,16 @@
       --tray-bg: rgba(14, 10, 28, 0.44);
       --tray-valid-border: rgba(245, 185, 66, 0.38);
 
-      /* Porcelain Rummikub Tiles */
-      --tile-bg: linear-gradient(180deg, #FFFDF9 0%, #F7F1E5 100%);
-      --tile-dimple: radial-gradient(circle at 50% 46%, rgba(210, 192, 165, 0.22) 0%, transparent 62%);
-      --tile-lip: #CFC2AE;
-      --tile-border: #EBE1D1;
-      --c-red: #DC2626;
-      --c-blue: #2563EB;
-      --c-amber: #D97706;
-      --c-black: #18181B;
+      /* Bespoke Art-Deco Porcelain & Brass-Inlay Tiles */
+      --tile-bg: linear-gradient(175deg, #FFFDF8 0%, #F8F0E3 58%, #EDE0CC 100%);
+      --tile-dimple: radial-gradient(ellipse at 50% 45%, rgba(196, 173, 138, 0.22) 0%, rgba(196, 173, 138, 0.05) 54%, transparent 70%);
+      --tile-lip: #C7B69D;
+      --tile-border: #E8DBC7;
+      --tile-frame: rgba(180, 148, 102, 0.34);
+      --c-red: #C81E3A;
+      --c-blue: #1D4ED8;
+      --c-amber: #C76508;
+      --c-black: #1B1826;
 
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -201,23 +202,29 @@
     }
 
     .deco-tile {
-      width: 36px;
-      height: 48px;
+      width: 38px;
+      height: 52px;
       border-radius: 8px;
-      background: var(--tile-bg);
-      box-shadow: 0 3.5px 0 var(--tile-lip), 0 8px 18px rgba(0,0,0,0.28);
+      background: linear-gradient(180deg, #FFFDF9 0%, #F7EFE2 100%);
+      box-shadow: 0 3px 0 #C4B399, 0 8px 16px rgba(0,0,0,0.28);
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 19px;
+      font-size: 21px;
       padding: 3px;
-      border: 1px solid var(--tile-border);
+      border: 1px solid #DFD2BE;
+    }
+    .deco-tile.deco-joker {
+      background: linear-gradient(170deg, #272036 0%, #14101E 100%);
+      border-color: rgba(235, 195, 118, 0.55);
+      box-shadow: 0 3px 0 #09070F, 0 8px 18px rgba(0,0,0,0.42);
+      color: #F5D08A !important;
     }
     .deco-tile:nth-child(1) { transform: rotate(-4deg); }
     .deco-tile:nth-child(2) { transform: translateY(-3px) rotate(-1deg); }
     .deco-tile:nth-child(3) { transform: translateY(-2px) rotate(2deg); }
-    .deco-tile:nth-child(4) { transform: rotate(5deg); }
-    .deco-tile .joker-svg { width: 27px; height: 31px; }
+    .deco-tile:nth-child(4) { transform: rotate(4deg); }
+    .deco-tile .joker-svg { width: 26px; height: 34px; }
 
     .lobby-header h1 {
       margin: 0;
@@ -812,76 +819,116 @@
     .table-area.compact-mode .tile:not(.in-rack) .t-dot { width: 4px; height: 4px; margin-top: 2px; }
     .table-area.compact-mode .tile:not(.in-rack).is-joker .joker-svg { width: 24px; height: 28px; }
 
-    /* TACTILE PRESS-MOLDED CERAMIC RUMMIKUB TILES */
+    /* CRISP ARCHITECTURAL RUMMIKUB TILES */
     .tile {
-      width: 37px;
-      height: 51px;
+      width: 38px;
+      height: 52px;
       border-radius: 8px;
-      background: var(--tile-dimple), var(--tile-bg);
-      border: 1px solid var(--tile-border);
-      box-shadow: 0 3.5px 0 var(--tile-lip), 0 5px 10px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255,255,255,0.9);
+      background: linear-gradient(180deg, #FFFDF9 0%, #F7EFE2 100%);
+      border: 1px solid #DFD2BE;
+      box-shadow:
+        0 3px 0 #C4B399,
+        0 5px 10px rgba(0, 0, 0, 0.28);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       position: relative;
       cursor: pointer;
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, outline 0.12s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, outline 0.12s ease;
       flex-shrink: 0;
     }
 
     /* Adaptive rack tile sizes for maximum mobile thumb comfort */
-    .tile.in-rack { width: 44px; height: 60px; border-radius: 9px; }
-    .rack-tiles.density-med .tile.in-rack { width: 40px; height: 55px; }
+    .tile.in-rack { width: 45px; height: 61px; border-radius: 9px; }
+    .rack-tiles.density-med .tile.in-rack { width: 40px; height: 55px; border-radius: 8px; }
     .rack-tiles.density-high .tile.in-rack { width: 36px; height: 50px; border-radius: 7px; }
 
+    .tile .t-mini {
+      position: absolute;
+      top: 4px;
+      left: 5px;
+      font-size: 8px;
+      font-weight: 800;
+      line-height: 1;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    .tile.in-rack .t-mini { font-size: 9px; top: 5px; left: 6px; }
+    .rack-tiles.density-high .tile.in-rack .t-mini,
+    .table-area.compact-mode .tile:not(.in-rack) .t-mini { display: none; }
+
     .tile .t-num {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 900;
       line-height: 1;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.03em;
     }
-    .tile.in-rack .t-num { font-size: 23px; }
+    .tile.in-rack .t-num { font-size: 24px; }
     .rack-tiles.density-med .tile.in-rack .t-num { font-size: 21px; }
     .rack-tiles.density-high .tile.in-rack .t-num { font-size: 19px; }
 
-    .tile .t-dot {
-      width: 5.5px;
-      height: 5.5px;
-      border-radius: 50%;
-      margin-top: 3px;
+    /* Clean subtle suit-marker bar below number */
+    .tile .t-orn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 4px;
       opacity: 0.78;
     }
+    .tile .t-gem {
+      width: 5px;
+      height: 5px;
+      background: currentColor;
+      transform: rotate(45deg);
+      border-radius: 1px;
+      display: block;
+    }
+    .tile.in-rack .t-gem { width: 5.5px; height: 5.5px; margin-top: 1px; }
+    .table-area.compact-mode .tile:not(.in-rack) .t-gem { width: 4px; height: 4px; margin-top: 0; }
 
     .tile.c-red { color: var(--c-red); }
-    .tile.c-red .t-dot { background: var(--c-red); }
     .tile.c-blue { color: var(--c-blue); }
-    .tile.c-blue .t-dot { background: var(--c-blue); }
     .tile.c-amber { color: var(--c-amber); }
-    .tile.c-amber .t-dot { background: var(--c-amber); }
     .tile.c-black { color: var(--c-black); }
-    .tile.c-black .t-dot { background: var(--c-black); }
 
+    /* CLEAN OBSIDIAN & GOLD-FOIL JOKERS (zero face/hat clutter) */
     .tile.is-joker {
-      padding: 3px 2px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #FDF2DA 100%);
-      border-color: #E8C987;
+      padding: 3px;
+      color: #F5D08A;
+      border-color: rgba(235, 195, 118, 0.55);
     }
-    .tile.is-joker .joker-svg { width: 30px; height: 35px; display: block; }
-    .tile.in-rack.is-joker .joker-svg { width: 35px; height: 41px; }
-    .rack-tiles.density-med .tile.in-rack.is-joker .joker-svg { width: 32px; height: 37px; }
-    .rack-tiles.density-high .tile.in-rack.is-joker .joker-svg { width: 29px; height: 34px; }
+    .tile.is-joker.c-black {
+      background: linear-gradient(170deg, #272036 0%, #14101E 100%);
+      box-shadow: 0 3px 0 #09070F, 0 6px 12px rgba(0, 0, 0, 0.42);
+    }
+    .tile.is-joker.c-red {
+      background: linear-gradient(170deg, #5C1325 0%, #2B0710 100%);
+      box-shadow: 0 3px 0 #160207, 0 6px 12px rgba(0, 0, 0, 0.42);
+    }
+    .tile.is-joker .joker-svg {
+      width: 28px;
+      height: 36px;
+      display: block;
+    }
+    .tile.in-rack.is-joker .joker-svg { width: 34px; height: 42px; }
+    .rack-tiles.density-med .tile.in-rack.is-joker .joker-svg { width: 30px; height: 38px; }
+    .rack-tiles.density-high .tile.in-rack.is-joker .joker-svg { width: 27px; height: 34px; }
+    .table-area.compact-mode .tile:not(.in-rack).is-joker .joker-svg { width: 22px; height: 28px; }
 
     .tile.selected {
-      transform: translateY(-9px) scale(1.05);
+      transform: translateY(-8px);
       outline: 2.5px solid var(--accent);
-      box-shadow: 0 5px 0 var(--tile-lip), 0 12px 22px rgba(255, 107, 74, 0.48);
+      box-shadow: 0 5px 0 #C4B399, 0 11px 20px rgba(255, 107, 74, 0.45);
       z-index: 6;
     }
+    .tile.is-joker.selected {
+      box-shadow: 0 5px 0 #09070F, 0 11px 20px rgba(245, 185, 66, 0.45);
+    }
     .tile.selected-table {
-      transform: translateY(-6px) scale(1.04);
+      transform: translateY(-6px);
       outline: 2.5px solid var(--gold);
-      box-shadow: 0 5px 0 var(--tile-lip), 0 10px 18px rgba(245, 185, 66, 0.5);
+      box-shadow: 0 5px 0 #C4B399, 0 10px 18px rgba(245, 185, 66, 0.48);
       z-index: 6;
     }
     .tile.newly-drawn {
@@ -889,23 +936,24 @@
       animation: pulseGold 1.4s ease 2;
     }
     .tile.hint-highlight {
-      box-shadow: 0 3.5px 0 var(--tile-lip), 0 0 0 2.5px var(--gold);
+      box-shadow: 0 3px 0 #C4B399, 0 0 0 2.5px var(--gold);
     }
 
     @keyframes pulseGold {
-      0%, 100% { box-shadow: 0 3.5px 0 var(--tile-lip), 0 0 0 0 rgba(245, 185, 66, 0.75); }
-      50% { box-shadow: 0 3.5px 0 var(--tile-lip), 0 0 0 9px rgba(245, 185, 66, 0); }
+      0%, 100% { box-shadow: 0 3px 0 #C4B399, 0 0 0 0 rgba(245, 185, 66, 0.75); }
+      50% { box-shadow: 0 3px 0 #C4B399, 0 0 0 9px rgba(245, 185, 66, 0); }
     }
 
     .tile .from-rack-pip {
       position: absolute;
-      top: 3px;
-      right: 3px;
-      width: 6.5px;
-      height: 6.5px;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 0 1.5px #FFFDF9;
+      z-index: 2;
     }
 
     /* OPENING HINT BAR (compact & collapsible) */
@@ -981,7 +1029,9 @@
     .hm-tile.c-blue { color: var(--c-blue); }
     .hm-tile.c-amber { color: var(--c-amber); }
     .hm-tile.c-black { color: var(--c-black); }
-    .hm-tile .joker-svg { width: 15px; height: 17px; display: block; }
+    .hm-tile.is-joker-chip { background: #1E172C; color: #F5D08A; border: 1px solid rgba(245, 208, 138, 0.5); }
+    .hm-tile.is-joker-chip.c-red { background: #4B0F1F; }
+    .hm-tile .joker-svg { width: 14px; height: 18px; display: block; }
     .hm-pts { font-size: 10.5px; font-weight: 800; color: #FDE68A; margin-left: 2px; }
 
     /* UNIFIED SMART THUMB ACTION DOCK (single clean row!) */
@@ -1291,6 +1341,14 @@
 
       <div class="toggle-row">
         <div class="toggle-info">
+          <strong>🔔 Push-Alarm bei Zugwechsel</strong>
+          <span id="pushStatusHint">Nur wenn Seite im Hintergrund / geschlossen ist</span>
+        </div>
+        <button class="switch" id="menuPushSwitch" type="button" aria-label="Push-Alarm"></button>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
           <strong>Spiel-Töne</strong>
           <span>Klick- und Zug-Signal aktivieren</span>
         </div>
@@ -1325,7 +1383,7 @@
           <div class="deco-tile" style="color:#DC2626">7</div>
           <div class="deco-tile" style="color:#2563EB">7</div>
           <div class="deco-tile" style="color:#D97706">7</div>
-          <div class="deco-tile" style="color:#DC2626" id="lobbyJokerDeco"></div>
+          <div class="deco-tile deco-joker" id="lobbyJokerDeco"></div>
         </div>
         <h1>Rummikub Duo</h1>
       </div>
@@ -1583,7 +1641,7 @@
     const COLOR_NAMES = { red: 'Rot', blue: 'Blau', amber: 'Gelb', black: 'Schwarz' };
     const LOCAL_LINKS_KEY = 'rummikub_duo_links_v1';
     const THEME_STORAGE_KEY = 'rummikub_duo_theme_v7';
-    const JOKER_SVG = `<svg class="joker-svg" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 17 C6 9, 12 4, 15 11 C17 5, 23 5, 25 11 C28 4, 34 9, 31 17 Z" fill="currentColor"/><circle cx="8" cy="11" r="2.2" fill="currentColor"/><circle cx="20" cy="4.2" r="2.3" fill="currentColor"/><circle cx="32" cy="11" r="2.2" fill="currentColor"/><path d="M9.5 17 Q20 14.5 30.5 17" stroke="#FFFDF7" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="27.5" r="11" stroke="currentColor" stroke-width="2.4" fill="#FFFDF7"/><path d="M14.2 25.5 Q16 22.8 17.8 25.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"/><path d="M22.2 25.5 Q24 22.8 25.8 25.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"/><circle cx="13.5" cy="28.6" r="1.5" fill="currentColor" opacity="0.28"/><circle cx="26.5" cy="28.6" r="1.5" fill="currentColor" opacity="0.28"/><path d="M13.8 29.8 Q20 36.2 26.2 29.8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M15.4 31.2 Q20 34.4 24.6 31.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.45" fill="none"/></svg>`;
+    const JOKER_SVG = `<svg class="joker-svg" viewBox="0 0 40 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 7.5L31.5 24L20 40.5L8.5 24Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" opacity="0.88"/><path d="M20 12.5L27.5 24L20 35.5L12.5 24Z" stroke="currentColor" stroke-width="0.95" stroke-linejoin="round" opacity="0.38"/><path d="M20 15.8L22.2 21.8L28.2 24L22.2 26.2L20 32.2L17.8 26.2L11.8 24L17.8 21.8Z" fill="currentColor"/><circle cx="20" cy="24" r="1.4" fill="#151120" opacity="0.85"/></svg>`;
 
     const THEME_META_COLORS = {
       midnight: '#151026',
@@ -2298,11 +2356,14 @@
       renderGame();
     }
 
-    function toggleSelectTableTile(meldIdx, tileId) {
+        function toggleSelectTableTile(meldIdx, tileId) {
       if (!serverState || !serverState.isMyTurn) return;
 
-      const pickingFromSameMeld = selected.length > 0 && selected.every(s => s.source === 'table' && s.meldIdx === meldIdx);
-      if (selected.length > 0 && !isSelected(tileId) && !pickingFromSameMeld) {
+      const hasAnySelected = selected.length > 0;
+      const alreadyPickingFromThisMeld = hasAnySelected && selected.every(s => s.source === 'table' && s.meldIdx === meldIdx);
+
+      // If selection exists from rack or from a DIFFERENT meld, tapping this meld immediately appends/inserts into it!
+      if (hasAnySelected && !alreadyPickingFromThisMeld) {
         dropSelectionIntoMeld(meldIdx);
         return;
       }
@@ -2315,8 +2376,11 @@
       }
 
       const idx = selected.findIndex(s => s.tileId === tileId);
-      if (idx !== -1) selected.splice(idx, 1);
-      else selected.push({ source: 'table', tileId, meldIdx });
+      if (idx !== -1) {
+        selected.splice(idx, 1);
+      } else {
+        selected.push({ source: 'table', tileId, meldIdx });
+      }
       playSound('click');
       vibrate(10);
       renderGame();
@@ -2362,6 +2426,35 @@
       renderGame();
     }
 
+        function smartMergeIntoMeld(existingMeld, pickedTiles) {
+      const combined = [...existingMeld, ...pickedTiles];
+      const directCheck = validateMeld(combined);
+      if (directCheck.valid) return directCheck.ordered;
+
+      // If existing meld is a run (same color), try placing picked tiles in numerical order before/after/between
+      const normals = combined.filter(t => !t.joker);
+      const jokers = combined.filter(t => t.joker);
+      const opts = getOpts();
+      if (normals.length >= 2 && normals.every(t => t.color === normals[0].color)) {
+        const sortedByNum = [...normals].sort((a, b) => a.number - b.number);
+        const candidateOrdered = [...sortedByNum, ...jokers];
+        const runCheck = validateMeld(candidateOrdered, opts);
+        if (runCheck.valid) return runCheck.ordered;
+
+        // Also check wrap-around ordering (e.g. 12, 13, 1, 2) if enabled
+        if (opts.wrapAround) {
+          for (let shift = 0; shift < sortedByNum.length; shift++) {
+            const rotated = [...sortedByNum.slice(shift), ...sortedByNum.slice(0, shift), ...jokers];
+            const rotCheck = validateMeld(rotated, opts);
+            if (rotCheck.valid) return rotCheck.ordered;
+          }
+        }
+      }
+
+      // If existing meld is a group, try keeping existing order + new tiles cleanly
+      return combined;
+    }
+
     function dropSelectionIntoMeld(targetMeldIdx) {
       if (selected.length === 0) return;
       const targetRef = draftTable[targetMeldIdx];
@@ -2378,7 +2471,7 @@
       const picked = extractSelectedTiles();
       const updatedIdx = draftTable.indexOf(targetRef);
       if (updatedIdx !== -1) {
-        draftTable[updatedIdx] = autoArrangeIfValid([...draftTable[updatedIdx], ...picked]);
+        draftTable[updatedIdx] = smartMergeIntoMeld(draftTable[updatedIdx], picked);
       } else {
         draftTable.push(autoArrangeIfValid(picked));
       }
@@ -2690,6 +2783,137 @@
       document.getElementById('shareModal').classList.add('open');
     }
 
+    /* ================= WEB PUSH (BACKGROUND / CLOSED TAB ONLY) ================= */
+    let swRegistration = null;
+    let pushSubscribed = false;
+    let pushToggling = false;
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = atob(base64);
+      const output = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; i++) output[i] = rawData.charCodeAt(i);
+      return output;
+    }
+
+    async function registerServiceWorkerSafe() {
+      if (!('serviceWorker' in navigator)) return null;
+      try {
+        swRegistration = await navigator.serviceWorker.register('/sw.js');
+        return swRegistration;
+      } catch {
+        return null;
+      }
+    }
+
+    async function refreshPushUiState() {
+      const sw = document.getElementById('menuPushSwitch');
+      const hint = document.getElementById('pushStatusHint');
+      if (!sw || !hint) return;
+
+      if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+        sw.classList.remove('on');
+        hint.textContent = 'Auf diesem Geraet/Browser nicht unterstuetzt';
+        return;
+      }
+
+      const reg = swRegistration || await registerServiceWorkerSafe();
+      if (reg && reg.pushManager) {
+        try {
+          const existing = await reg.pushManager.getSubscription();
+          pushSubscribed = Boolean(existing && Notification.permission === 'granted');
+        } catch {
+          pushSubscribed = false;
+        }
+      }
+      sw.classList.toggle('on', pushSubscribed);
+      if (Notification.permission === 'denied') {
+        hint.textContent = 'Vom Browser blockiert — in Browser-Einstellungen erlauben';
+      } else {
+        hint.textContent = pushSubscribed
+          ? 'Aktiv · meldet nur, wenn Seite nicht offen ist'
+          : 'Nur wenn Seite im Hintergrund / geschlossen ist';
+      }
+    }
+
+    async function togglePushSubscription() {
+      if (pushToggling || !gameId || !token) return;
+      if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+        showToast('Web Push wird von diesem Browser nicht unterstuetzt');
+        return;
+      }
+
+      pushToggling = true;
+      try {
+        const reg = swRegistration || await registerServiceWorkerSafe();
+        if (!reg || !reg.pushManager) {
+          showToast('Service Worker konnte nicht geladen werden');
+          return;
+        }
+
+        if (pushSubscribed) {
+          const sub = await reg.pushManager.getSubscription();
+          if (sub) await sub.unsubscribe().catch(() => {});
+          await fetch('/api/push', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ gameId, token, unsubscribe: true })
+          }).catch(() => {});
+          pushSubscribed = false;
+          showToast('Push-Alarm deaktiviert');
+          await refreshPushUiState();
+          return;
+        }
+
+        let perm = Notification.permission;
+        if (perm === 'default') {
+          perm = await Notification.requestPermission();
+        }
+        if (perm !== 'granted') {
+          showToast('Benachrichtigungen wurden nicht erlaubt');
+          await refreshPushUiState();
+          return;
+        }
+
+        const cfgRes = await fetch('/api/push', { cache: 'no-store' });
+        const cfgData = await cfgRes.json().catch(() => ({}));
+        if (!cfgRes.ok || !cfgData.configured || !cfgData.publicKey) {
+          showToast('VAPID-Keys sind in Vercel noch nicht gesetzt');
+          await refreshPushUiState();
+          return;
+        }
+
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(cfgData.publicKey)
+          });
+        }
+
+        const subJson = sub.toJSON ? sub.toJSON() : JSON.parse(JSON.stringify(sub));
+        const saveRes = await fetch('/api/push', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ gameId, token, subscription: subJson })
+        });
+        const saveData = await saveRes.json().catch(() => ({}));
+        if (!saveRes.ok) {
+          showToast(saveData.error || 'Push konnte nicht gespeichert werden');
+          return;
+        }
+
+        pushSubscribed = true;
+        showToast('Push-Alarm aktiv 🔔 (nur bei inaktiver Seite)');
+        await refreshPushUiState();
+      } catch (err) {
+        showToast('Push-Aktivierung fehlgeschlagen');
+      } finally {
+        pushToggling = false;
+      }
+    }
+
     /* ================= RENDERING ================= */
     function createTileElement(tile, { inRack = false, selectedClass = '', showRackPip = false, hintHighlight = false } = {}) {
       const el = document.createElement('div');
@@ -2699,7 +2923,9 @@
         (selectedClass ? ` ${selectedClass}` : '') +
         (hintHighlight ? ' hint-highlight' : '') +
         (inRack && newlyDrawnId === tile.id ? ' newly-drawn' : '');
-      el.innerHTML = tile.joker ? JOKER_SVG : `<span class="t-num">${tile.number}</span><span class="t-dot"></span>`;
+      el.innerHTML = tile.joker
+        ? JOKER_SVG
+        : `<span class="t-mini">${tile.number}</span><span class="t-num">${tile.number}</span><span class="t-orn"><span class="t-gem"></span></span>`;
       if (showRackPip) {
         const pip = document.createElement('span');
         pip.className = 'from-rack-pip';
@@ -2878,7 +3104,7 @@
             chip.className = 'hint-meld-chip';
             m.tiles.forEach(t => {
               const span = document.createElement('span');
-              span.className = `hm-tile c-${t.color}`;
+              span.className = `hm-tile c-${t.color}` + (t.joker ? ' is-joker-chip' : '');
               span.innerHTML = t.joker ? JOKER_SVG : String(t.number);
               chip.appendChild(span);
             });
@@ -2922,7 +3148,7 @@
 
         if (hasSel) {
           selNewMeldBtn.style.display = 'flex';
-          selNewMeldBtn.textContent = `+ Neue Reihe (${selected.length})`;
+          selNewMeldBtn.textContent = `+ Reihe (${selected.length})`;
           let canSplit = false;
           if (selected.length === 1 && selected[0].source === 'table') {
             const m = draftTable[selected[0].meldIdx];
@@ -2932,15 +3158,24 @@
           if (canSplit) selSplitBtn.style.display = 'flex';
           if (canReturnRack) selToRackBtn.style.display = 'flex';
           selClearBtn.style.display = 'flex';
-        } else if (!draftDirty) {
+        }
+
+        if (!hasSel && !draftDirty) {
           drawBtn.style.display = 'flex';
+          drawBtn.style.flex = '1';
           drawBtn.disabled = submitting;
           drawBtn.textContent = serverState.poolCount > 0 ? '🎴 Spielstein ziehen' : '⏭ Passen (Vorrat leer)';
-        } else {
+        } else if (draftDirty) {
           resetTurnBtn.style.display = 'flex';
           resetTurnBtn.disabled = submitting;
           undoStepBtn.style.display = 'flex';
           undoStepBtn.disabled = submitting || draftHistory.length === 0;
+          if (serverState.poolCount > 0) {
+            drawBtn.style.display = 'flex';
+            drawBtn.disabled = submitting;
+            drawBtn.style.flex = '0 0 auto';
+            drawBtn.textContent = '🎴 Ziehen';
+          }
           commitBtn.style.display = 'flex';
           const evalRes = evaluateDraftTurn();
           commitBtn.disabled = submitting || !evalRes.canCommit;
@@ -3263,8 +3498,10 @@
         clearArmedButtons();
         document.getElementById('menuRulesSummary').innerHTML = buildRulesSummaryText(getOpts());
         document.getElementById('menuSoundSwitch').classList.toggle('on', soundEnabled);
+        refreshPushUiState();
         document.getElementById('menuModal').classList.add('open');
       });
+      document.getElementById('menuPushSwitch').addEventListener('click', togglePushSubscription);
       document.getElementById('menuCloseBtn').addEventListener('click', () => {
         clearArmedButtons();
         document.getElementById('menuModal').classList.remove('open');
@@ -3309,6 +3546,7 @@
     }
 
     initTheme();
+    registerServiceWorkerSafe();
     const params = new URLSearchParams(window.location.search);
     gameId = params.get('g');
     token = params.get('p');

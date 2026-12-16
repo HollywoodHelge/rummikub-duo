@@ -1,5 +1,6 @@
 import { getPlayerIndex, applyDrawOrPass, sanitizeForPlayer } from '../lib/engine.js';
 import { getGame, saveGame, withGameLock, readBody, sendError } from '../lib/redis.js';
+import { notifyTurnChange } from '../lib/push.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -30,6 +31,9 @@ export default async function handler(req, res) {
         return { status: 400, body: { error: applied.error } };
       }
 
+      if (applied.game.status === 'playing' && applied.game.turn !== idx) {
+        await notifyTurnChange(applied.game, applied.game.turn, { actionText: applied.game.lastAction });
+      }
       await saveGame(applied.game);
       return {
         status: 200,
