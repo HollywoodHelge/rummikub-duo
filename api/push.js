@@ -1,6 +1,6 @@
 import { getPlayerIndex } from '../lib/engine.js';
 import { getGame, saveGame, withGameLock, readBody, sendError } from '../lib/redis.js';
-import { getVapidConfig } from '../lib/push.js';
+import { getVapidConfig, sendPushToSubscription, buildPlayerPushUrl } from '../lib/push.js';
 
 export default async function handler(req, res) {
   if (req.method === 'GET') {
@@ -16,7 +16,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { gameId, token, subscription, unsubscribe } = readBody(req);
+    const { gameId, token, subscription, unsubscribe, test } = readBody(req);
     if (!gameId || !token) {
       return res.status(400).json({ error: 'Spiel-ID oder Token fehlt.' });
     }
@@ -38,6 +38,29 @@ export default async function handler(req, res) {
 
       if (!Array.isArray(game.pushSubscriptions)) {
         game.pushSubscriptions = [null, null];
+      }
+
+      if (test) {
+        const sub = game.pushSubscriptions[idx];
+        if (!sub) {
+          return { status: 400, body: { error: 'Push ist für dieses Spiel noch nicht aktiviert.' } };
+        }
+        const pushRes = await sendPushToSubscription(sub, {
+          title: 'Rummikub Duo · Test',
+          body: `Push funktioniert, ${game.players[idx].name}! Du bekommst ab jetzt Bescheid, wenn du dran bist.`,
+          tag: 'rummikub-test-' + game.id,
+          url: buildPlayerPushUrl(game, idx),
+          forceShow: true
+        });
+        if (pushRes.expired) {
+          game.pushSubscriptions[idx] = null;
+          await saveGame(game);
+          return { status: 410, body: { error: 'Push-Abo war abgelaufen — bitte Schalter kurz aus- und wieder einschalten.' } };
+        }
+        if (!pushRes.sent) {
+          return { status: 502, body: { error: `Push-Zustellung fehlgeschlagen (${pushRes.status || pushRes.reason || 'Fehler'}).` } };
+        }
+        return { status: 200, body: { sent: true } };
       }
 
       if (unsubscribe) {

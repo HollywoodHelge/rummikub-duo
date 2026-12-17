@@ -52,6 +52,9 @@ export default async function handler(req, res) {
           existingScoreboard: ensureScoreboard(oldGame)
         });
         freshGame.version = (oldGame.version || 1) + 1;
+        freshGame.pushSubscriptions = Array.isArray(oldGame.pushSubscriptions)
+          ? [...oldGame.pushSubscriptions]
+          : [null, null];
         freshGame.lastAction = `🔄 ${actorName} hat Runde ${currentRound} neu gemischt.`;
         await saveGame(freshGame);
         return { status: 200, body: sanitizeForPlayer(freshGame, idx) };
@@ -69,6 +72,9 @@ export default async function handler(req, res) {
           existingScoreboard: createEmptyScoreboard()
         });
         freshGame.version = (oldGame.version || 1) + 1;
+        freshGame.pushSubscriptions = Array.isArray(oldGame.pushSubscriptions)
+          ? [...oldGame.pushSubscriptions]
+          : [null, null];
         freshGame.lastAction = `🧹 ${actorName} hat Spielstand & Match auf 0 gesetzt.`;
         await saveGame(freshGame);
         return { status: 200, body: sanitizeForPlayer(freshGame, idx) };

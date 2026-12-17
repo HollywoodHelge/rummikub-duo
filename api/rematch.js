@@ -7,6 +7,7 @@ import {
   sanitizeForPlayer
 } from '../lib/engine.js';
 import { getGame, saveGame, withGameLock, readBody, sendError } from '../lib/redis.js';
+import { notifyTurnChange } from '../lib/push.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -49,10 +50,16 @@ export default async function handler(req, res) {
         existingScoreboard: nextScoreboard
       });
       freshGame.version = (oldGame.version || 1) + 1;
+      freshGame.pushSubscriptions = Array.isArray(oldGame.pushSubscriptions)
+        ? [...oldGame.pushSubscriptions]
+        : [null, null];
       if (matchFinished) {
         freshGame.lastAction = `🏆 Neues ${opts.targetScore}-Match gestartet — ${freshGame.players[nextStarter].name} beginnt!`;
       }
 
+      if (freshGame.turn !== idx) {
+        await notifyTurnChange(freshGame, freshGame.turn, { actionText: freshGame.lastAction });
+      }
       await saveGame(freshGame);
       return { status: 200, body: sanitizeForPlayer(freshGame, idx) };
     });

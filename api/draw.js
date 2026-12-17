@@ -33,6 +33,8 @@ export default async function handler(req, res) {
 
       if (applied.game.status === 'playing' && applied.game.turn !== idx) {
         await notifyTurnChange(applied.game, applied.game.turn, { actionText: applied.game.lastAction });
+      } else if (applied.game.status === 'finished') {
+        await notifyTurnChange(applied.game, 1 - idx, { actionText: applied.game.lastAction, roundFinished: true });
       }
       await saveGame(applied.game);
       return {

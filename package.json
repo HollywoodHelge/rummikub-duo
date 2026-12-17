@@ -1,6 +1,6 @@
 {
   "name": "rummikub-duo",
-  "version": "8.9.0",
+  "version": "9.0.0",
   "description": "2-Device Rummikub Web App with Variants, 501 Matches & Web Push",
   "type": "module",
   "engines": {

@@ -1,3 +1,11 @@
+self.addEventListener('install', () => {
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(self.clients.claim());
+});
+
 self.addEventListener('push', (event) => {
   if (!event.data) return;
   let data = {};
@@ -8,11 +16,12 @@ self.addEventListener('push', (event) => {
   }
 
   const title = data.title || 'Rummikub Duo';
-  const targetUrl = data.url || '/';
+  const targetUrl = new URL(data.url || '/', self.location.origin).href;
+  const forceShow = Boolean(data.forceShow);
   const options = {
     body: data.body || 'Du bist dran!',
-    icon: '/icon.svg',
-    badge: '/icon.svg',
+    icon: '/icon-192.png',
+    badge: '/icon-192.png',
     tag: data.tag || 'rummikub-turn',
     renotify: true,
     vibrate: [80, 50, 100],
@@ -21,22 +30,21 @@ self.addEventListener('push', (event) => {
 
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
-      const hasVisibleClient = clientList.some((c) => {
-        if (c.visibilityState !== 'visible' && !c.focused) return false;
-        try {
-          const cUrl = new URL(c.url);
-          const tUrl = new URL(targetUrl, self.location.origin);
-          if (tUrl.searchParams.get('g')) {
-            return cUrl.searchParams.get('g') === tUrl.searchParams.get('g');
+      if (!forceShow) {
+        const hasVisibleClient = clientList.some((c) => {
+          if (c.visibilityState !== 'visible' && !c.focused) return false;
+          try {
+            const cUrl = new URL(c.url);
+            const tUrl = new URL(targetUrl);
+            if (tUrl.searchParams.get('g')) {
+              return cUrl.searchParams.get('g') === tUrl.searchParams.get('g');
+            }
+            return cUrl.origin === tUrl.origin;
+          } catch {
+            return false;
           }
-          return cUrl.origin === tUrl.origin;
-        } catch {
-          return false;
-        }
-      });
-
-      if (hasVisibleClient) {
-        return Promise.resolve();
+        });
+        if (hasVisibleClient) return Promise.resolve();
       }
       return self.registration.showNotification(title, options);
     })
@@ -45,7 +53,7 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl = event.notification?.data?.url || '/';
+  const targetUrl = new URL(event.notification?.data?.url || '/', self.location.origin).href;
 
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {

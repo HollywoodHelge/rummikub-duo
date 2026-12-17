@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Rummikub" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <title>Rummikub Duo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,6 +72,7 @@
       --c-amber: #C76508;
       --c-black: #1B1826;
 
+      --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
@@ -165,14 +166,21 @@
       background: var(--bg-base);
       color: var(--text);
       font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      min-height: 100dvh;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: var(--app-h, 100dvh);
+      max-height: var(--app-h, 100dvh);
+      overflow: hidden;
       overscroll-behavior: none;
     }
 
     input, select { user-select: text; -webkit-user-select: text; }
 
-    .screen { display: none; min-height: 100dvh; }
+    .screen { display: none; width: 100%; height: 100%; }
     .screen.active { display: flex; flex-direction: column; }
+
+    #screen-lobby { height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 
     /* ================= LOBBY SCREEN ================= */
     #screen-lobby {
@@ -713,11 +721,8 @@
       max-width: 560px;
       width: 100%;
       margin: 0 auto;
-      height: 100dvh;
-      min-height: 100dvh;
-      max-height: 100dvh;
-      display: flex;
-      flex-direction: column;
+      height: 100%;
+      max-height: 100%;
       overflow: hidden;
       position: relative;
       box-shadow: 0 0 60px rgba(0,0,0,0.45);
@@ -876,12 +881,12 @@
 
     /* ATMOSPHERIC TABLETOP AREA */
     .table-area {
-      flex: 1 1 auto;
+      flex: 1 1 0%;
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
-      padding: 14px 11px 22px;
+      padding: 12px 10px 24px;
       background: var(--table-bg);
       display: flex;
       flex-direction: column;
@@ -1296,11 +1301,8 @@
     .rack-dock {
       background: var(--rack-bg-grad);
       border-top: 2.5px solid var(--rack-top-rail);
-      padding: 7px 10px calc(9px + var(--safe-bottom));
+      padding: 7px 10px calc(10px + var(--safe-bottom));
       flex-shrink: 0;
-      max-height: 36dvh;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
       z-index: 20;
       box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.42);
     }
@@ -1357,10 +1359,12 @@
     .rack-tiles {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 4px;
+      gap: 7px 5px;
+      max-height: min(215px, 36dvh);
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 8px 6px 9px;
+      overscroll-behavior-y: contain;
+      padding: 8px 6px 10px;
       justify-content: flex-start;
       background: var(--rack-groove);
       border-radius: 14px;
@@ -1492,29 +1496,76 @@
     .history-row .h-pts.draw { color: var(--text-muted); }
 
     .menu-divider { height: 1px; background: var(--border); margin: 2px 0; }
-    @media (max-width: 430px) {
-      .hud { padding: calc(4px + var(--safe-top)) 8px 5px; }
-      .turn-pill { padding: 3px 9px; font-size: 11.5px; }
-      .score-pill-btn { padding: 3px 7px; font-size: 10.5px; }
-      .hud-icon-btn { width: 26px; height: 26px; font-size: 12px; }
-      .hud-sub { margin-top: 3px; font-size: 10px; }
-      .table-area { padding: 10px 8px 14px; gap: 7px; }
-      .tile { width: 32px; height: 44px; border-radius: 7px; }
-      .tile .t-num { font-size: 18px; }
-      .opening-bar { padding: 4px 8px; gap: 4px; }
-      .opening-status { font-size: 10.5px; }
-      .action-bar { padding: 4px 8px; gap: 5px; }
-      .rack-dock { padding: 4px 8px calc(12px + var(--safe-bottom)); max-height: none; overflow-y: visible; }
-      .rack-header { margin-bottom: 3px; }
+    .push-test-row {
+      display: none;
+      margin-top: -4px;
+    }
+    .push-test-row.show { display: flex; }
+    .push-test-btn {
+      width: 100%;
+      height: 36px !important;
+      font-size: 12px !important;
+      border-radius: 11px !important;
+    }
+
+    @media (max-width: 480px) {
+      .hud {
+        padding: calc(6px + var(--safe-top)) 9px 6px;
+      }
+      .turn-pill { padding: 4px 10px; font-size: 12px; }
+      .score-pill-btn { padding: 4px 8px; font-size: 11px; }
+      .hud-icon-btn { width: 30px; height: 30px; font-size: 13.5px; }
+      .hud-sub { margin-top: 4px; font-size: 10.5px; gap: 6px; }
+
+      .table-area {
+        padding: 10px 8px 20px;
+        gap: 8px;
+      }
+      .tile { width: 33px; height: 45px; border-radius: 7px; }
+      .tile .t-num { font-size: 18.5px; }
+      .tile .t-orn { margin-top: 3px; }
+      .tile .t-gem { width: 4.5px; height: 4.5px; }
+
+      .opening-bar { padding: 5px 9px; gap: 4px; }
+      .opening-status { font-size: 11px; }
+
+      .action-dock {
+        padding: 6px 8px;
+        gap: 6px;
+      }
+      .action-dock .btn {
+        height: 40px;
+        border-radius: 12px;
+        font-size: 12.5px;
+        padding: 0 10px;
+      }
+      .action-dock .btn-icon-sq {
+        width: 40px;
+        font-size: 15.5px;
+      }
+
+      .rack-dock {
+        padding: 5px 8px calc(10px + var(--safe-bottom));
+      }
+      .rack-header { margin-bottom: 4px; }
       .rack-title { font-size: 11.5px; }
-      .rack-tiles { gap: 4px 4px; padding: 6px 5px 10px; overflow-y: visible; }
-      .tile.in-rack { width: 35px; height: 47px; border-radius: 7px; }
-      .tile.in-rack .t-num { font-size: 19px; }
-      .rack-tiles.density-med .tile.in-rack { width: 33px; height: 44px; }
-      .rack-tiles.density-med .tile.in-rack .t-num { font-size: 17.5px; }
-      .rack-tiles.density-high .tile.in-rack { width: 30px; height: 40px; }
-      .rack-tiles.density-high .tile.in-rack .t-num { font-size: 16px; }
-      .btn { height: 36px; font-size: 12px; }
+      .sort-btn { padding: 3px 9px; font-size: 10.5px; }
+
+      /* Up to 2 full rows (16-18 tiles) ALWAYS completely visible without clipping; scrolls internally only at 3+ rows */
+      .rack-tiles {
+        gap: 6px 4px;
+        padding: 7px 6px 10px;
+        max-height: min(176px, 34dvh);
+      }
+      .tile.in-rack { width: 38px; height: 50px; border-radius: 8px; }
+      .tile.in-rack .t-num { font-size: 20px; }
+      .tile.in-rack.is-joker .joker-svg { width: 29px; height: 36px; }
+      .rack-tiles.density-med .tile.in-rack { width: 34px; height: 46px; border-radius: 7px; }
+      .rack-tiles.density-med .tile.in-rack .t-num { font-size: 18px; }
+      .rack-tiles.density-med .tile.in-rack.is-joker .joker-svg { width: 26px; height: 32px; }
+      .rack-tiles.density-high .tile.in-rack { width: 31px; height: 41px; border-radius: 6px; }
+      .rack-tiles.density-high .tile.in-rack .t-num { font-size: 16.5px; }
+      .rack-tiles.density-high .tile.in-rack.is-joker .joker-svg { width: 23px; height: 28px; }
     }
   </style>
 </head>
@@ -1608,6 +1659,9 @@
           <span id="pushStatusHint">Nur wenn Seite im Hintergrund / geschlossen ist</span>
         </div>
         <button class="switch" id="menuPushSwitch" type="button" aria-label="Push-Alarm"></button>
+      </div>
+      <div class="push-test-row" id="pushTestRow">
+        <button class="btn btn-secondary push-test-btn" id="pushTestBtn" type="button">🔔 Test-Push jetzt senden</button>
       </div>
 
       <div class="toggle-row">
@@ -1926,6 +1980,20 @@
   </section>
 
   <script>
+    // Lock app height to exact visible mobile viewport (prevents header/rack clipping on Android & iOS)
+    function syncAppViewportHeight() {
+      const h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+      if (h > 200) {
+        document.documentElement.style.setProperty('--app-h', Math.round(h) + 'px');
+      }
+    }
+    syncAppViewportHeight();
+    window.addEventListener('resize', syncAppViewportHeight);
+    window.addEventListener('orientationchange', () => setTimeout(syncAppViewportHeight, 120));
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncAppViewportHeight);
+    }
+
     const COLOR_ORDER = { red: 0, blue: 1, amber: 2, black: 3 };
     const COLOR_NAMES = { red: 'Rot', blue: 'Blau', amber: 'Gelb', black: 'Schwarz' };
     const LOCAL_LINKS_KEY = 'rummikub_duo_links_v1';
@@ -3309,14 +3377,46 @@ ${link}
       }
     }
 
+    function isIosBrowserNotStandalone() {
+      const ua = navigator.userAgent || '';
+      const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      return isIos && !isStandalone;
+    }
+
+    async function syncExistingPushToGame() {
+      if (!gameId || !token || !('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return;
+      if (Notification.permission !== 'granted') return;
+      try {
+        const reg = swRegistration || await registerServiceWorkerSafe();
+        const existing = reg && reg.pushManager ? await reg.pushManager.getSubscription() : null;
+        if (!existing) return;
+        const subJson = existing.toJSON ? existing.toJSON() : JSON.parse(JSON.stringify(existing));
+        await fetch('/api/push', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ gameId, token, subscription: subJson })
+        }).catch(() => {});
+      } catch {}
+    }
+
     async function refreshPushUiState() {
       const sw = document.getElementById('menuPushSwitch');
       const hint = document.getElementById('pushStatusHint');
+      const testRow = document.getElementById('pushTestRow');
       if (!sw || !hint) return;
+
+      if (isIosBrowserNotStandalone()) {
+        sw.classList.remove('on');
+        if (testRow) testRow.classList.remove('show');
+        hint.textContent = 'Auf iPhone erst über Safari → Teilen → „Zum Home-Bildschirm“ öffnen';
+        return;
+      }
 
       if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
         sw.classList.remove('on');
-        hint.textContent = 'Auf diesem Geraet/Browser nicht unterstuetzt';
+        if (testRow) testRow.classList.remove('show');
+        hint.textContent = 'Auf diesem Gerät/Browser nicht unterstützt';
         return;
       }
 
@@ -3330,12 +3430,38 @@ ${link}
         }
       }
       sw.classList.toggle('on', pushSubscribed);
+      if (testRow) testRow.classList.toggle('show', pushSubscribed);
+
       if (Notification.permission === 'denied') {
         hint.textContent = 'Vom Browser blockiert — in Browser-Einstellungen erlauben';
       } else {
         hint.textContent = pushSubscribed
-          ? 'Aktiv · meldet nur, wenn Seite nicht offen ist'
-          : 'Nur wenn Seite im Hintergrund / geschlossen ist';
+          ? 'Aktiv · meldet automatisch, wenn du dran bist'
+          : 'Meldet auf dem Handy, wenn du am Zug bist';
+      }
+    }
+
+    async function sendTestPush() {
+      if (!gameId || !token) return;
+      const btn = document.getElementById('pushTestBtn');
+      if (btn) btn.disabled = true;
+      try {
+        await syncExistingPushToGame();
+        const res = await fetch('/api/push', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ gameId, token, test: true })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          showToast(data.error || 'Test-Push fehlgeschlagen');
+          return;
+        }
+        showToast('Test-Push gesendet 🔔');
+      } catch {
+        showToast('Netzwerkfehler beim Test-Push');
+      } finally {
+        if (btn) btn.disabled = false;
       }
     }
 
@@ -3540,21 +3666,20 @@ ${link}
           : null;
         const normalMergeValid = fits && validateMeld([...meld.filter(t => !selObjs.some(s => s.id === t.id)), ...selObjs], getOpts()).valid;
 
-        // Show change markers ONLY for the next player after the previous player's committed move
+        // Show opponent change markers ONLY for the next player at turn start (clears as soon as player edits)
         let diffKind = '';
-        let hasOppNewTileInMeld = false;
         if (oppDiff && Array.isArray(oppDiff.meldKinds)) {
           const meldSigKey = meld.map(t => t.id).sort().join(',');
           const matchedEntry = oppDiff.meldKinds.find(mk => Array.isArray(mk.tileIds) && [...mk.tileIds].sort().join(',') === meldSigKey);
           if (matchedEntry && matchedEntry.kind) {
             diffKind = matchedEntry.kind;
           }
-          hasOppNewTileInMeld = meld.some(t => oppNewTileSet.has(t.id));
         }
 
+        // 'extended' intentionally gets NO box border and NO badge — ONLY the bright green dot(s) on the added tile(s)!
         const diffClass = diffKind === 'new' ? ' meld-new-group'
           : diffKind === 'split' ? ' meld-split'
-          : diffKind === 'merged' ? ' meld-merged'
+          : (diffKind === 'rebuilt' || diffKind === 'merged') ? ' meld-merged'
           : '';
 
         tray.className = 'meld-tray' +
@@ -3564,17 +3689,17 @@ ${link}
           (isOldLocked ? ' locked-old' : '') +
           diffClass;
 
-        if (diffKind) {
+        if (diffKind && diffKind !== 'extended') {
           const dt = document.createElement('span');
           if (diffKind === 'new') {
             dt.className = 'meld-diff-tag tag-new';
-            dt.textContent = '● Neu gelegt';
+            dt.textContent = '● Neu';
           } else if (diffKind === 'split') {
             dt.className = 'meld-diff-tag tag-split';
-            dt.textContent = '✂ Vom Gegner getrennt';
-          } else {
+            dt.textContent = '✂ Getrennt';
+          } else if (diffKind === 'rebuilt' || diffKind === 'merged') {
             dt.className = 'meld-diff-tag tag-merged';
-            dt.textContent = hasOppNewTileInMeld ? '⊕ Vom Gegner ergänzt' : '⇄ Vom Gegner vereint';
+            dt.textContent = '⇄ Umgebaut';
           }
           tray.appendChild(dt);
         }
@@ -4264,6 +4389,8 @@ ${link}
         document.getElementById('menuModal').classList.add('open');
       });
       document.getElementById('menuPushSwitch').addEventListener('click', togglePushSubscription);
+      document.getElementById('pushTestBtn').addEventListener('click', sendTestPush);
+      syncExistingPushToGame();
       document.getElementById('menuCloseBtn').addEventListener('click', () => {
         clearArmedButtons();
         document.getElementById('menuModal').classList.remove('open');
