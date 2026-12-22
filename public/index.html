@@ -618,6 +618,107 @@
       color: var(--gold);
       border: 1px solid rgba(245, 185, 66, 0.45);
     }
+    .live-pill.live-invite {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    .game-item.invite-pending {
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+    .lobby-count-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .turn-count-badge {
+      background: rgba(40, 211, 146, 0.18);
+      color: var(--green);
+      border: 1px solid rgba(40, 211, 146, 0.42);
+      border-radius: 99px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .finished-accordion {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px 14px;
+    }
+    .finished-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .finished-accordion summary::-webkit-details-marker { display: none; }
+    .finished-accordion[open] summary { margin-bottom: 10px; color: var(--text); }
+    .finished-footer {
+      margin-top: 9px;
+      display: flex;
+    }
+    .recommend-card {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .recommend-card .rec-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .recommend-card .rec-text strong { font-size: 13px; font-weight: 900; }
+    .recommend-card .rec-text span { font-size: 11.5px; color: var(--text-muted); font-weight: 600; line-height: 1.3; }
+    .recommend-card .btn {
+      height: 36px;
+      padding: 0 12px;
+      font-size: 12px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      width: auto;
+    }
+    .transfer-details {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .transfer-details summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .transfer-details summary::-webkit-details-marker { display: none; }
+    .transfer-details[open] summary { margin-bottom: 8px; }
+    .transfer-details .transfer-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .invite-info-note {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      line-height: 1.4;
+    }
     .game-item-meta {
       font-size: 11.5px;
       color: var(--text-muted);
@@ -1338,22 +1439,45 @@
       color: #BAE6FD;
     }
 
-    .rack-tools { display: flex; gap: 5px; }
+    .rack-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
     .sort-btn {
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.09);
+      min-width: 44px;
+      height: 34px;
+      padding: 0 11px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.11);
       color: #F5EEFF;
-      border-radius: 9px;
-      padding: 4px 10px;
+      border-radius: 10px;
       font-family: inherit;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 900;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
     }
+    .sort-btn:active { transform: scale(0.93); }
     .sort-btn.active {
       background: var(--accent);
       border-color: var(--accent);
       color: var(--accent-ink);
+    }
+    .sort-btn.refresh-tool {
+      font-size: 15px;
+      background: rgba(255,255,255,0.08);
+    }
+    .sort-btn.refresh-tool.spinning {
+      animation: spinOnce 0.55s ease;
+    }
+    @keyframes spinOnce {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     .rack-tiles {
@@ -1547,9 +1671,11 @@
       .rack-dock {
         padding: 5px 8px calc(10px + var(--safe-bottom));
       }
-      .rack-header { margin-bottom: 4px; }
-      .rack-title { font-size: 11.5px; }
-      .sort-btn { padding: 3px 9px; font-size: 10.5px; }
+      .rack-header { margin-bottom: 5px; gap: 6px; }
+      .rack-title { font-size: 11.5px; gap: 5px; }
+      .rack-tools { gap: 5px; }
+      .sort-btn { min-width: 42px; height: 34px; padding: 0 10px; font-size: 13px; border-radius: 10px; }
+      .sort-btn.refresh-tool { font-size: 15px; }
 
       /* Up to 2 full rows (16-18 tiles) ALWAYS completely visible without clipping; scrolls internally only at 3+ rows */
       .rack-tiles {
@@ -1572,22 +1698,37 @@
 <body>
   <div class="toast" id="toast">Info</div>
 
-  <!-- SHARE / LINKS MODAL -->
+  <!-- SHARE / INVITE / TRANSFER MODAL -->
   <div class="modal-backdrop" id="shareModal">
     <div class="modal-box">
-      <h3 id="shareModalTitle">🔗 Spieler-Links</h3>
-      <p id="shareModalDesc">Jeder Link gehört genau einer Person — nie den eigenen Link weiterschicken.</p>
+      <h3 id="shareModalTitle">🔗 Einladen &amp; Teilen</h3>
+      <p id="shareModalDesc">Dein eigener Platz ist automatisch auf diesem Gerät gespeichert.</p>
+
       <div class="link-section partner" id="shareOppSection" style="display:none">
-        <span class="link-section-badge partner" id="shareOppBadge">👤 Link NUR für Mitspieler</span>
+        <span class="link-section-badge partner" id="shareOppBadge">📨 Einmal-Einladung für Mitspieler</span>
         <div class="link-box" id="shareLinkPreview"></div>
-        <a class="btn btn-whatsapp" id="shareWhatsappBtn" target="_blank" rel="noopener">💬 Per WhatsApp senden</a>
-        <button class="btn btn-secondary" id="shareCopyBtn" type="button">📋 Mitspieler-Link kopieren</button>
+        <a class="btn btn-whatsapp" id="shareWhatsappBtn" target="_blank" rel="noopener">💬 Einladung per WhatsApp</a>
+        <button class="btn btn-secondary" id="shareCopyBtn" type="button">📋 Einladungslink kopieren</button>
       </div>
-      <div class="link-section own" id="shareOwnSection">
-        <span class="link-section-badge own" id="shareOwnBadge">🎮 Dein eigener Link</span>
-        <div class="link-box" id="shareOwnLinkPreview"></div>
-        <button class="btn btn-secondary" id="shareCopyOwnBtn" type="button">📋 Eigenen Link kopieren</button>
+
+      <details class="transfer-details" id="shareTransferDetails">
+        <summary>
+          <span>📱 Auf anderes Gerät / Homescreen übernehmen</span>
+          <span>▾</span>
+        </summary>
+        <div class="transfer-body">
+          <p class="invite-info-note" style="text-align:left">Nur für <strong>dich selbst</strong> (z. B. wenn du von Safari ins Homescreen-Icon oder aufs Tablet wechselst). Nicht an deinen Mitspieler schicken!</p>
+          <div class="link-box" id="shareOwnLinkPreview"></div>
+          <button class="btn btn-secondary" id="shareCopyOwnBtn" type="button">📋 Persönlichen Übernahme-Link kopieren</button>
+        </div>
+      </details>
+
+      <div class="link-section">
+        <span class="link-section-badge own" style="background:rgba(255,255,255,0.08); color:var(--text);">🎁 App weiterempfehlen (leerer Start)</span>
+        <p class="invite-info-note" style="text-align:left">Teilt die leere App ohne deine Spiele — Empfänger startet komplett bei Null.</p>
+        <button class="btn btn-secondary" id="shareAppBlankBtn" type="button">📋 Leeren App-Link kopieren</button>
       </div>
+
       <button class="btn btn-primary" id="shareCloseBtn" type="button">Zurück zum Spiel</button>
     </div>
   </div>
@@ -1608,7 +1749,7 @@
         </div>
       </div>
       <div class="series-banner" id="victorySeriesBanner">Gesamtstand: 0 : 0</div>
-      <button class="btn btn-primary" id="rematchBtn" type="button">🔁 Nächste Runde (gleiche Links!)</button>
+      <button class="btn btn-primary" id="rematchBtn" type="button">🔁 Nächste Runde starten</button>
       <button class="btn btn-secondary" id="victoryLobbyBtn" type="button">Neues Spiel / Variante wählen</button>
     </div>
   </div>
@@ -1673,7 +1814,7 @@
       </div>
 
       <button class="btn btn-secondary" id="menuScoreBtn" type="button">🏆 Spielstand &amp; letzte Runden</button>
-      <button class="btn btn-secondary" id="menuShareBtn" type="button">🔗 Spiel-Link teilen / kopieren</button>
+      <button class="btn btn-secondary" id="menuShareBtn" type="button">🔗 Einladen / Gerät wechseln</button>
       <button class="btn btn-secondary" id="menuLobbyBtn" type="button">🏠 Zum Hauptmenü (Spiel bleibt gespeichert)</button>
       <div class="menu-divider"></div>
       <button class="btn btn-warn" id="menuRestartBtn" type="button">🔄 Laufende Runde neu starten</button>
@@ -1707,6 +1848,21 @@
     </div>
   </div>
 
+  <!-- ONE-TIME INVITE JOIN MODAL -->
+  <div class="modal-backdrop" id="inviteJoinModal">
+    <div class="modal-box">
+      <h3 id="inviteJoinTitle">🎲 Spieleinladung</h3>
+      <div class="identity-hero">
+        <span class="id-sub" id="inviteJoinSub">Du wurdest eingeladen als</span>
+        <span class="id-name" id="inviteJoinGuest">Lädt...</span>
+        <span class="id-vs" id="inviteJoinMeta">Prüfe Einladung...</span>
+      </div>
+      <p id="inviteJoinHint">Sobald du beitrittst, wird dein Platz fest auf diesem Gerät gespeichert und der Einladungslink wird ungültig.</p>
+      <button class="btn btn-primary" id="inviteJoinConfirmBtn" type="button">✅ Beitreten</button>
+      <button class="btn btn-secondary" id="inviteJoinCancelBtn" type="button">← Zur Startseite</button>
+    </div>
+  </div>
+
   <!-- ==================== SCREEN 1: LOBBY ==================== -->
   <section class="screen active" id="screen-lobby">
     <div class="lobby-wrap">
@@ -1733,11 +1889,25 @@
 
       <div class="card" id="resumeCard" style="display:none">
         <div class="active-games-head">
-          <h2>🎮 Deine aktiven Spiele</h2>
+          <div class="lobby-count-row">
+            <h2 id="activeGamesHeading">🎮 Laufende Spiele</h2>
+            <span class="turn-count-badge" id="myTurnCountBadge" style="display:none"></span>
+          </div>
           <button class="mini-refresh-btn" id="refreshLobbyGamesBtn" type="button" title="Live-Status aktualisieren">🔄</button>
         </div>
         <div class="active-games-list" id="activeGamesList"></div>
       </div>
+
+      <details class="finished-accordion" id="finishedGamesCard" style="display:none">
+        <summary>
+          <span id="finishedGamesHeading">🏁 Beendete Spiele (0)</span>
+          <span>▾</span>
+        </summary>
+        <div class="active-games-list" id="finishedGamesList"></div>
+        <div class="finished-footer">
+          <button class="btn btn-secondary" id="clearFinishedGamesBtn" type="button" style="height:36px; font-size:12px;">🧹 Alle beendeten entfernen</button>
+        </div>
+      </details>
 
       <div class="card" id="createCard">
         <h2>Neues 2-Spieler-Match</h2>
@@ -1873,30 +2043,32 @@
           </div>
         </details>
 
-        <button class="btn btn-primary" id="createGameBtn" type="button">🎲 Spiel starten &amp; Links erstellen</button>
+        <button class="btn btn-primary" id="createGameBtn" type="button">🎲 Spiel starten &amp; Einladung erstellen</button>
       </div>
 
       <div class="card" id="createdLinksCard" style="display:none">
-        <h2>✅ Spiel ist bereit!</h2>
-        <p style="margin:0; font-size:12.5px; color:var(--text-muted); line-height:1.45; font-weight:600;">
-          Beide Links sind eindeutig beschriftet und bleiben auch bei Folge-Runden immer gleich.
+        <h2>✅ Match erstellt!</h2>
+        <p class="invite-info-note" id="createdSelfInfo">
+          Dein Platz ist automatisch auf diesem Gerät gespeichert — du brauchst für dich selbst keinen Link mehr.
         </p>
 
         <div class="link-section partner">
-          <span class="link-section-badge partner" id="createdOppBadge">👤 Link NUR für Mitspieler</span>
+          <span class="link-section-badge partner" id="createdOppBadge">📨 Einmal-Einladung für Mitspieler</span>
           <div class="link-box" id="createdOppLink"></div>
-          <a class="btn btn-whatsapp" id="createdWaBtn" target="_blank" rel="noopener">💬 Link per WhatsApp teilen</a>
-          <button class="btn btn-secondary" id="createdCopyBtn" type="button">📋 Partner-Link kopieren</button>
+          <a class="btn btn-whatsapp" id="createdWaBtn" target="_blank" rel="noopener">💬 Einladung per WhatsApp senden</a>
+          <button class="btn btn-secondary" id="createdCopyBtn" type="button">📋 Einladungslink kopieren</button>
         </div>
 
-        <div class="link-section own">
-          <span class="link-section-badge own" id="createdMyBadge">🎮 Dein eigener Link</span>
-          <div class="link-box" id="createdMyLink"></div>
-          <div class="resume-actions">
-            <button class="btn btn-secondary" id="createdCopyMyBtn" type="button" style="flex:0 0 auto; padding:0 14px;">📋 Kopieren</button>
-            <a class="btn btn-primary" id="createdStartBtn" href="#" style="flex:1">▶ Jetzt spielen</a>
-          </div>
+        <button class="btn btn-primary" id="createdStartBtn" type="button">▶ Jetzt spielen</button>
+        <button class="btn btn-secondary" id="createdBackLobbyBtn" type="button">← Zur Übersicht</button>
+      </div>
+
+      <div class="recommend-card">
+        <div class="rec-text">
+          <strong>🎁 App an Freunde weitergeben</strong>
+          <span>Teilt die leere App — jeder startet bei Null, ohne deine Spiele.</span>
         </div>
+        <button class="btn btn-secondary" id="recommendAppBtn" type="button">📋 Teilen</button>
       </div>
     </div>
   </section>
@@ -1948,7 +2120,6 @@
     <div class="action-dock dark-surface" id="actionDock">
       <!-- Waiting state -->
       <div class="wait-banner" id="waitBanner" style="display:none">⏳ Warte auf den Zug...</div>
-      <button class="btn btn-secondary btn-icon-sq" id="refreshBtn" type="button" style="display:none" title="Aktualisieren">🔄</button>
 
       <!-- Selection state (thumb-friendly!) -->
       <button class="btn btn-primary" id="selNewMeldBtn" type="button" style="display:none; flex:1.5">+ Neue Reihe</button>
@@ -1971,8 +2142,9 @@
           <span class="open-pill" id="openPill">🔒 30+ nötig</span>
         </div>
         <div class="rack-tools">
-          <button class="sort-btn active" id="sortNumBtn" type="button">123</button>
-          <button class="sort-btn" id="sortColorBtn" type="button">🎨</button>
+          <button class="sort-btn active" id="sortNumBtn" type="button" title="Nach Zahlen sortieren">123</button>
+          <button class="sort-btn" id="sortColorBtn" type="button" title="Nach Farben sortieren">🎨</button>
+          <button class="sort-btn refresh-tool" id="refreshBtn" type="button" title="Spielstand jetzt aktualisieren">🔄</button>
         </div>
       </div>
       <div class="rack-tiles" id="rackTiles"></div>
@@ -1998,7 +2170,12 @@
     const COLOR_NAMES = { red: 'Rot', blue: 'Blau', amber: 'Gelb', black: 'Schwarz' };
     const LOCAL_LINKS_KEY = 'rummikub_duo_links_v1';
     const CONFIRMED_LINKS_KEY = 'rummikub_duo_confirmed_v1';
+    const ACTIVE_SESSION_KEY = 'rummikub_duo_active_session_v1';
+    const MY_NAME_KEY = 'rummikub_duo_my_name_v1';
     let identityConfirmed = true;
+    let lobbyEventsBound = false;
+    let gameEventsBound = false;
+    let lobbyRefreshFn = null;
     const THEME_STORAGE_KEY = 'rummikub_duo_theme_v7';
     const JOKER_SVG = `<svg class="joker-svg" viewBox="0 0 40 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="9.5" cy="11.5" r="2.6" fill="currentColor"/><circle cx="20" cy="7.5" r="2.9" fill="currentColor"/><circle cx="30.5" cy="11.5" r="2.6" fill="currentColor"/><path d="M10.5 14L15 18.5L20 10.5L25 18.5L29.5 14L27.5 22.5H12.5L10.5 14Z" fill="currentColor"/><circle cx="20" cy="31.5" r="10.2" stroke="currentColor" stroke-width="2.6"/><circle cx="16.4" cy="29.6" r="1.7" fill="currentColor"/><circle cx="23.6" cy="29.6" r="1.7" fill="currentColor"/><path d="M15.4 33.4C16.6 36 18.2 37.2 20 37.2C21.8 37.2 23.4 36 24.6 33.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 
@@ -2624,7 +2801,7 @@
       try {
         const all = JSON.parse(localStorage.getItem(LOCAL_LINKS_KEY) || '{}');
         return Object.entries(all)
-          .filter(([k, v]) => k !== '_last' && v && typeof v === 'object' && v.gameId && v.myUrl)
+          .filter(([k, v]) => k !== '_last' && v && typeof v === 'object' && v.gameId && (v.myToken || v.myUrl))
           .map(([, v]) => ({
             ...v,
             myToken: v.myToken || extractTokenFromUrl(v.myUrl)
@@ -2660,36 +2837,86 @@
       return `${window.location.origin}/?${sp.toString()}`;
     }
 
-    function buildWhatsappUrl(oppName, link, myName = '') {
-      const header = myName
-        ? `🎲 Rummikub Duo — NUR für ${oppName} (gegen ${myName}):`
-        : `🎲 Rummikub Duo — NUR für ${oppName}:`;
-      const text = `${header}
-${link}
+    function buildInviteUrl(code) {
+      return `${window.location.origin}/?join=${encodeURIComponent(code)}`;
+    }
 
-(Dein privater Link — nur du siehst dein Spielbänkchen!)`;
+    function buildInviteWhatsappUrl(oppName, inviteLink, myName = '') {
+      const header = myName
+        ? `🎲 Hey ${oppName}! ${myName} lädt dich zu einer Runde Rummikub ein:`
+        : `🎲 Hey ${oppName}! Lust auf eine Runde Rummikub?`;
+      const text = `${header}
+${inviteLink}
+
+(Einmal-Einladung — einfach antippen & als ${oppName} beitreten!)`;
       return `https://wa.me/?text=${encodeURIComponent(text)}`;
+    }
+
+    function cleanAddressBar() {
+      try {
+        if (window.location.search || window.location.hash) {
+          window.history.replaceState(null, '', '/');
+        }
+      } catch {}
+    }
+
+    function saveActiveSession(gid, tok) {
+      try {
+        if (gid && tok) sessionStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify({ gameId: gid, token: tok }));
+      } catch {}
+    }
+
+    function clearActiveSession() {
+      try { sessionStorage.removeItem(ACTIVE_SESSION_KEY); } catch {}
+    }
+
+    function getActiveSession() {
+      try {
+        const raw = sessionStorage.getItem(ACTIVE_SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && parsed.gameId && parsed.token ? parsed : null;
+      } catch { return null; }
+    }
+
+    async function shareBlankApp() {
+      const blankUrl = `${window.location.origin}/`;
+      const text = `Spiel Rummikub ganz ohne Login auf zwei Handys: ${blankUrl}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Rummikub Duo', text, url: blankUrl });
+          return;
+        } catch {}
+      }
+      try {
+        await navigator.clipboard.writeText(blankUrl);
+        showToast('Leerer App-Link kopiert 📋 (Empfänger startet bei Null)');
+      } catch {
+        showToast(blankUrl);
+      }
     }
 
     /* ================= SYNC & DRAFT LIFECYCLE ================= */
     function persistCurrentGameInfo(st) {
       if (!st || !token) return;
-      const readableUrl = buildUrl(st.gameId, token, st.me.name, st.opponent.name);
+      const existing = getLocalGameInfo(st.gameId);
+      const inviteCode = st.invite && st.invite.code ? st.invite.code : (existing?.inviteCode || null);
+      const inviteClaimed = st.invite ? Boolean(st.invite.claimed) : true;
       saveLocalGameInfo({
         gameId: st.gameId,
         myToken: token,
-        myUrl: readableUrl,
+        myUrl: buildUrl(st.gameId, token, st.me.name, st.opponent.name),
         myName: st.me.name,
         oppName: st.opponent.name,
+        myIndex: st.myIndex,
+        inviteCode: inviteClaimed ? null : inviteCode,
+        inviteClaimed,
         variantLabel: st.options?.variantLabel || 'Klassik',
         targetScore: st.options?.targetScore || 0
       });
-      try {
-        const curParams = new URLSearchParams(window.location.search);
-        if (curParams.get('fuer') !== st.me.name || curParams.get('vs') !== st.opponent.name) {
-          window.history.replaceState(null, '', readableUrl);
-        }
-      } catch {}
+      saveActiveSession(st.gameId, token);
+      // Keep browser address bar ALWAYS clean '/' so sharing the URL never leaks private tokens!
+      cleanAddressBar();
     }
 
     function updateIdentityGateUi() {
@@ -3233,10 +3460,9 @@ ${link}
         }
         document.getElementById('menuModal').classList.remove('open');
         if (action === 'delete_game' || data.deleted) {
-          clearInterval(pollHandle);
-          clearInterval(timerHandle);
           removeLocalGameInfo(gameId);
-          window.location.href = '/';
+          goToLobby();
+          showToast('Spiel gelöscht 🗑️');
           return;
         }
         newlyDrawnId = null;
@@ -3320,36 +3546,41 @@ ${link}
       const local = getLocalGameInfo(gameId);
       const myName = serverState?.me?.name || local?.myName || 'Du';
       const oppName = serverState?.opponent?.name || local?.oppName || 'Mitspieler/in';
-      const ownUrl = buildUrl(gameId, token, myName, oppName);
+      const ownTransferUrl = buildUrl(gameId, token, myName, oppName);
 
       const oppSec = document.getElementById('shareOppSection');
       const waBtn = document.getElementById('shareWhatsappBtn');
       const copyBtn = document.getElementById('shareCopyBtn');
+      const transferDet = document.getElementById('shareTransferDetails');
+      if (transferDet) transferDet.open = false;
 
-      if (local && local.oppUrl) {
-        const oppTok = extractTokenFromUrl(local.oppUrl);
-        const readableOppUrl = oppTok ? buildUrl(gameId, oppTok, oppName, myName) : local.oppUrl;
-        document.getElementById('shareModalTitle').textContent = '🔗 Spieler-Links';
-        document.getElementById('shareModalDesc').textContent = 'Beide Links sind nach Namen getrennt und bleiben bei Folge-Runden gleich.';
-        document.getElementById('shareOppBadge').textContent = `👤 Link NUR für ${oppName}`;
-        document.getElementById('shareLinkPreview').textContent = readableOppUrl;
-        waBtn.href = buildWhatsappUrl(oppName, readableOppUrl, myName);
-        waBtn.textContent = `💬 An ${oppName} per WhatsApp`;
-        copyBtn.textContent = `📋 Link für ${oppName} kopieren`;
-        copyBtn.onclick = async () => { try { await navigator.clipboard.writeText(readableOppUrl); showToast(`Link für ${oppName} kopiert 📋`); } catch {} };
+      const unclaimedCode = (serverState?.invite && !serverState.invite.claimed && serverState.invite.code)
+        ? serverState.invite.code
+        : (local && !local.inviteClaimed && local.inviteCode ? local.inviteCode : null);
+
+      if (unclaimedCode) {
+        const invUrl = buildInviteUrl(unclaimedCode);
+        document.getElementById('shareModalTitle').textContent = `📨 ${oppName} einladen`;
+        document.getElementById('shareModalDesc').textContent = `${oppName} ist noch nicht beigetreten — schicke diesen Einmal-Link.`;
+        document.getElementById('shareOppBadge').textContent = `📨 Einmal-Einladung für ${oppName}`;
+        document.getElementById('shareLinkPreview').textContent = invUrl;
+        waBtn.href = buildInviteWhatsappUrl(oppName, invUrl, myName);
+        waBtn.textContent = `💬 Einladung an ${oppName} (WhatsApp)`;
+        copyBtn.textContent = `📋 Einladungslink für ${oppName} kopieren`;
+        copyBtn.onclick = async () => { try { await navigator.clipboard.writeText(invUrl); showToast(`Einladung für ${oppName} kopiert 📋`); } catch {} };
         oppSec.style.display = 'flex';
       } else {
-        document.getElementById('shareModalTitle').textContent = `🔗 Privater Link für ${myName}`;
-        document.getElementById('shareModalDesc').textContent = 'Speichere diesen Link für dich (z. B. als Lesezeichen) — nicht an deinen Mitspieler schicken.';
+        document.getElementById('shareModalTitle').textContent = '🔗 Gerät wechseln & App teilen';
+        document.getElementById('shareModalDesc').textContent = `${myName} vs. ${oppName} läuft bereits auf beiden Geräten.`;
         oppSec.style.display = 'none';
       }
 
-      document.getElementById('shareOwnBadge').textContent = `🎮 Dein eigener Link (${myName})`;
-      document.getElementById('shareOwnLinkPreview').textContent = ownUrl;
-      document.getElementById('shareCopyOwnBtn').textContent = `📋 Eigenen Link (${myName}) kopieren`;
+      document.getElementById('shareOwnLinkPreview').textContent = ownTransferUrl;
+      document.getElementById('shareCopyOwnBtn').textContent = `📋 Übernahme-Link (${myName}) kopieren`;
       document.getElementById('shareCopyOwnBtn').onclick = async () => {
-        try { await navigator.clipboard.writeText(ownUrl); showToast(`Eigener Link (${myName}) kopiert 📋`); } catch {}
+        try { await navigator.clipboard.writeText(ownTransferUrl); showToast(`Übernahme-Link (${myName}) kopiert 📋`); } catch {}
       };
+      document.getElementById('shareAppBlankBtn').onclick = () => shareBlankApp();
       document.getElementById('shareModal').classList.add('open');
     }
 
@@ -3800,7 +4031,6 @@ ${link}
 
       // Unified Smart Thumb Action Dock
       const waitBanner = document.getElementById('waitBanner');
-      const refreshBtn = document.getElementById('refreshBtn');
       const selNewMeldBtn = document.getElementById('selNewMeldBtn');
       const selSplitBtn = document.getElementById('selSplitBtn');
       const selToRackBtn = document.getElementById('selToRackBtn');
@@ -3811,7 +4041,7 @@ ${link}
       const commitBtn = document.getElementById('commitBtn');
 
       // Hide all dock items first, then reveal only the exact context-appropriate controls
-      [waitBanner, refreshBtn, selNewMeldBtn, selSplitBtn, selToRackBtn, selClearBtn, resetTurnBtn, undoStepBtn, drawBtn, commitBtn]
+      [waitBanner, selNewMeldBtn, selSplitBtn, selToRackBtn, selClearBtn, resetTurnBtn, undoStepBtn, drawBtn, commitBtn]
         .forEach(el => { el.style.display = 'none'; });
 
       if (serverState.status === 'finished') {
@@ -3821,8 +4051,10 @@ ${link}
       } else if (!serverState.isMyTurn) {
         document.getElementById('victoryModal').classList.remove('open');
         waitBanner.style.display = 'block';
-        waitBanner.textContent = `⏳ Warte auf ${serverState.opponent.name}...`;
-        refreshBtn.style.display = 'flex';
+        const awaitingJoin = serverState.invite && !serverState.invite.claimed;
+        waitBanner.textContent = awaitingJoin
+          ? `📨 Warte auf Beitritt von ${serverState.opponent.name}...`
+          : `⏳ Warte auf ${serverState.opponent.name}...`;
       } else {
         document.getElementById('victoryModal').classList.remove('open');
 
@@ -3935,8 +4167,8 @@ ${link}
       const rematchBtn = document.getElementById('rematchBtn');
       rematchBtn.className = mw ? 'btn btn-gold' : 'btn btn-primary';
       rematchBtn.textContent = mw
-        ? `🏆 Neues ${opts.targetScore}-Match (gleiche Links!)`
-        : '🔁 Nächste Runde (gleiche Links!)';
+        ? `🏆 Neues ${opts.targetScore}-Match starten`
+        : '🔁 Nächste Runde starten';
 
       document.getElementById('victoryModal').classList.add('open');
     }
@@ -4004,162 +4236,445 @@ ${link}
       syncLobbyInputsFromCfg();
     }
 
+    function goToLobby() {
+      clearInterval(pollHandle);
+      clearInterval(timerHandle);
+      pollHandle = null;
+      timerHandle = null;
+      clearActiveSession();
+      gameId = null;
+      token = null;
+      serverState = null;
+      draftTable = [];
+      draftRack = [];
+      draftHistory = [];
+      selected = [];
+      draftDirty = false;
+      identityConfirmed = true;
+      ['menuModal', 'victoryModal', 'scoreModal', 'shareModal', 'deletedModal', 'identityGateModal', 'inviteJoinModal']
+        .forEach(id => document.getElementById(id)?.classList.remove('open'));
+      document.getElementById('screen-game').classList.remove('privacy-locked');
+      cleanAddressBar();
+      document.title = 'Rummikub Duo';
+      initLobby();
+    }
+
+    function openGameLocally(gid, tok, { requireConfirm = false } = {}) {
+      if (!gid || !tok) {
+        goToLobby();
+        return;
+      }
+      clearInterval(pollHandle);
+      clearInterval(timerHandle);
+      gameId = gid;
+      token = tok;
+      serverState = null;
+      draftTable = [];
+      draftRack = [];
+      draftHistory = [];
+      selected = [];
+      draftDirty = false;
+      lastAlertedVersion = -1;
+      newlyDrawnId = null;
+      openingDrawerOpen = false;
+      timerTriggeredForVersion = -1;
+      document.getElementById('victoryModal').classList.remove('open');
+      document.getElementById('deletedModal').classList.remove('open');
+      document.getElementById('inviteJoinModal').classList.remove('open');
+
+      identityConfirmed = requireConfirm ? isDeviceIdentityConfirmed(gid, tok) : true;
+      if (identityConfirmed) {
+        confirmDeviceIdentity(gid, tok);
+        saveActiveSession(gid, tok);
+        cleanAddressBar();
+      }
+      initGameScreen();
+    }
+
+    async function handleInviteJoinFlow(inviteCode) {
+      const code = String(inviteCode || '').trim().toUpperCase();
+      initLobby();
+
+      const modal = document.getElementById('inviteJoinModal');
+      const titleEl = document.getElementById('inviteJoinTitle');
+      const subEl = document.getElementById('inviteJoinSub');
+      const guestEl = document.getElementById('inviteJoinGuest');
+      const metaEl = document.getElementById('inviteJoinMeta');
+      const hintEl = document.getElementById('inviteJoinHint');
+      const confirmBtn = document.getElementById('inviteJoinConfirmBtn');
+      const cancelBtn = document.getElementById('inviteJoinCancelBtn');
+
+      titleEl.textContent = '🎲 Spieleinladung';
+      subEl.textContent = 'Einladung wird geprüft...';
+      guestEl.textContent = '...';
+      metaEl.textContent = '';
+      hintEl.textContent = 'Einen Moment bitte.';
+      confirmBtn.style.display = 'none';
+      confirmBtn.disabled = false;
+      cancelBtn.onclick = () => {
+        modal.classList.remove('open');
+        cleanAddressBar();
+      };
+      modal.classList.add('open');
+
+      try {
+        const res = await fetch(`/api/join?code=${encodeURIComponent(code)}`, { cache: 'no-store' });
+        const info = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          titleEl.textContent = '⚠️ Einladung ungültig';
+          subEl.textContent = 'Nicht gefunden';
+          guestEl.textContent = 'Abgelaufen';
+          metaEl.textContent = '';
+          hintEl.textContent = info.error || 'Dieser Einladungslink ist ungültig oder das Spiel wurde gelöscht.';
+          return;
+        }
+
+        // Check if this device ALREADY owns a seat in this game (e.g. creator clicked their own invite!)
+        const localExisting = getLocalGameInfo(info.gameId);
+        if (localExisting && (localExisting.myToken || extractTokenFromUrl(localExisting.myUrl))) {
+          const myTok = localExisting.myToken || extractTokenFromUrl(localExisting.myUrl);
+          const myRoleName = localExisting.myName || info.hostName;
+          titleEl.textContent = '🎮 Du bist schon dabei!';
+          subEl.textContent = 'Dein Platz in diesem Match';
+          guestEl.textContent = myRoleName;
+          metaEl.textContent = `Match gegen ${localExisting.oppName || info.guestName}`;
+          hintEl.textContent = `Dieser Einladungslink ist für ${info.guestName} gedacht. Dein eigenes Spiel ist bereits auf diesem Gerät gespeichert.`;
+          confirmBtn.style.display = 'flex';
+          confirmBtn.textContent = `▶ Als ${myRoleName} weiterspielen`;
+          confirmBtn.onclick = () => {
+            modal.classList.remove('open');
+            openGameLocally(info.gameId, myTok, { requireConfirm: false });
+          };
+          return;
+        }
+
+        if (info.claimed) {
+          titleEl.textContent = '🔒 Einladung bereits genutzt';
+          subEl.textContent = 'Platz schon vergeben';
+          guestEl.textContent = info.guestName;
+          metaEl.textContent = `${info.hostName} vs. ${info.guestName}`;
+          hintEl.textContent = 'Dieser Einmal-Link wurde bereits eingelöst. Falls du auf einem anderen Gerät weiterspielen willst, nutze im Spiel-Menü „Gerät wechseln“.';
+          return;
+        }
+
+        const modeText = info.targetScore > 0
+          ? `${info.variantLabel} · Ziel ${info.targetScore}`
+          : info.variantLabel;
+
+        titleEl.textContent = '🎲 Spieleinladung';
+        subEl.textContent = 'Du spielst als';
+        guestEl.textContent = info.guestName;
+        metaEl.textContent = `gegen ${info.hostName} · ${modeText}`;
+        hintEl.textContent = 'Sobald du beitrittst, wird dein Platz fest auf diesem Gerät gespeichert und der Einladungslink wird ungültig.';
+        confirmBtn.style.display = 'flex';
+        confirmBtn.textContent = `✅ Als ${info.guestName} beitreten`;
+        confirmBtn.onclick = async () => {
+          confirmBtn.disabled = true;
+          confirmBtn.textContent = 'Trete bei...';
+          try {
+            const joinRes = await fetch('/api/join', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ code })
+            });
+            const joinData = await joinRes.json().catch(() => ({}));
+            if (!joinRes.ok) {
+              showToast(joinData.error || 'Beitritt fehlgeschlagen');
+              if (joinRes.status === 409) {
+                handleInviteJoinFlow(code);
+              } else {
+                confirmBtn.disabled = false;
+                confirmBtn.textContent = `✅ Als ${info.guestName} beitreten`;
+              }
+              return;
+            }
+
+            try { localStorage.setItem(MY_NAME_KEY, joinData.myName); } catch {}
+            confirmDeviceIdentity(joinData.gameId, joinData.token);
+            saveLocalGameInfo({
+              gameId: joinData.gameId,
+              myToken: joinData.token,
+              myUrl: buildUrl(joinData.gameId, joinData.token, joinData.myName, joinData.oppName),
+              myName: joinData.myName,
+              oppName: joinData.oppName,
+              myIndex: 1,
+              inviteCode: null,
+              inviteClaimed: true,
+              variantLabel: joinData.state?.options?.variantLabel || info.variantLabel || 'Klassik',
+              targetScore: joinData.state?.options?.targetScore ?? info.targetScore ?? 0
+            });
+            modal.classList.remove('open');
+            showToast(`Willkommen, ${joinData.myName}! 🎲`);
+            openGameLocally(joinData.gameId, joinData.token, { requireConfirm: false });
+          } catch {
+            showToast('Server nicht erreichbar');
+            confirmBtn.disabled = false;
+            confirmBtn.textContent = `✅ Als ${info.guestName} beitreten`;
+          }
+        };
+      } catch {
+        titleEl.textContent = '⚠️ Verbindungsfehler';
+        subEl.textContent = 'Offline';
+        guestEl.textContent = 'Fehler';
+        hintEl.textContent = 'Einladung konnte gerade nicht geprüft werden.';
+      }
+    }
+
     function initLobby() {
       document.getElementById('screen-lobby').classList.add('active');
       document.getElementById('screen-game').classList.remove('active');
+      document.getElementById('createCard').style.display = 'flex';
+      document.getElementById('createdLinksCard').style.display = 'none';
       document.getElementById('lobbyJokerDeco').innerHTML = JOKER_SVG;
+
+      // Prefill saved own player name if present (brand-new devices start clean!)
+      try {
+        const savedMyName = localStorage.getItem(MY_NAME_KEY);
+        const p0Input = document.getElementById('p0Name');
+        if (savedMyName && (!p0Input.value || p0Input.value === 'Spieler 1')) {
+          p0Input.value = savedMyName;
+        }
+      } catch {}
 
       const liveStatusByGame = new Map();
 
-      function renderActiveGamesList() {
-        const card = document.getElementById('resumeCard');
-        const listEl = document.getElementById('activeGamesList');
-        const games = getAllLocalGames();
-        if (games.length === 0) {
-          card.style.display = 'none';
-          listEl.innerHTML = '';
-          return;
-        }
-        card.style.display = 'flex';
-        listEl.innerHTML = '';
+      function buildGameCardElement(g, live) {
+        const st = live && live.ok ? live.state : null;
+        const myName = st?.me?.name || g.myName || 'Du';
+        const oppName = st?.opponent?.name || g.oppName || 'Mitspieler/in';
+        const variantLabel = st?.options?.variantLabel || g.variantLabel || 'Klassik';
+        const targetScore = st?.options?.targetScore ?? g.targetScore ?? 0;
+        const isFinished = Boolean(st && st.status === 'finished');
+        const isMyTurnNow = Boolean(st && st.status === 'playing' && st.isMyTurn);
+        const inviteUnclaimed = Boolean(
+          (st && st.invite && !st.invite.claimed) ||
+          (!st && g.inviteCode && !g.inviteClaimed)
+        );
+        const inviteCode = (st && st.invite && st.invite.code) || (!g.inviteClaimed ? g.inviteCode : null);
 
-        const sorted = [...games].sort((a, b) => {
-          const sa = liveStatusByGame.get(a.gameId);
-          const sb = liveStatusByGame.get(b.gameId);
-          const aTurn = sa && sa.ok && sa.state.status === 'playing' && sa.state.isMyTurn ? 1 : 0;
-          const bTurn = sb && sb.ok && sb.state.status === 'playing' && sb.state.isMyTurn ? 1 : 0;
-          if (bTurn !== aTurn) return bTurn - aTurn;
+        const item = document.createElement('div');
+        item.className = 'game-item' +
+          (isMyTurnNow && !inviteUnclaimed ? ' my-turn' : '') +
+          (inviteUnclaimed && !isFinished ? ' invite-pending' : '');
+
+        const top = document.createElement('div');
+        top.className = 'game-item-top';
+
+        const role = document.createElement('div');
+        role.className = 'role-pill';
+        const meTag = document.createElement('span');
+        meTag.className = 'me-tag';
+        meTag.textContent = `Du: ${myName}`;
+        const vsSpan = document.createElement('span');
+        vsSpan.textContent = `vs. ${oppName}`;
+        role.appendChild(meTag);
+        role.appendChild(vsSpan);
+
+        const statusPill = document.createElement('span');
+        if (!live || live.loading) {
+          statusPill.className = 'live-pill live-wait';
+          statusPill.textContent = '⏳ Prüfe...';
+        } else if (st) {
+          if (isFinished) {
+            const mw = st.scoreboard?.matchWinner;
+            statusPill.className = 'live-pill live-done';
+            if (mw) {
+              statusPill.textContent = mw.index === st.myIndex ? '🏆 Match gewonnen' : `🏁 ${mw.name} gewinnt`;
+            } else if (st.winner) {
+              statusPill.textContent = st.winner.index === st.myIndex ? '🏆 Runde gewonnen' : `🏁 ${st.winner.name} gewinnt`;
+            } else {
+              statusPill.textContent = '🏁 Beendet';
+            }
+          } else if (inviteUnclaimed) {
+            statusPill.className = 'live-pill live-invite';
+            statusPill.textContent = '📨 Warte auf Beitritt';
+          } else if (st.isMyTurn) {
+            statusPill.className = 'live-pill live-turn';
+            statusPill.textContent = '🟢 Du bist dran!';
+          } else {
+            statusPill.className = 'live-pill live-wait';
+            statusPill.textContent = `⏳ ${oppName} ist dran`;
+          }
+        } else {
+          statusPill.className = 'live-pill live-wait';
+          statusPill.textContent = 'Gespeichert';
+        }
+
+        top.appendChild(role);
+        top.appendChild(statusPill);
+        item.appendChild(top);
+
+        const meta = document.createElement('div');
+        meta.className = 'game-item-meta';
+        const parts = [variantLabel + (targetScore > 0 ? ` (${targetScore})` : '')];
+        if (st) {
+          const sb = st.scoreboard || { myPoints: 0, oppPoints: 0 };
+          parts.push(`Runde ${st.round}`);
+          parts.push(`Stand ${sb.myPoints} : ${sb.oppPoints}`);
+        }
+        meta.textContent = parts.join(' · ');
+        item.appendChild(meta);
+
+        const actions = document.createElement('div');
+        actions.className = 'game-item-actions';
+
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = isFinished ? 'btn btn-secondary' : 'btn btn-primary';
+        openBtn.style.flex = '1';
+        if (isFinished) {
+          openBtn.textContent = '🔁 Ansehen / Nächste Runde';
+        } else if (isMyTurnNow) {
+          openBtn.textContent = `▶ Jetzt ziehen (${myName})`;
+        } else {
+          openBtn.textContent = `▶ Öffnen (${myName})`;
+        }
+        openBtn.addEventListener('click', () => {
+          const tok = g.myToken || extractTokenFromUrl(g.myUrl);
+          if (!tok) {
+            showToast('Spiel-Token fehlt');
+            return;
+          }
+          openGameLocally(g.gameId, tok, { requireConfirm: false });
+        });
+        actions.appendChild(openBtn);
+
+        if (inviteUnclaimed && inviteCode && !isFinished) {
+          const invUrl = buildInviteUrl(inviteCode);
+          const inviteWa = document.createElement('a');
+          inviteWa.className = 'btn btn-whatsapp game-icon-btn';
+          inviteWa.href = buildInviteWhatsappUrl(oppName, invUrl, myName);
+          inviteWa.target = '_blank';
+          inviteWa.rel = 'noopener';
+          inviteWa.title = `Einladung an ${oppName} per WhatsApp senden`;
+          inviteWa.textContent = '💬';
+          actions.appendChild(inviteWa);
+
+          const copyInvBtn = document.createElement('button');
+          copyInvBtn.className = 'btn btn-secondary game-icon-btn';
+          copyInvBtn.type = 'button';
+          copyInvBtn.title = `Einladungslink für ${oppName} kopieren`;
+          copyInvBtn.textContent = '🔗';
+          copyInvBtn.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(invUrl);
+              showToast(`Einladung für ${oppName} kopiert 📋`);
+            } catch {
+              showToast('Kopieren nicht möglich');
+            }
+          });
+          actions.appendChild(copyInvBtn);
+        }
+
+        const rmBtn = document.createElement('button');
+        rmBtn.className = 'btn btn-danger game-icon-btn';
+        rmBtn.type = 'button';
+        rmBtn.title = 'Aus deiner Übersicht entfernen';
+        rmBtn.textContent = '✕';
+        rmBtn.addEventListener('click', () => {
+          removeLocalGameInfo(g.gameId);
+          liveStatusByGame.delete(g.gameId);
+          renderLobbyGameLists();
+          showToast('Aus Übersicht entfernt');
+        });
+        actions.appendChild(rmBtn);
+
+        item.appendChild(actions);
+        return item;
+      }
+
+      function renderLobbyGameLists() {
+        const activeCard = document.getElementById('resumeCard');
+        const activeListEl = document.getElementById('activeGamesList');
+        const activeHeading = document.getElementById('activeGamesHeading');
+        const turnCountBadge = document.getElementById('myTurnCountBadge');
+
+        const finCard = document.getElementById('finishedGamesCard');
+        const finListEl = document.getElementById('finishedGamesList');
+        const finHeading = document.getElementById('finishedGamesHeading');
+
+        const games = getAllLocalGames();
+        const activeGames = [];
+        const finishedGames = [];
+
+        games.forEach(g => {
+          const live = liveStatusByGame.get(g.gameId);
+          const st = live && live.ok ? live.state : null;
+          if (st && st.status === 'finished') finishedGames.push(g);
+          else activeGames.push(g);
+        });
+
+        // Priority sort for active games:
+        // 0 = Du bist dran! (active & claimed), 1 = Gegner ist dran, 2 = Warte auf Beitritt, 3 = Lade/Offline
+        function activeRank(g) {
+          const live = liveStatusByGame.get(g.gameId);
+          const st = live && live.ok ? live.state : null;
+          if (!st) return 3;
+          const unclaimed = Boolean(st.invite && !st.invite.claimed);
+          if (unclaimed) return 2;
+          return st.isMyTurn ? 0 : 1;
+        }
+
+        activeGames.sort((a, b) => {
+          const ra = activeRank(a);
+          const rb = activeRank(b);
+          if (ra !== rb) return ra - rb;
           return (b.savedAt || 0) - (a.savedAt || 0);
         });
 
-        sorted.forEach(g => {
-          const live = liveStatusByGame.get(g.gameId);
-          const st = live && live.ok ? live.state : null;
-          const myName = st?.me?.name || g.myName || 'Du';
-          const oppName = st?.opponent?.name || g.oppName || 'Mitspieler/in';
-          const variantLabel = st?.options?.variantLabel || g.variantLabel || 'Klassik';
-          const targetScore = st?.options?.targetScore ?? g.targetScore ?? 0;
-          const openUrl = g.myToken ? buildUrl(g.gameId, g.myToken, myName, oppName) : g.myUrl;
+        finishedGames.sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
 
-          const item = document.createElement('div');
-          const isMyTurnNow = Boolean(st && st.status === 'playing' && st.isMyTurn);
-          item.className = 'game-item' + (isMyTurnNow ? ' my-turn' : '');
-
-          const top = document.createElement('div');
-          top.className = 'game-item-top';
-
-          const role = document.createElement('div');
-          role.className = 'role-pill';
-          const meTag = document.createElement('span');
-          meTag.className = 'me-tag';
-          meTag.textContent = `Du: ${myName}`;
-          const vsSpan = document.createElement('span');
-          vsSpan.textContent = `vs. ${oppName}`;
-          role.appendChild(meTag);
-          role.appendChild(vsSpan);
-
-          const statusPill = document.createElement('span');
-          if (!live || live.loading) {
-            statusPill.className = 'live-pill live-wait';
-            statusPill.textContent = '⏳ Prüfe...';
-          } else if (st) {
-            if (st.status === 'finished') {
-              statusPill.className = 'live-pill live-done';
-              statusPill.textContent = '🏆 Runde fertig';
-            } else if (st.isMyTurn) {
-              statusPill.className = 'live-pill live-turn';
-              statusPill.textContent = '🟢 Du bist dran!';
-            } else {
-              statusPill.className = 'live-pill live-wait';
-              statusPill.textContent = `⏳ ${oppName} ist dran`;
-            }
+        // Render active games
+        if (activeGames.length === 0) {
+          activeCard.style.display = 'none';
+          activeListEl.innerHTML = '';
+        } else {
+          activeCard.style.display = 'flex';
+          activeHeading.textContent = `🎮 Laufende Spiele (${activeGames.length})`;
+          const myTurnCount = activeGames.filter(g => activeRank(g) === 0).length;
+          if (myTurnCount > 0) {
+            turnCountBadge.style.display = 'inline-block';
+            turnCountBadge.textContent = `${myTurnCount}× Du bist dran`;
           } else {
-            statusPill.className = 'live-pill live-wait';
-            statusPill.textContent = 'Gespeichert';
+            turnCountBadge.style.display = 'none';
           }
+          activeListEl.innerHTML = '';
+          activeGames.forEach(g => activeListEl.appendChild(buildGameCardElement(g, liveStatusByGame.get(g.gameId))));
+        }
 
-          top.appendChild(role);
-          top.appendChild(statusPill);
-          item.appendChild(top);
-
-          const meta = document.createElement('div');
-          meta.className = 'game-item-meta';
-          const parts = [variantLabel + (targetScore > 0 ? ` (${targetScore})` : '')];
-          if (st) {
-            const sb = st.scoreboard || { myPoints: 0, oppPoints: 0 };
-            parts.push(`Runde ${st.round}`);
-            parts.push(`Stand ${sb.myPoints} : ${sb.oppPoints}`);
-          }
-          meta.textContent = parts.join(' · ');
-          item.appendChild(meta);
-
-          const actions = document.createElement('div');
-          actions.className = 'game-item-actions';
-
-          const openBtn = document.createElement('a');
-          openBtn.className = 'btn btn-primary';
-          openBtn.style.flex = '1';
-          openBtn.href = openUrl;
-          openBtn.textContent = isMyTurnNow ? `▶ Jetzt ziehen (${myName})` : `▶ Als ${myName} öffnen`;
-          actions.appendChild(openBtn);
-
-          if (g.oppUrl) {
-            const oppTok = extractTokenFromUrl(g.oppUrl);
-            const readableOppUrl = oppTok ? buildUrl(g.gameId, oppTok, oppName, myName) : g.oppUrl;
-            const copyOppBtn = document.createElement('button');
-            copyOppBtn.className = 'btn btn-secondary game-icon-btn';
-            copyOppBtn.type = 'button';
-            copyOppBtn.title = `Link für ${oppName} kopieren`;
-            copyOppBtn.textContent = '🔗';
-            copyOppBtn.addEventListener('click', async () => {
-              try {
-                await navigator.clipboard.writeText(readableOppUrl);
-                showToast(`Link für ${oppName} kopiert 📋`);
-              } catch {
-                showToast('Kopieren nicht möglich');
-              }
-            });
-            actions.appendChild(copyOppBtn);
-          }
-
-          const rmBtn = document.createElement('button');
-          rmBtn.className = 'btn btn-danger game-icon-btn';
-          rmBtn.type = 'button';
-          rmBtn.title = 'Aus Liste entfernen';
-          rmBtn.textContent = '✕';
-          rmBtn.addEventListener('click', () => {
-            removeLocalGameInfo(g.gameId);
-            liveStatusByGame.delete(g.gameId);
-            renderActiveGamesList();
-            showToast('Aus „Aktive Spiele“ entfernt');
-          });
-          actions.appendChild(rmBtn);
-
-          item.appendChild(actions);
-          listEl.appendChild(item);
-        });
+        // Render finished games (collapsed by default!)
+        if (finishedGames.length === 0) {
+          finCard.style.display = 'none';
+          finListEl.innerHTML = '';
+        } else {
+          finCard.style.display = 'block';
+          finHeading.textContent = `🏁 Beendete Spiele (${finishedGames.length})`;
+          finListEl.innerHTML = '';
+          finishedGames.forEach(g => finListEl.appendChild(buildGameCardElement(g, liveStatusByGame.get(g.gameId))));
+        }
       }
 
       async function refreshActiveGamesLiveStatus(showFeedback = false) {
         const games = getAllLocalGames();
         if (games.length === 0) {
-          renderActiveGamesList();
+          renderLobbyGameLists();
           return;
         }
         games.forEach(g => {
           if (!liveStatusByGame.has(g.gameId)) liveStatusByGame.set(g.gameId, { loading: true });
         });
-        renderActiveGamesList();
+        renderLobbyGameLists();
 
         let removedExpired = 0;
         await Promise.all(games.map(async (g) => {
-          if (!g.myToken) {
+          const tok = g.myToken || extractTokenFromUrl(g.myUrl);
+          if (!tok) {
             liveStatusByGame.set(g.gameId, { ok: false, loading: false });
             return;
           }
           try {
-            const res = await fetch(`/api/state?g=${encodeURIComponent(g.gameId)}&p=${encodeURIComponent(g.myToken)}`, { cache: 'no-store' });
-            if (res.status === 404) {
+            const res = await fetch(`/api/state?g=${encodeURIComponent(g.gameId)}&p=${encodeURIComponent(tok)}`, { cache: 'no-store' });
+            if (res.status === 404 || res.status === 403) {
               removeLocalGameInfo(g.gameId);
               liveStatusByGame.delete(g.gameId);
               removedExpired++;
@@ -4171,12 +4686,16 @@ ${link}
             }
             const data = await res.json();
             liveStatusByGame.set(g.gameId, { ok: true, loading: false, state: data });
+            const inviteClaimed = data.invite ? Boolean(data.invite.claimed) : true;
             saveLocalGameInfo({
               gameId: g.gameId,
-              myToken: g.myToken,
-              myUrl: buildUrl(g.gameId, g.myToken, data.me.name, data.opponent.name),
+              myToken: tok,
+              myUrl: buildUrl(g.gameId, tok, data.me.name, data.opponent.name),
               myName: data.me.name,
               oppName: data.opponent.name,
+              myIndex: data.myIndex,
+              inviteCode: inviteClaimed ? null : (data.invite?.code || g.inviteCode || null),
+              inviteClaimed,
               variantLabel: data.options?.variantLabel || g.variantLabel || 'Klassik',
               targetScore: data.options?.targetScore ?? g.targetScore ?? 0
             });
@@ -4185,123 +4704,157 @@ ${link}
           }
         }));
 
-        renderActiveGamesList();
+        renderLobbyGameLists();
         if (showFeedback) {
           showToast(removedExpired > 0 ? `Aktualisiert (${removedExpired} abgelaufene entfernt)` : 'Spielstände aktualisiert');
         }
       }
 
-      document.getElementById('refreshLobbyGamesBtn').addEventListener('click', () => refreshActiveGamesLiveStatus(true));
-      refreshActiveGamesLiveStatus(false);
+      lobbyRefreshFn = refreshActiveGamesLiveStatus;
 
-      document.querySelectorAll('#variantGrid .variant-card').forEach(btn => {
-        btn.addEventListener('click', () => applyVariantPreset(btn.dataset.variant));
-      });
-      document.querySelectorAll('#targetPresets .seg-btn').forEach(btn => {
-        btn.addEventListener('click', () => { lobbyCfg.targetScore = Number(btn.dataset.target); syncLobbyInputsFromCfg(); });
-      });
-      document.getElementById('targetScoreInput').addEventListener('input', (e) => {
-        const v = Math.max(0, Math.min(9999, Math.round(Number(e.target.value) || 0)));
-        lobbyCfg.targetScore = v;
-        document.querySelectorAll('#targetPresets .seg-btn').forEach(btn => {
-          btn.classList.toggle('active', Number(btn.dataset.target) === v);
+      if (!lobbyEventsBound) {
+        lobbyEventsBound = true;
+
+        document.getElementById('refreshLobbyGamesBtn').addEventListener('click', () => {
+          if (lobbyRefreshFn) lobbyRefreshFn(true);
         });
-        updateLobbySummaryAndHints();
-      });
-      document.querySelectorAll('#scoringModeRow .seg-btn').forEach(btn => {
-        btn.addEventListener('click', () => { lobbyCfg.scoringMode = btn.dataset.scoring; syncLobbyInputsFromCfg(); });
-      });
-      document.getElementById('optDoubleSwitch').addEventListener('click', () => {
-        lobbyCfg.doubleOneTurnWin = !lobbyCfg.doubleOneTurnWin;
-        syncLobbyInputsFromCfg();
-      });
 
-      document.getElementById('advInitialPts').addEventListener('input', (e) => {
-        lobbyCfg.initialPoints = Math.max(0, Math.min(100, Math.round(Number(e.target.value) || 0)));
-        updateLobbySummaryAndHints();
-      });
-      document.getElementById('advStartTiles').addEventListener('input', (e) => {
-        lobbyCfg.startTiles = Math.max(7, Math.min(20, Math.round(Number(e.target.value) || 14)));
-        updateLobbySummaryAndHints();
-      });
-      document.getElementById('advTimerSec').addEventListener('change', (e) => {
-        lobbyCfg.timerSeconds = Number(e.target.value) || 0;
-        updateLobbySummaryAndHints();
-      });
-      document.getElementById('advTimeoutPenalty').addEventListener('change', (e) => { lobbyCfg.timeoutPenaltyTiles = Number(e.target.value) || 1; });
-      document.getElementById('advJokerPenalty').addEventListener('change', (e) => { lobbyCfg.jokerPenalty = Number(e.target.value) || 30; });
-      document.getElementById('advJokerPlay').addEventListener('change', (e) => { lobbyCfg.jokerPlayFixedPoints = Number(e.target.value) || 0; });
-      document.getElementById('advUnopenedPenalty').addEventListener('change', (e) => { lobbyCfg.unopenedPenalty = Number(e.target.value) || 0; });
-      document.getElementById('advWrapSwitch').addEventListener('click', () => { lobbyCfg.wrapAround = !lobbyCfg.wrapAround; syncLobbyInputsFromCfg(); });
+        document.getElementById('clearFinishedGamesBtn').addEventListener('click', () => {
+          const games = getAllLocalGames();
+          let count = 0;
+          games.forEach(g => {
+            const live = liveStatusByGame.get(g.gameId);
+            if (live && live.ok && live.state?.status === 'finished') {
+              removeLocalGameInfo(g.gameId);
+              liveStatusByGame.delete(g.gameId);
+              count++;
+            }
+          });
+          renderLobbyGameLists();
+          showToast(count > 0 ? `${count} beendete Spiele entfernt 🧹` : 'Keine beendeten Spiele');
+        });
+
+        document.getElementById('recommendAppBtn').addEventListener('click', () => shareBlankApp());
+
+        document.querySelectorAll('#variantGrid .variant-card').forEach(btn => {
+          btn.addEventListener('click', () => applyVariantPreset(btn.dataset.variant));
+        });
+        document.querySelectorAll('#targetPresets .seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => { lobbyCfg.targetScore = Number(btn.dataset.target); syncLobbyInputsFromCfg(); });
+        });
+        document.getElementById('targetScoreInput').addEventListener('input', (e) => {
+          const v = Math.max(0, Math.min(9999, Math.round(Number(e.target.value) || 0)));
+          lobbyCfg.targetScore = v;
+          document.querySelectorAll('#targetPresets .seg-btn').forEach(btn => {
+            btn.classList.toggle('active', Number(btn.dataset.target) === v);
+          });
+          updateLobbySummaryAndHints();
+        });
+        document.querySelectorAll('#scoringModeRow .seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => { lobbyCfg.scoringMode = btn.dataset.scoring; syncLobbyInputsFromCfg(); });
+        });
+        document.getElementById('optDoubleSwitch').addEventListener('click', () => {
+          lobbyCfg.doubleOneTurnWin = !lobbyCfg.doubleOneTurnWin;
+          syncLobbyInputsFromCfg();
+        });
+
+        document.getElementById('advInitialPts').addEventListener('input', (e) => {
+          lobbyCfg.initialPoints = Math.max(0, Math.min(100, Math.round(Number(e.target.value) || 0)));
+          updateLobbySummaryAndHints();
+        });
+        document.getElementById('advStartTiles').addEventListener('input', (e) => {
+          lobbyCfg.startTiles = Math.max(7, Math.min(20, Math.round(Number(e.target.value) || 14)));
+          updateLobbySummaryAndHints();
+        });
+        document.getElementById('advTimerSec').addEventListener('change', (e) => {
+          lobbyCfg.timerSeconds = Number(e.target.value) || 0;
+          updateLobbySummaryAndHints();
+        });
+        document.getElementById('advTimeoutPenalty').addEventListener('change', (e) => { lobbyCfg.timeoutPenaltyTiles = Number(e.target.value) || 1; });
+        document.getElementById('advJokerPenalty').addEventListener('change', (e) => { lobbyCfg.jokerPenalty = Number(e.target.value) || 30; });
+        document.getElementById('advJokerPlay').addEventListener('change', (e) => { lobbyCfg.jokerPlayFixedPoints = Number(e.target.value) || 0; });
+        document.getElementById('advUnopenedPenalty').addEventListener('change', (e) => { lobbyCfg.unopenedPenalty = Number(e.target.value) || 0; });
+        document.getElementById('advWrapSwitch').addEventListener('click', () => { lobbyCfg.wrapAround = !lobbyCfg.wrapAround; syncLobbyInputsFromCfg(); });
+
+        document.getElementById('createdBackLobbyBtn').addEventListener('click', () => {
+          document.getElementById('createdLinksCard').style.display = 'none';
+          document.getElementById('createCard').style.display = 'flex';
+          if (lobbyRefreshFn) lobbyRefreshFn(false);
+        });
+
+        document.getElementById('createGameBtn').addEventListener('click', async () => {
+          const btn = document.getElementById('createGameBtn');
+          btn.disabled = true;
+          btn.textContent = 'Erstelle Match...';
+          document.getElementById('redisAlert').classList.remove('show');
+          try {
+            const res = await fetch('/api/create', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                player0Name: document.getElementById('p0Name').value,
+                player1Name: document.getElementById('p1Name').value,
+                options: { ...lobbyCfg }
+              })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+              if (data.code === 'REDIS_NOT_CONFIGURED') document.getElementById('redisAlert').classList.add('show');
+              showToast(data.error || 'Fehler beim Erstellen');
+              return;
+            }
+
+            const myName = data.player0.name;
+            const myToken = data.player0.token;
+            const oppName = data.player1.name;
+            const inviteCode = data.inviteCode;
+            const inviteUrl = buildInviteUrl(inviteCode);
+
+            try { localStorage.setItem(MY_NAME_KEY, myName); } catch {}
+            confirmDeviceIdentity(data.gameId, myToken);
+            saveLocalGameInfo({
+              gameId: data.gameId,
+              myToken,
+              myUrl: buildUrl(data.gameId, myToken, myName, oppName),
+              myName,
+              oppName,
+              myIndex: 0,
+              inviteCode,
+              inviteClaimed: false,
+              variantLabel: data.state?.options?.variantLabel || 'Klassik',
+              targetScore: data.state?.options?.targetScore || 0
+            });
+
+            document.getElementById('createCard').style.display = 'none';
+            document.getElementById('createdLinksCard').style.display = 'flex';
+            document.getElementById('createdSelfInfo').textContent =
+              `Dein Platz als ${myName} ist automatisch auf diesem Gerät gespeichert. Sobald ${oppName} beitritt, wird der Einladungslink ungültig.`;
+            document.getElementById('createdOppBadge').textContent = `📨 Einmal-Einladung für ${oppName}`;
+            document.getElementById('createdOppLink').textContent = inviteUrl;
+            document.getElementById('createdWaBtn').href = buildInviteWhatsappUrl(oppName, inviteUrl, myName);
+            document.getElementById('createdWaBtn').textContent = `💬 Einladung an ${oppName} (WhatsApp)`;
+            document.getElementById('createdCopyBtn').textContent = `📋 Einladungslink für ${oppName} kopieren`;
+            document.getElementById('createdCopyBtn').onclick = async () => {
+              try { await navigator.clipboard.writeText(inviteUrl); showToast(`Einladung für ${oppName} kopiert 📋`); }
+              catch { showToast('Bitte Link manuell markieren'); }
+            };
+
+            const startBtn = document.getElementById('createdStartBtn');
+            startBtn.textContent = `▶ Jetzt als ${myName} spielen`;
+            startBtn.onclick = () => openGameLocally(data.gameId, myToken, { requireConfirm: false });
+
+            if (lobbyRefreshFn) lobbyRefreshFn(false);
+          } catch {
+            showToast('Server nicht erreichbar');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = '🎲 Spiel starten & Einladung erstellen';
+          }
+        });
+      }
 
       syncLobbyInputsFromCfg();
-
-      document.getElementById('createGameBtn').addEventListener('click', async () => {
-        const btn = document.getElementById('createGameBtn');
-        btn.disabled = true;
-        btn.textContent = 'Erstelle Match...';
-        document.getElementById('redisAlert').classList.remove('show');
-        try {
-          const res = await fetch('/api/create', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              player0Name: document.getElementById('p0Name').value,
-              player1Name: document.getElementById('p1Name').value,
-              options: { ...lobbyCfg }
-            })
-          });
-          const data = await res.json();
-          if (!res.ok) {
-            if (data.code === 'REDIS_NOT_CONFIGURED') document.getElementById('redisAlert').classList.add('show');
-            showToast(data.error || 'Fehler beim Erstellen');
-            return;
-          }
-
-          const myName = data.players[0].name;
-          const oppName = data.players[1].name;
-          const myUrl = buildUrl(data.gameId, data.players[0].token, myName, oppName);
-          const oppUrl = buildUrl(data.gameId, data.players[1].token, oppName, myName);
-
-          confirmDeviceIdentity(data.gameId, data.players[0].token);
-          saveLocalGameInfo({
-            gameId: data.gameId,
-            myToken: data.players[0].token,
-            myUrl,
-            oppUrl,
-            myName,
-            oppName,
-            variantLabel: data.state?.options?.variantLabel || 'Klassik',
-            targetScore: data.state?.options?.targetScore || 0
-          });
-
-          document.getElementById('createCard').style.display = 'none';
-          document.getElementById('createdLinksCard').style.display = 'flex';
-          document.getElementById('createdOppBadge').textContent = `👤 Link NUR für ${oppName}`;
-          document.getElementById('createdOppLink').textContent = oppUrl;
-          document.getElementById('createdWaBtn').href = buildWhatsappUrl(oppName, oppUrl, myName);
-          document.getElementById('createdWaBtn').textContent = `💬 An ${oppName} per WhatsApp senden`;
-          document.getElementById('createdCopyBtn').textContent = `📋 Link für ${oppName} kopieren`;
-          document.getElementById('createdCopyBtn').onclick = async () => {
-            try { await navigator.clipboard.writeText(oppUrl); showToast(`Link für ${oppName} kopiert 📋`); }
-            catch { showToast('Bitte Link manuell markieren'); }
-          };
-
-          document.getElementById('createdMyBadge').textContent = `🎮 Dein eigener Link (${myName})`;
-          document.getElementById('createdMyLink').textContent = myUrl;
-          document.getElementById('createdStartBtn').href = myUrl;
-          document.getElementById('createdStartBtn').textContent = `▶ Jetzt als ${myName} spielen`;
-          document.getElementById('createdCopyMyBtn').onclick = async () => {
-            try { await navigator.clipboard.writeText(myUrl); showToast(`Eigener Link (${myName}) kopiert 📋`); }
-            catch { showToast('Bitte Link manuell markieren'); }
-          };
-        } catch {
-          showToast('Server nicht erreichbar');
-        } finally {
-          btn.disabled = false;
-          btn.textContent = '🎲 Spiel starten & Links erstellen';
-        }
-      });
+      refreshActiveGamesLiveStatus(false);
     }
 
     /* ================= GAME INIT & BINDINGS ================= */
@@ -4309,139 +4862,165 @@ ${link}
       document.getElementById('screen-lobby').classList.remove('active');
       document.getElementById('screen-game').classList.add('active');
 
-      identityConfirmed = isDeviceIdentityConfirmed(gameId, token);
       updateIdentityGateUi();
 
-      document.getElementById('idGateConfirmBtn').addEventListener('click', () => {
-        confirmDeviceIdentity(gameId, token);
-        identityConfirmed = true;
-        updateIdentityGateUi();
-        if (serverState) {
-          persistCurrentGameInfo(serverState);
-          document.title = serverState.isMyTurn
-            ? `🟢 Du bist dran! · ${serverState.me.name} vs. ${serverState.opponent.name}`
-            : `${serverState.me.name} vs. ${serverState.opponent.name} · Rummikub Duo`;
+      if (!gameEventsBound) {
+        gameEventsBound = true;
+
+        document.getElementById('idGateConfirmBtn').addEventListener('click', () => {
+          confirmDeviceIdentity(gameId, token);
+          identityConfirmed = true;
+          updateIdentityGateUi();
+          if (serverState) {
+            persistCurrentGameInfo(serverState);
+            document.title = serverState.isMyTurn
+              ? `🟢 Du bist dran! · ${serverState.me.name} vs. ${serverState.opponent.name}`
+              : `${serverState.me.name} vs. ${serverState.opponent.name} · Rummikub Duo`;
+            renderGame();
+          } else {
+            saveActiveSession(gameId, token);
+            cleanAddressBar();
+          }
+          playSound('click');
+        });
+        document.getElementById('idGateBackBtn').addEventListener('click', () => goToLobby());
+
+        // Tap anywhere on open tabletop when tiles are selected -> instantly creates a new meld!
+        document.getElementById('tableArea').addEventListener('click', (e) => {
+          if (!serverState || !serverState.isMyTurn || selected.length === 0) return;
+          if (e.target.closest('.meld-tray') || e.target.closest('#zoomFab')) return;
+          dropSelectionIntoNewMeld();
+        });
+
+        document.getElementById('zoomFab').addEventListener('click', (e) => {
+          e.stopPropagation();
+          compactTableMode = !compactTableMode;
+          playSound('click');
           renderGame();
-        }
-        playSound('click');
-      });
-      document.getElementById('idGateBackBtn').addEventListener('click', () => {
-        window.location.href = '/';
-      });
+        });
 
-      // Tap anywhere on open tabletop when tiles are selected -> instantly creates a new meld!
-      document.getElementById('tableArea').addEventListener('click', (e) => {
-        if (!serverState || !serverState.isMyTurn || selected.length === 0) return;
-        if (e.target.closest('.meld-tray') || e.target.closest('#zoomFab')) return;
-        dropSelectionIntoNewMeld();
-      });
+        document.getElementById('openingToggleBtn').addEventListener('click', () => {
+          openingDrawerOpen = !openingDrawerOpen;
+          playSound('click');
+          renderGame();
+        });
+        document.getElementById('tapTableHint').addEventListener('click', (e) => {
+          e.stopPropagation();
+          dropSelectionIntoNewMeld();
+        });
+        document.getElementById('selNewMeldBtn').addEventListener('click', dropSelectionIntoNewMeld);
+        document.getElementById('selSplitBtn').addEventListener('click', splitSelectedMeld);
+        document.getElementById('selToRackBtn').addEventListener('click', returnSelectionToRack);
+        document.getElementById('selClearBtn').addEventListener('click', () => { selected = []; renderGame(); });
 
-      document.getElementById('zoomFab').addEventListener('click', (e) => {
-        e.stopPropagation();
-        compactTableMode = !compactTableMode;
-        playSound('click');
-        renderGame();
-      });
+        document.getElementById('resetTurnBtn').addEventListener('click', resetTurnDraft);
+        document.getElementById('undoStepBtn').addEventListener('click', undoLastStep);
+        document.getElementById('drawBtn').addEventListener('click', () => drawOrPass({ isTimeout: false }));
+        document.getElementById('commitBtn').addEventListener('click', commitMove);
 
-      document.getElementById('openingToggleBtn').addEventListener('click', () => {
-        openingDrawerOpen = !openingDrawerOpen;
-        playSound('click');
-        renderGame();
-      });
-      document.getElementById('tapTableHint').addEventListener('click', (e) => {
-        e.stopPropagation();
-        dropSelectionIntoNewMeld();
-      });
-      document.getElementById('selNewMeldBtn').addEventListener('click', dropSelectionIntoNewMeld);
-      document.getElementById('selSplitBtn').addEventListener('click', splitSelectedMeld);
-      document.getElementById('selToRackBtn').addEventListener('click', returnSelectionToRack);
-      document.getElementById('selClearBtn').addEventListener('click', () => { selected = []; renderGame(); });
+        document.getElementById('refreshBtn').addEventListener('click', async (e) => {
+          const btn = e.currentTarget;
+          btn.classList.remove('spinning');
+          void btn.offsetWidth;
+          btn.classList.add('spinning');
+          playSound('click');
+          await fetchState(false);
+          showToast('Spielstand aktualisiert ✓');
+        });
 
-      document.getElementById('resetTurnBtn').addEventListener('click', resetTurnDraft);
-      document.getElementById('undoStepBtn').addEventListener('click', undoLastStep);
-      document.getElementById('drawBtn').addEventListener('click', () => drawOrPass({ isTimeout: false }));
-      document.getElementById('commitBtn').addEventListener('click', commitMove);
-      document.getElementById('refreshBtn').addEventListener('click', () => fetchState(false));
-      document.getElementById('rematchBtn').addEventListener('click', startRematch);
-      document.getElementById('victoryLobbyBtn').addEventListener('click', () => { window.location.href = '/'; });
+        document.getElementById('rematchBtn').addEventListener('click', startRematch);
+        document.getElementById('victoryLobbyBtn').addEventListener('click', () => goToLobby());
 
-      document.getElementById('sortNumBtn').addEventListener('click', () => {
-        sortMode = 'number';
-        draftRack = sortRackArray(draftRack);
-        renderGame();
-      });
-      document.getElementById('sortColorBtn').addEventListener('click', () => {
-        sortMode = 'color';
-        draftRack = sortRackArray(draftRack);
-        renderGame();
-      });
+        document.getElementById('sortNumBtn').addEventListener('click', () => {
+          sortMode = 'number';
+          draftRack = sortRackArray(draftRack);
+          playSound('click');
+          renderGame();
+        });
+        document.getElementById('sortColorBtn').addEventListener('click', () => {
+          sortMode = 'color';
+          draftRack = sortRackArray(draftRack);
+          playSound('click');
+          renderGame();
+        });
 
-      document.getElementById('scorePillBtn').addEventListener('click', openScoreModal);
-      document.getElementById('scoreCloseBtn').addEventListener('click', () => {
-        document.getElementById('scoreModal').classList.remove('open');
-      });
+        document.getElementById('scorePillBtn').addEventListener('click', openScoreModal);
+        document.getElementById('scoreCloseBtn').addEventListener('click', () => {
+          document.getElementById('scoreModal').classList.remove('open');
+        });
 
-      document.getElementById('openMenuBtn').addEventListener('click', () => {
-        clearArmedButtons();
-        document.getElementById('menuRulesSummary').innerHTML = buildRulesSummaryText(getOpts());
-        document.getElementById('menuSoundSwitch').classList.toggle('on', soundEnabled);
-        refreshPushUiState();
-        document.getElementById('menuModal').classList.add('open');
-      });
-      document.getElementById('menuPushSwitch').addEventListener('click', togglePushSubscription);
-      document.getElementById('pushTestBtn').addEventListener('click', sendTestPush);
+        document.getElementById('openMenuBtn').addEventListener('click', () => {
+          clearArmedButtons();
+          document.getElementById('menuRulesSummary').innerHTML = buildRulesSummaryText(getOpts());
+          document.getElementById('menuSoundSwitch').classList.toggle('on', soundEnabled);
+          refreshPushUiState();
+          document.getElementById('menuModal').classList.add('open');
+        });
+        document.getElementById('menuPushSwitch').addEventListener('click', togglePushSubscription);
+        document.getElementById('pushTestBtn').addEventListener('click', sendTestPush);
+        document.getElementById('menuCloseBtn').addEventListener('click', () => {
+          clearArmedButtons();
+          document.getElementById('menuModal').classList.remove('open');
+        });
+        document.getElementById('menuSoundSwitch').addEventListener('click', (e) => {
+          soundEnabled = !soundEnabled;
+          e.currentTarget.classList.toggle('on', soundEnabled);
+          showToast(soundEnabled ? 'Ton AN' : 'Ton AUS');
+        });
+        document.getElementById('menuScoreBtn').addEventListener('click', () => {
+          document.getElementById('menuModal').classList.remove('open');
+          openScoreModal();
+        });
+        document.getElementById('menuShareBtn').addEventListener('click', () => {
+          document.getElementById('menuModal').classList.remove('open');
+          openShareModal();
+        });
+        document.getElementById('menuLobbyBtn').addEventListener('click', () => goToLobby());
+        document.getElementById('menuRestartBtn').addEventListener('click', () => {
+          handleManageClick('restart_round', 'menuRestartBtn', '⚠️ Wirklich Runde neu starten?');
+        });
+        document.getElementById('menuResetScoreBtn').addEventListener('click', () => {
+          handleManageClick('reset_score', 'menuResetScoreBtn', '⚠️ Wirklich alles auf 0 setzen?');
+        });
+        document.getElementById('menuDeleteBtn').addEventListener('click', () => {
+          handleManageClick('delete_game', 'menuDeleteBtn', '⚠️ Endgültig löschen? Nochmal tippen');
+        });
+        document.getElementById('deletedLobbyBtn').addEventListener('click', () => goToLobby());
+        document.getElementById('shareCloseBtn').addEventListener('click', () => {
+          document.getElementById('shareModal').classList.remove('open');
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && gameId && token) fetchState(true);
+        });
+      }
+
       syncExistingPushToGame();
-      document.getElementById('menuCloseBtn').addEventListener('click', () => {
-        clearArmedButtons();
-        document.getElementById('menuModal').classList.remove('open');
-      });
-      document.getElementById('menuSoundSwitch').addEventListener('click', (e) => {
-        soundEnabled = !soundEnabled;
-        e.currentTarget.classList.toggle('on', soundEnabled);
-        showToast(soundEnabled ? 'Ton AN' : 'Ton AUS');
-      });
-      document.getElementById('menuScoreBtn').addEventListener('click', () => {
-        document.getElementById('menuModal').classList.remove('open');
-        openScoreModal();
-      });
-      document.getElementById('menuShareBtn').addEventListener('click', () => {
-        document.getElementById('menuModal').classList.remove('open');
-        openShareModal();
-      });
-      document.getElementById('menuLobbyBtn').addEventListener('click', () => {
-        window.location.href = '/';
-      });
-      document.getElementById('menuRestartBtn').addEventListener('click', () => {
-        handleManageClick('restart_round', 'menuRestartBtn', '⚠️ Wirklich Runde neu starten?');
-      });
-      document.getElementById('menuResetScoreBtn').addEventListener('click', () => {
-        handleManageClick('reset_score', 'menuResetScoreBtn', '⚠️ Wirklich alles auf 0 setzen?');
-      });
-      document.getElementById('menuDeleteBtn').addEventListener('click', () => {
-        handleManageClick('delete_game', 'menuDeleteBtn', '⚠️ Endgültig löschen? Nochmal tippen');
-      });
-      document.getElementById('deletedLobbyBtn').addEventListener('click', () => { window.location.href = '/'; });
-      document.getElementById('shareCloseBtn').addEventListener('click', () => {
-        document.getElementById('shareModal').classList.remove('open');
-      });
-
       fetchState(false);
       startPolling();
       startTimerLoop();
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') fetchState(true);
-      });
     }
 
     initTheme();
     registerServiceWorkerSafe();
-    const params = new URLSearchParams(window.location.search);
-    gameId = params.get('g');
-    token = params.get('p');
 
-    if (gameId && token) initGameScreen();
-    else initLobby();
+    const params = new URLSearchParams(window.location.search);
+    const joinCode = params.get('join');
+    const urlG = params.get('g');
+    const urlP = params.get('p');
+
+    if (joinCode) {
+      handleInviteJoinFlow(joinCode);
+    } else if (urlG && urlP) {
+      openGameLocally(urlG, urlP, { requireConfirm: true });
+    } else {
+      const resumed = getActiveSession();
+      if (resumed) {
+        openGameLocally(resumed.gameId, resumed.token, { requireConfirm: false });
+      } else {
+        initLobby();
+      }
+    }
   </script>
 </body>
 </html>

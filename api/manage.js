@@ -6,7 +6,7 @@ import {
   normalizeOptions,
   sanitizeForPlayer
 } from '../lib/engine.js';
-import { getGame, saveGame, deleteGame, withGameLock, readBody, sendError } from '../lib/redis.js';
+import { getGame, saveGame, deleteGame, deleteInvite, withGameLock, readBody, sendError } from '../lib/redis.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -35,6 +35,9 @@ export default async function handler(req, res) {
 
       if (action === 'delete_game') {
         await deleteGame(gameId);
+        if (oldGame.invite?.code) {
+          await deleteInvite(oldGame.invite.code).catch(() => {});
+        }
         return { status: 200, body: { deleted: true } };
       }
 
@@ -49,7 +52,8 @@ export default async function handler(req, res) {
           existingTokens: [oldGame.players[0].token, oldGame.players[1].token],
           round: currentRound,
           startingTurn: starter,
-          existingScoreboard: ensureScoreboard(oldGame)
+          existingScoreboard: ensureScoreboard(oldGame),
+          existingInvite: oldGame.invite || { code: null, claimed: true, claimedAt: null }
         });
         freshGame.version = (oldGame.version || 1) + 1;
         freshGame.pushSubscriptions = Array.isArray(oldGame.pushSubscriptions)
@@ -69,7 +73,8 @@ export default async function handler(req, res) {
           existingTokens: [oldGame.players[0].token, oldGame.players[1].token],
           round: 1,
           startingTurn: 0,
-          existingScoreboard: createEmptyScoreboard()
+          existingScoreboard: createEmptyScoreboard(),
+          existingInvite: oldGame.invite || { code: null, claimed: true, claimedAt: null }
         });
         freshGame.version = (oldGame.version || 1) + 1;
         freshGame.pushSubscriptions = Array.isArray(oldGame.pushSubscriptions)

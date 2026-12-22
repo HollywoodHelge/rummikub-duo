@@ -47,7 +47,8 @@ export default async function handler(req, res) {
         existingTokens: [oldGame.players[0].token, oldGame.players[1].token],
         round: nextRound,
         startingTurn: nextStarter,
-        existingScoreboard: nextScoreboard
+        existingScoreboard: nextScoreboard,
+        existingInvite: oldGame.invite || { code: null, claimed: true, claimedAt: null }
       });
       freshGame.version = (oldGame.version || 1) + 1;
       freshGame.pushSubscriptions = Array.isArray(oldGame.pushSubscriptions)
